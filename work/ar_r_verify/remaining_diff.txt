@@ -1,0 +1,271 @@
+--- /home/ecelrc/students/dk29868/vlsi1/project/src/axi_interconnect.v	2026-11-05 19:18:55.993493000 -0600
++++ /home/ecelrc/students/dk29868/vlsi1/project/work/ar_r_verify/axi_interconnect_verified.v	2026-11-05 19:20:32.480317000 -0600
+@@ -1,3 +1,4 @@
++`timescale 1ns / 1ps
+ module axi_interconnect#(
+     parameter AXI_ADDR_WIDTH = 32,
+     parameter AXI_DATA_WIDTH = 32,
+@@ -56,11 +57,9 @@
+     output wire [NM -1:0]                    M_AXI_RVALID,
+     input  wire [NM -1:0]                    M_AXI_RREADY,
+ 
+-
+     //
+     // Slave connections
+     //
+-
+     // Write Address (AW) : xbar -> slave
+     output wire [NS*AXI_ID_WIDTH    -1:0]    S_AXI_AWID,
+     output wire [NS*AXI_ADDR_WIDTH  -1:0]    S_AXI_AWADDR,
+@@ -112,22 +111,61 @@
+     // =============
+     // Read Address (AR) channel : master -> sync_fifo -> selected slave
+     //
+-    //   write side : M_AXI_ARVALID + bundle  <->  o_wr_ready (= M_AXI_ARREADY)
+-    //   read  side : head bundle + o_rd_valid <->  i_rd_ready (= arready on target)
++    //   write side : M_AXI_ARVALID + bundle <-> o_wr_ready & tracker o_req_ok
++    //   read  side : head bundle + o_rd_valid <-> i_rd_ready (= arready on target)
+     //
+-    // The FIFO is read-first: while o_rd_valid is high the head beat is
+-    // presented combinationally, and a pop (o_rd_valid && i_rd_ready)
+-    // advances the head at the same posedge the slave sampled it.
+-    // o_wr_ready / o_rd_valid depend on occupancy only -> no comb loop,
+-    // and master -> fifo -> slave is acyclic -> no deadlock on AR alone.
++    // The tracker commits at the MASTER-side write (m_ar_fire), so the FIFO
++    // can never hold a beat the tracker would reject - the pop below needs
++    // no tracker term and cannot wedge.
+     // =============
+ 
+     integer iN, iM;
+ 
+-    // Full AR beat from master : {id, addr, len, size, burst, lock, cache, prot, slave one-hot}
++    // Full AR beat width: {id, addr, len, size, burst, lock, cache, prot, slave one-hot}
+     localparam AR_BUNDLE_W = AXI_ID_WIDTH + AXI_ADDR_WIDTH + 4 + 3 + 2 + 1 + 4 + 3 + NS;
+ 
+-    // TODO: replace zeroes with master index when we get around to multiple masters
++    // ---- declarations (all wires before use) ----
++    wire [NS-1:0]             r_slaveidx;
++    wire                      tracker_id_ready;
++    wire [AR_BUNDLE_W-1:0]    ar_head_bundle;
++    wire                      ar_head_valid;
++    wire                      ar_fifo_ready;
++    wire                      ar_rd_fire;
++    wire                      m_ar_fire;
++    wire [2:0]                ar_count;
++
++    wire [AXI_ID_WIDTH-1:0]   ar_head_id;
++    wire [AXI_ADDR_WIDTH-1:0] ar_head_addr;
++    wire [3:0]                ar_head_len;
++    wire [2:0]                ar_head_size;
++    wire [1:0]                ar_head_burst;
++    wire                      ar_head_lock;
++    wire [3:0]                ar_head_cache;
++    wire [2:0]                ar_head_prot;
++    wire [NS-1:0]             ar_head_slave;
++
++    // R-channel completion signals (declared here so the tracker sees them)
++    wire                      r_m_fire;
++    wire                      r_m_last;
++    wire [AXI_ID_WIDTH-1:0]   r_m_id;
++    wire [NS-1:0]             r_pop_slave;
++    wire                      trk_empty;
++
++    // ---- slave decode of the master's LIVE AR address ----
++    // Stable while ARVALID is held, so it is legal to capture at write time.
++    addrdecoder #(.NS(NS), .AW(AXI_ADDR_WIDTH)) rslave_sel (
++        .i_clk   (AXI_ACLK),
++        .i_reset (AXI_ARESETn),
++        .i_addr  (M_AXI_ARADDR[0*AXI_ADDR_WIDTH +: AXI_ADDR_WIDTH]),
++        .o_addr  (),
++        .o_decode(r_slaveidx)
++    );
++
++    // Master-facing ready: FIFO occupancy AND tracker permission,
++    // evaluated on the master's live beat (the tracker's contract).
++    assign M_AXI_ARREADY[0] = ar_fifo_ready & tracker_id_ready;
++
++    // Full AR beat from master 0 (TODO: master index when NM > 1)
+     wire [AR_BUNDLE_W-1:0] m_ar_bundle = {
+         M_AXI_ARID    [0*AXI_ID_WIDTH   +: AXI_ID_WIDTH],
+         M_AXI_ARADDR  [0*AXI_ADDR_WIDTH +: AXI_ADDR_WIDTH],
+@@ -140,57 +178,13 @@
+         r_slaveidx    [NS-1:0]
+     };
+ 
+-    wire [AR_BUNDLE_W-1:0]  ar_head_bundle;
+-    wire                    ar_head_valid;
+-    wire                    ar_fifo_ready;
+-    wire                    ar_rd_fire;
+-    wire [2:0]              ar_count;
+-
+     // Unpack the head beat
+-    wire [AXI_ID_WIDTH-1:0]  ar_head_id;
+-    wire [AXI_ADDR_WIDTH-1:0] ar_head_addr;
+-    wire [3:0]               ar_head_len;
+-    wire [2:0]               ar_head_size;
+-    wire [1:0]               ar_head_burst;
+-    wire                     ar_head_lock;
+-    wire [3:0]               ar_head_cache;
+-    wire [2:0]               ar_head_prot;
+-    wire [NS-1:0]            ar_slave; // Add the slave one-hot for easy tracking
+-
+-    assign M_AXI_ARREADY[0] = ar_fifo_ready;
+-
+     assign {ar_head_id, ar_head_addr, ar_head_len, ar_head_size,
+             ar_head_burst, ar_head_lock, ar_head_cache, ar_head_prot, ar_head_slave} = ar_head_bundle;
+ 
+-
+-    wire [NS-1:0] ar_slave = {NS{1'b0}};
+-    addrdecoder #(.NS(NS), .ADDR_W(AXI_ADDR_WIDTH))
+-    u_dec_live (
+-        .i_clk(AXI_ACLK), .i_rst_n(AXI_ARESETn),
+-        .i_addr(M_AXI_ARADDR[0*AXI_ADDR_WIDTH +: AXI_ADDR_WIDTH]),
+-        .o_decode(ar_slave)
+-    );
+-
+-    wire [AXI_ID_WIDTH-1:0] m_arid_live = M_AXI_ARID[0*AXI_ID_WIDTH +: AXI_ID_WIDTH];
+-    wire m_arready_f = ar_fifo_ready & tracker_id_ready;
+-    assign M_AXI_ARREADY[0] = m_arready_f;
+-    wire m_ar_fire = M_AXI_ARVALID[0] & m_arready_f;
+-
+-    axi_id_tracker #(.ID_W(AXI_ID_WIDTH), .NS(NS), .D(4))
+-    mr_tracker (
+-        .clk(AXI_ACLK), .rst_n(AXI_ARESETn),
+-        .i_push(m_ar_fire),
+-        .i_req_id(m_arid_live),
+-        .i_req_slave(ar_slave),
+-        .i_pop(r_m_last),
+-        .i_pop_id(r_m_id),
+-        .o_req_ok(tracker_id_ready),
+-        .o_pop_slave(r_pop_slave),
+-        .o_empty(trk_empty)
+-    );
+-
+-    // Fire only when the desired slave is ready and we have a queued beat
++    // Pop only when the slave we actually presented accepts the head beat.
+     assign ar_rd_fire = ar_head_valid & |(S_AXI_ARREADY & ar_head_slave);
++
+     sync_fifo #(.WIDTH(AR_BUNDLE_W), .PTR_W(2)) m_arfifo (
+         .i_clk      (AXI_ACLK),
+         .i_reset    (~AXI_ARESETn),   // fifo i_reset is active-high
+@@ -203,11 +197,34 @@
+         .o_count    (ar_count)
+     );
+ 
++    // Master-side AR fire (== the FIFO's write fire): the tracker commits here.
++    assign m_ar_fire = M_AXI_ARVALID[0] & M_AXI_ARREADY[0];
++
++    // ---- tracker completion signals (master-side R handshake) ----
++    assign r_m_id   = M_AXI_RID[0*AXI_ID_WIDTH +: AXI_ID_WIDTH];
++    assign r_m_fire = M_AXI_RVALID[0] & M_AXI_RREADY[0];
++    assign r_m_last = r_m_fire & M_AXI_RLAST[0];
++
++    axi_id_tracker #(.ID_W(AXI_ID_WIDTH), .NS(NS), .D(4)) mr_tracker (
++        .i_clk(AXI_ACLK),
++        .i_rst_n(AXI_ARESETn),
++        .i_req_id(M_AXI_ARID[0*AXI_ID_WIDTH +: AXI_ID_WIDTH]),
++        .i_req_slave(r_slaveidx),
++        .o_req_ok(tracker_id_ready),
++        .i_push(m_ar_fire),
++        .i_pop(r_m_last),
++        .i_pop_id(r_m_id),
++        .o_pop_slave(r_pop_slave),
++        .o_empty(trk_empty)
++    );
+ 
+     // Slave-facing AR: broadcast the head to all slave ports, valid only
+     // on the decoded target, and only while the FIFO is non-empty.
+-    // TODO: arbitration will need to change this here
+-    assign S_AXI_ARVALID = ar_head_slave & {NS{ar_head_valid}};
++    // TODO: arbitration will need to change this for multiple masters
++    // NOTE: replicate, don't AND a 1-bit into a vector - self-determined AND
++    // zero-extends (4'b0001 & 4'b0010 == 4'b0000), which would hide every
++    // beat except the one targeting slave 0.
++    assign S_AXI_ARVALID  = ar_head_slave & {NS{ar_head_valid}};
+     assign S_AXI_ARID     = { {NS{ar_head_id}} };
+     assign S_AXI_ARADDR   = { {NS{ar_head_addr}} };
+     assign S_AXI_ARLEN    = { {NS{ar_head_len}} };
+@@ -217,19 +234,69 @@
+     assign S_AXI_ARCACHE  = { {NS{ar_head_cache}} };
+     assign S_AXI_ARPROT   = { {NS{ar_head_prot}} };
+ 
+-
+-    //
+-    // Read data channel (R)    
++    // =============
++    // Read Data (R) channel : slave R ports -> master R port
+     //
++    // Pure valid/ready fan-in, no storage.  One slave's beat is forwarded
++    // per cycle (fixed priority); unselected slaves hold their beat
++    // (RVALID held until RREADY - legal AXI).  The tracker clear is NOT
++    // part of the mux: it watches the same beat on the master side.
++    // =============
+ 
+-    assign S_AXI_RREADY  = { {NS(M_AXI_RREADY)} }; // Broadcast single master ready to all slaves
+-
+-    // M_RDATA gets muxed slave response
+-    assign M_AXI_RID[0*3 +: 3] = S_AXI_RID[r_slaveidx]
+-
+-    M_RID gets muxed slave response
+-    M_RLAST gets muxed slave response
+-    M_RREADY
+-
++    // Fixed-priority select: slave 0 highest. r_sel[r] = RVALID[r] and no
++    // higher-priority slave is valid.
++    reg  [NS-1:0] r_sel;
++    reg  [NS:0]   r_hi;
++    integer       r;
++    always @(*) begin
++        r_hi = {NS+1{1'b0}};
++        for (r = 0; r < NS; r = r + 1) begin
++            r_sel[r]  = S_AXI_RVALID[r] & ~r_hi[r];
++            r_hi[r+1] = r_hi[r] | S_AXI_RVALID[r];
++        end
++    end
++
++    // The selected slave's beat (clean zeros when no slave is valid;
++    // M_RVALID = 0 masks it anyway)
++    reg  [AXI_DATA_WIDTH-1:0] rdata_mux;
++    reg  [1:0]                rresp_mux;
++    reg                       rlast_mux;
++    reg  [AXI_ID_WIDTH-1:0]   rid_mux;
++    always @(*) begin
++        rdata_mux = {AXI_DATA_WIDTH{1'b0}};
++        rresp_mux = 2'b00;
++        rlast_mux = 1'b0;
++        rid_mux   = {AXI_ID_WIDTH{1'b0}};
++        for (r = 0; r < NS; r = r + 1)
++            if (r_sel[r]) begin
++                rdata_mux = S_AXI_RDATA [r*AXI_DATA_WIDTH +: AXI_DATA_WIDTH];
++                rresp_mux = S_AXI_RRESP [r*2            +: 2];
++                rlast_mux = S_AXI_RLAST [r];
++                rid_mux   = S_AXI_RID   [r*AXI_ID_WIDTH +: AXI_ID_WIDTH];
++            end
++    end
++
++    assign M_AXI_RVALID[0] = |S_AXI_RVALID;
++    assign M_AXI_RDATA  [0*AXI_DATA_WIDTH +: AXI_DATA_WIDTH] = rdata_mux;
++    assign M_AXI_RRESP  [0*2            +: 2]               = rresp_mux;
++    assign M_AXI_RLAST  [0]                                 = rlast_mux;
++    assign M_AXI_RID    [0*AXI_ID_WIDTH +: AXI_ID_WIDTH]    = rid_mux;
++
++    // Only the selected slave gets ready; everyone else holds its beat.
++    genvar gr;
++    generate
++        for (gr = 0; gr < NS; gr = gr + 1) begin : gen_rready
++            assign S_AXI_RREADY[gr] = M_AXI_RREADY[0] & r_sel[gr];
++        end
++    endgenerate
++
++`ifndef SYNTHESIS
++    // Free protocol check: the beat the master accepted as a completion must
++    // have come from the slave the tracker says that RID belongs to.
++    always @(posedge AXI_ACLK)
++        if (AXI_ARESETn && r_m_last && (r_sel != r_pop_slave))
++            $display("axi_interconnect ERROR: R beat for RID %0d: mux source %b, tracker says %b",
++                     r_m_id, r_sel, r_pop_slave);
++`endif
+ 
+-endmodule
+\ No newline at end of file
++endmodule

@@ -1,0 +1,32 @@
+// commandline options and file lists
+// Mengtian Yang
+// 10/22/24
+// ----------------------------------
+
+// Acceleration options, check doc before using
+// -caxl
+// +speedup
+
+
+// overwrite timescale (comment out if you do not want)
+-timescale=1ns/10ps
+
+// SystemVerilog flag, if you are using Systemverilog
+// Note that SystemVerilog is back compatable with Verilog
+// -sverilog
+
+
+// -y with folder, which contains source files
+// -y models2
+
+// -v with Verilog or SystemVerilog files
+-v
+// List your files here -------------
+// two_bit_counter.v
+// two_bit_test.v
+src/addrdecoder.v
+src/axi_id_tracker.v
+src/sync_fifo.v
+src/axi_interconnect.v
+src/main.v
+tb/tb_ar_r_smoke.v
