@@ -105,6 +105,14 @@ module main(
     wire [NS -1:0]                    S_RVALID;
     wire [NS -1:0]                    S_RREADY;
 
+
+
+
+    axi3_master #( .AXI_ADDR_WIDTH(32), .AXI_DATA_WIDTH(32), .AXI_ID_WIDTH(4) ) master(
+        .AXI_ACLK(i_clk),
+        .AXI_ARESETn(i_reset)
+    );
+
     axi_interconnect #( .AXI_ADDR_WIDTH(32), .AXI_DATA_WIDTH(32), .AXI_ID_WIDTH(4), .NM(1), .NS(4) ) interconnect(
         .AXI_ACLK(i_clk), .AXI_ARESETn(i_reset),
         .M_AXI_AWID(M_AWID),
