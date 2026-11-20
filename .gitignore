@@ -1,2 +1,5 @@
 simv.daidir/
 csrc/
+DVEfiles/
+*.old
+*.vpd

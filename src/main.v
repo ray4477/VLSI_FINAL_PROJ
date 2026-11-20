@@ -190,7 +190,51 @@ module main(
     );
 
 
-
-
+    // One simple memory slave per interconnect slave port
+    genvar gs;
+    generate
+        for (gs = 0; gs < NS; gs = gs + 1) begin : gen_slave
+            axi3_slave #( .AXI_ADDR_WIDTH(AXI_ADDR_WIDTH), .AXI_DATA_WIDTH(AXI_DATA_WIDTH),
+                          .AXI_ID_WIDTH(AXI_ID_WIDTH), .MEM_ADDR_W(10) ) slave (
+                .AXI_ACLK(i_clk), .AXI_ARESETn(i_reset),
+                .S_AXI_AWID   (S_AWID   [gs*AXI_ID_WIDTH   +: AXI_ID_WIDTH]),
+                .S_AXI_AWADDR (S_AWADDR [gs*AXI_ADDR_WIDTH +: AXI_ADDR_WIDTH]),
+                .S_AXI_AWLEN  (S_AWLEN  [gs*4 +: 4]),
+                .S_AXI_AWSIZE (S_AWSIZE [gs*3 +: 3]),
+                .S_AXI_AWBURST(S_AWBURST[gs*2 +: 2]),
+                .S_AXI_AWLOCK (S_AWLOCK [gs]),
+                .S_AXI_AWCACHE(S_AWCACHE[gs*4 +: 4]),
+                .S_AXI_AWPROT (S_AWPROT [gs*3 +: 3]),
+                .S_AXI_AWVALID(S_AWVALID[gs]),
+                .S_AXI_AWREADY(S_AWREADY[gs]),
+                .S_AXI_WID    (S_WID    [gs*AXI_ID_WIDTH   +: AXI_ID_WIDTH]),
+                .S_AXI_WDATA  (S_WDATA  [gs*AXI_DATA_WIDTH +: AXI_DATA_WIDTH]),
+                .S_AXI_WSTRB  (S_WSTRB  [gs*(AXI_DATA_WIDTH/8) +: (AXI_DATA_WIDTH/8)]),
+                .S_AXI_WLAST  (S_WLAST  [gs]),
+                .S_AXI_WVALID (S_WVALID [gs]),
+                .S_AXI_WREADY (S_WREADY [gs]),
+                .S_AXI_BID    (S_BID    [gs*AXI_ID_WIDTH   +: AXI_ID_WIDTH]),
+                .S_AXI_BRESP  (S_BRESP  [gs*2 +: 2]),
+                .S_AXI_BVALID (S_BVALID [gs]),
+                .S_AXI_BREADY (S_BREADY [gs]),
+                .S_AXI_ARID   (S_ARID   [gs*AXI_ID_WIDTH   +: AXI_ID_WIDTH]),
+                .S_AXI_ARADDR (S_ARADDR [gs*AXI_ADDR_WIDTH +: AXI_ADDR_WIDTH]),
+                .S_AXI_ARLEN  (S_ARLEN  [gs*4 +: 4]),
+                .S_AXI_ARSIZE (S_ARSIZE [gs*3 +: 3]),
+                .S_AXI_ARBURST(S_ARBURST[gs*2 +: 2]),
+                .S_AXI_ARLOCK (S_ARLOCK [gs]),
+                .S_AXI_ARCACHE(S_ARCACHE[gs*4 +: 4]),
+                .S_AXI_ARPROT (S_ARPROT [gs*3 +: 3]),
+                .S_AXI_ARVALID(S_ARVALID[gs]),
+                .S_AXI_ARREADY(S_ARREADY[gs]),
+                .S_AXI_RID    (S_RID    [gs*AXI_ID_WIDTH   +: AXI_ID_WIDTH]),
+                .S_AXI_RDATA  (S_RDATA  [gs*AXI_DATA_WIDTH +: AXI_DATA_WIDTH]),
+                .S_AXI_RRESP  (S_RRESP  [gs*2 +: 2]),
+                .S_AXI_RLAST  (S_RLAST  [gs]),
+                .S_AXI_RVALID (S_RVALID [gs]),
+                .S_AXI_RREADY (S_RREADY [gs])
+            );
+        end
+    endgenerate
 
 endmodule

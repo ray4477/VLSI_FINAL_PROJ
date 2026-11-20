@@ -29,5 +29,6 @@ src/axi_id_tracker.v
 src/sync_fifo.v
 src/axi_interconnect.v
 src/master.v
+src/slave.v
 src/main.v
 tb/tb_ar_r_smoke.v
