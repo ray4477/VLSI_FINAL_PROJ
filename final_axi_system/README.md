@@ -1,0 +1,43 @@
+# Final AXI master–interconnect–slave implementation
+
+This folder is a **self-contained copy** of the working complete-system RTL and the two end-to-end regression testbenches. It intentionally does not change `src/`, `tb/`, or any existing `work/` directories.
+
+## Design source (`rtl/`)
+
+- `master.v`, `slave.v`: teammates' source modules
+- `axi_full_system.v`: complete parameterized master–interconnect–slave top level
+- `axi_mm_interconnect.v`: all five channels combined
+- `axi_mm_read_path.v`: AR/R multi-master arbitration and routing
+- `axi_mm_write_path.v`: AW/W/B arbitration and routing
+- `addrdecoder.v`, `axi_id_tracker.v`, `sync_fifo.v`: shared helpers
+
+The primary integrated top-level module is **`axi_full_system`**. The standard tested configuration is 4 slaves, 32-bit address and data, and 4-bit IDs at the master side. The supplied regression scripts test `NM=2`, `NM=3`, and `NM=4`. This design targets the team's implemented subset of AXI3, not a claim of full AXI3 specification compliance.
+
+## Tests (`tb/`)
+
+- `tb_axi_full_system.v`: end-to-end functional integration regression
+- `tb_axi_full_system_stress.v`: end-to-end stress regression
+- `axi_full_system_stress_dut.v`: **test-only wrapper** to inject realistic AW and W stalls; this file is **not** a production RTL module
+
+No intermediate unit-test benches or the original point-to-point master/slave test are included.
+
+## Running the tests on Windows
+
+From this folder, with `iverilog` and `vvp` in `PATH`:
+
+```cmd
+run_all_full_system_tests.bat
+```
+
+Or run each suite independently:
+
+```cmd
+run_full_system.bat
+run_full_system_stress.bat
+```
+
+All scripts invoke the installed Icarus Verilog with `-g2005` and `-DMM_TEST_NM` and automatically test 2, 3, and 4 masters. Generated `build/` outputs and waveforms are ignored by Git. Re-run the scripts after copying this snapshot to a new branch, even if the source tests previously passed in `work/full_system/`.
+
+## Version notes
+
+The stress testbench and test-only wrapper come from the **Phase 6.3 W-stall-gate correction** (the version reported passing in user simulations). The stress runner is the Phase 6.2 runner that explicitly compiles the stress wrapper. All nine RTL files come unchanged from the earlier complete-system integration package. This curated snapshot has not been separately simulated by this packaging process.
