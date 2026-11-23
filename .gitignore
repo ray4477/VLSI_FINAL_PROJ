@@ -1,2 +1,5 @@
 simv.daidir/
-csrc/
+csrc//build/
+*.vcd
+*.vvp
+*.bak
