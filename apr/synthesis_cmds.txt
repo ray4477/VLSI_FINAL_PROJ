@@ -1,0 +1,11 @@
+analyze -format verilog {/home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/rtl/addrdecoder.v /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/rtl/sync_fifo.v /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/rtl/axi_id_tracker.v /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/rtl/axi_mm_read_path.v /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/rtl/axi_mm_write_path.v /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/rtl/axi_mm_interconnect.v}
+
+elaborate axi_mm_interconnect.v
+
+set_operating_conditions -library gscl45nm typical
+remove_wire_load_model
+
+create_clock -name clk -period 10 [get_ports clk]
+compile -exact_map
+
+write -hierarchy -format verilog -output /home/ecelrc/students/dk29868/vlsi1/project/apr/Nov25Run1/interconnect.v
