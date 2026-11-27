@@ -3,3 +3,7 @@ csrc/
 DVEfiles/
 *.old
 *.vpd
+
+# Design Compiler outputs
+final_axi_system/synthesis/*
+!final_axi_system/synthesis/syn.tcl
