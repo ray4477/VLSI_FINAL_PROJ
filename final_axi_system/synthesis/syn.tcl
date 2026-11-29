@@ -44,9 +44,10 @@ compile -map_effort medium
 # ---------------- outputs ----------------
 report_area -hierarchy > reports/area.rpt
 report_timing          > reports/timing.rpt
+report_timing -delay_type min -max_paths 10 > reports/hold_timing.rpt
 report_qor             > reports/qor.rpt
 change_names -rules verilog -hierarchy
 write -hierarchy -format verilog -output netlist/axi_full_system.v
 write -hierarchy -format ddc     -output netlist/axi_full_system.ddc
 
-exit
+# exit
