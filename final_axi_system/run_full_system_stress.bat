@@ -6,7 +6,7 @@ if errorlevel 1 (echo ERROR: iverilog not found in PATH.& exit /b 1)
 where vvp >nul 2>&1
 if errorlevel 1 (echo ERROR: vvp not found in PATH.& exit /b 1)
 if not exist build mkdir build
-set "RTL=rtl\addrdecoder.v rtl\sync_fifo.v rtl\axi_id_tracker.v rtl\axi_mm_read_path.v rtl\axi_mm_write_path.v rtl\axi_mm_interconnect.v rtl\master.v rtl\slave.v rtl\axi_full_system.v tb\axi_full_system_stress_dut.v"
+set "RTL=rtl\addrdecoder.v rtl\sync_fifo.v rtl\axi_id_tracker.v rtl\axi_mm_read_path.v rtl\axi_mm_write_path.v rtl\axi_mm_interconnect.v rtl\master.v rtl\slave_mem.v rtl\slave.v rtl\axi_full_system.v tb\axi_full_system_stress_dut.v"
 set "FAILURES=0"
 call :RUN 2
 call :RUN 3
