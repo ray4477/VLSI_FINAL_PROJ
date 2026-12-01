@@ -41,3 +41,34 @@ All scripts invoke the installed Icarus Verilog with `-g2005` and `-DMM_TEST_NM`
 ## Version notes
 
 The stress testbench and test-only wrapper come from the **Phase 6.3 W-stall-gate correction** (the version reported passing in user simulations). The stress runner is the Phase 6.2 runner that explicitly compiles the stress wrapper. All nine RTL files come unchanged from the earlier complete-system integration package. This curated snapshot has not been separately simulated by this packaging process.
+
+## Lab 3 ARM and TinyML integration
+
+The [Lab 3 AXI SoC](lab3/README.md) connects the course ARM core, TinyML, and
+boot RAM through this interconnect and includes an end-to-end regression.
+
+## AXI and Wishbone bus benchmark
+
+From this directory, with Icarus Verilog, VCS, or Vivado XSim on `PATH`:
+
+```sh
+./run_bus_benchmark.sh 100 > bus_benchmark.csv
+```
+
+The optional argument is the clock frequency in MHz used to convert measured
+bytes per cycle to decimal MB/s. The script produces one row per implementation
+and workload after both simulations pass their response and data checks.
+
+The benchmark drives the project AXI3 interconnect and a two-master,
+round-robin Wishbone B4 pipelined reference. Both paths target the same
+32-bit memory model through their respective interfaces. The comparison
+covers one target and uses synthetic bus masters. It does not exercise the
+Lab 3 ARM or its Wishbone interface.
+
+Each master issues 32 groups with one idle cycle between groups. A group is
+one word or 16 sequential words. Reported group latency includes the first
+cycle the request is offered through the final response, including time
+spent waiting for arbitration or memory service. Throughput includes gaps
+between groups and excludes memory setup and write readback. In mixed
+traffic, master 0 reads and master 1 writes. In `mixed_stalled`, the memory
+admits no beats for two consecutive cycles out of every eight.
