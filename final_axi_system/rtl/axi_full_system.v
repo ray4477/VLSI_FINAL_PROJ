@@ -6,7 +6,7 @@ module axi_full_system #(
     parameter AXI_ADDR_WIDTH = 32,
     parameter AXI_DATA_WIDTH = 32,
     parameter AXI_ID_WIDTH = 4,
-    parameter NM = 2,
+    parameter NM = 4,
     parameter NS = 4,
     parameter MEM_ADDR_W = 10,
     parameter MASTER_ID_WIDTH = (NM <= 1) ? 1 : $clog2(NM),
@@ -316,8 +316,8 @@ module axi_full_system #(
     end endgenerate
 
 `ifndef SYNTHESIS
-    initial if (NM < 2 || NS != 4) begin
-        $display("ERROR: full-system initial verification targets NM >= 2, NS == 4");
+    initial if (NM < 2 || NS < 1) begin
+        $display("ERROR: full-system initial verification targets NM >= 2, NS >= 1");
         $finish;
     end
 `endif

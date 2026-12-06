@@ -81,6 +81,8 @@ module axi_mm_read_path #(
     // ----------------------------------------------------------------------
     // Master-local request FIFO and ID tracker (reuse verified modules).
     // ----------------------------------------------------------------------
+    localparam SLAVE_IDX_W = (NS <= 1) ? 1 : $clog2(NS);
+
     genvar m;
     generate for (m = 0; m < NM; m = m+1) begin : MASTER
         wire [NS-1:0] decoded_slave;
@@ -100,7 +102,7 @@ module axi_mm_read_path #(
             .o_decode(decoded_slave), .o_addr()
         );
         // Reject unmapped / multiple-match destinations rather than silently
-        // queueing an invalid one-hot slave. Mapping currently supports NS=4.
+        // queueing an invalid one-hot slave. Mapping is the top clog2(NS) address bits.
         assign decode_ok = (decoded_slave != {NS{1'b0}}) &&
                            ((decoded_slave & (decoded_slave - 1'b1)) == {NS{1'b0}});
 
@@ -243,10 +245,10 @@ module axi_mm_read_path #(
 
     wire [NM*NS-1:0] r_grant_to_master;
     generate for (m = 0; m < NM; m = m+1) begin : ARB_R
-        reg [$clog2(NS)-1:0] next_slave;
+        reg [SLAVE_IDX_W-1:0] next_slave;
         reg hold_valid;
-        reg [$clog2(NS)-1:0] hold_slave;
-        reg [$clog2(NS)-1:0] chosen_slave;
+        reg [SLAVE_IDX_W-1:0] hold_slave;
+        reg [SLAVE_IDX_W-1:0] chosen_slave;
         reg chosen_valid;
         reg found;
         integer offset;
@@ -318,8 +320,8 @@ module axi_mm_read_path #(
     end endgenerate
 
 `ifndef SYNTHESIS
-    initial if (NM < 1 || NS != 4) begin
-        $display("ERROR: axi_mm_read_path requires NM >= 1 and NS = 4 with the current addrdecoder");
+    initial if (NM < 1 || NS < 1) begin
+        $display("ERROR: axi_mm_read_path requires NM >= 1 and NS >= 1");
         $finish;
     end
     generate for (s = 0; s < NS; s = s+1) begin : INVALID_RID_MONITOR

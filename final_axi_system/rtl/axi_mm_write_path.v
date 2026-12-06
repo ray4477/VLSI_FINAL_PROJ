@@ -2,7 +2,7 @@
 // ============================================================================
 // AXI3 multi-master AW/W/B write path (development module, not a full crossbar).
 //
-// * NM parameterized masters; NS=4 with the existing top-two-address-bit decoder.
+// * NM parameterized masters; NS parameterized; slave chosen by the top clog2(NS) address bits.
 // * Per-master, four-entry AW FIFO and per-master original-ID write tracker.
 // * Independent round-robin AW arbitration at each slave, with held selection
 //   whenever AWVALID is asserted and the slave does not accept it.
@@ -404,8 +404,8 @@ module axi_mm_write_path #(
     end endgenerate
 
 `ifndef SYNTHESIS
-    initial if (NM < 1 || NS != 4 || AXI_DATA_WIDTH % 8 != 0) begin
-        $display("ERROR: axi_mm_write_path requires NM>=1, NS=4 and byte-aligned data width");
+    initial if (NM < 1 || NS < 1 || AXI_DATA_WIDTH % 8 != 0) begin
+        $display("ERROR: axi_mm_write_path requires NM>=1, NS>=1 and byte-aligned data width");
         $finish;
     end
     generate for (s=0; s<NS; s=s+1) begin : INVALID_BID_MONITOR

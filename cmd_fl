@@ -24,11 +24,25 @@
 // List your files here -------------
 // two_bit_counter.v
 // two_bit_test.v
-src/addrdecoder.v
-src/axi_id_tracker.v
-src/sync_fifo.v
-src/axi_interconnect.v
-src/master.v
-src/slave.v
-src/main.v
-tb/tb_ar_r_smoke.v
+// src/addrdecoder.v
+// src/axi_id_tracker.v
+// src/sync_fifo.v
+// src/axi_interconnect.v
+// src/master.v
+// src/slave.v
+// src/main.v
+// tb/tb_ar_r_smoke.v
+
+
+final_axi_system/rtl/addrdecoder.v
+final_axi_system/rtl/axi_full_system.v
+final_axi_system/rtl/axi_id_tracker.v
+final_axi_system/rtl/axi_mm_interconnect.v
+final_axi_system/rtl/axi_mm_read_path.v
+final_axi_system/rtl/axi_mm_write_path.v
+final_axi_system/rtl/master.v
+final_axi_system/rtl/slave_mem.v
+final_axi_system/rtl/slave.v
+final_axi_system/rtl/sync_fifo.v
+final_axi_system/tb/axi_full_system_stress_dut.v
+final_axi_system/tb/tb_axi_full_system.v

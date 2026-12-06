@@ -3,7 +3,7 @@
 // Parameterized AXI3 five-channel multi-master interconnect, development RTL.
 //
 // This top-level composes the independently tested AR/R and AW/W/B paths.
-// - Parameterized number of masters NM; NS=4 using the original decoder.
+// - Parameterized number of masters NM; NS parameterized (top clog2(NS) address bits select the slave).
 // - Per-slave round-robin address arbitration, per-master FIFO/ID tracking.
 // - Slave-facing IDs have {master_port, original_transaction_id}.
 // - No write-data interleaving: one active W burst per master/slave.
