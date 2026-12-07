@@ -1,0 +1,71 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:38:22 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_write/MASTER[1].u_aw_fifo/rd_ptr_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: S_AXI_AWADDR[32]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write/MASTER[1].u_aw_fifo/rd_ptr_reg[0]/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_write/MASTER[1].u_aw_fifo/rd_ptr_reg[0]/Q (DFFPOSX1)
+                                                          0.12       0.12 f
+  u_write/MASTER[1].u_aw_fifo/U948/Y (INVX1)              0.04       0.16 r
+  u_write/MASTER[1].u_aw_fifo/U1015/Y (AND2X1)            0.40       0.56 r
+  u_write/MASTER[1].u_aw_fifo/U949/Y (INVX1)              0.16       0.71 f
+  u_write/MASTER[1].u_aw_fifo/U933/Y (INVX1)              0.16       0.87 r
+  u_write/MASTER[1].u_aw_fifo/U1019/Y (AOI22X1)           0.07       0.93 f
+  u_write/MASTER[1].u_aw_fifo/U64/Y (AND2X2)              0.04       0.97 f
+  u_write/MASTER[1].u_aw_fifo/U65/Y (INVX1)               0.04       1.01 r
+  u_write/MASTER[1].u_aw_fifo/o_rd_data[1] (sync_fifo_WIDTH55_PTR_W2_1)
+                                                          0.00       1.01 r
+  u_write/U691/Y (AOI22X1)                                0.03       1.04 f
+  u_write/U63/Y (BUFX2)                                   0.04       1.08 f
+  u_write/U59/Y (OR2X1)                                   0.04       1.12 f
+  u_write/U55/Y (OR2X1)                                   0.04       1.16 f
+  u_write/U56/Y (OR2X1)                                   0.05       1.21 f
+  u_write/U118/Y (INVX1)                                  0.01       1.22 r
+  u_write/U687/Y (AOI22X1)                                0.01       1.23 f
+  u_write/U422/Y (BUFX2)                                  0.04       1.27 f
+  u_write/U685/Y (OAI21X1)                                0.04       1.31 r
+  u_write/U416/Y (AND2X1)                                 0.45       1.75 r
+  u_write/U418/Y (INVX1)                                  0.19       1.94 f
+  u_write/U887/Y (INVX1)                                  0.47       2.41 r
+  u_write/U633/Y (NAND2X1)                                0.14       2.55 f
+  u_write/U632/Y (OAI21X1)                                0.07       2.61 r
+  u_write/S_AXI_AWADDR[32] (axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5)
+                                                          0.00       2.61 r
+  S_AXI_AWADDR[32] (out)                                  0.00       2.61 r
+  data arrival time                                                  2.61
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -1.00       9.00
+  data required time                                                 9.00
+  --------------------------------------------------------------------------
+  data required time                                                 9.00
+  data arrival time                                                 -2.61
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.39
+
+
+1

@@ -1,0 +1,61 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:37:50 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: S_AXI_RVALID[1]
+              (input port clocked by clk)
+  Endpoint: M_AXI_RID[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  S_AXI_RVALID[1] (in)                                    0.00       1.00 r
+  u_read/S_AXI_RVALID[1] (axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5)
+                                                          0.00       1.00 r
+  u_read/U130/Y (AOI22X1)                                 0.03       1.03 f
+  u_read/U35/Y (BUFX2)                                    0.04       1.07 f
+  u_read/U129/Y (AOI21X1)                                 0.02       1.08 r
+  u_read/U20/Y (BUFX2)                                    0.03       1.12 r
+  u_read/U41/Y (INVX1)                                    0.01       1.13 f
+  u_read/U24/Y (OR2X1)                                    0.04       1.17 f
+  u_read/U23/Y (OR2X1)                                    0.05       1.22 f
+  u_read/U60/Y (INVX1)                                    0.01       1.23 r
+  u_read/U127/Y (AOI22X1)                                 0.01       1.24 f
+  u_read/U36/Y (BUFX2)                                    0.04       1.28 f
+  u_read/U125/Y (OAI21X1)                                 0.41       1.68 r
+  u_read/U62/Y (INVX1)                                    0.38       2.06 f
+  u_read/U80/Y (AOI22X1)                                  0.15       2.21 r
+  u_read/U17/Y (BUFX2)                                    0.03       2.25 r
+  u_read/U65/Y (INVX1)                                    0.06       2.31 f
+  u_read/M_AXI_RID[3] (axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5)
+                                                          0.00       2.31 f
+  M_AXI_RID[3] (out)                                      0.00       2.31 f
+  data arrival time                                                  2.31
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -1.00       9.00
+  data required time                                                 9.00
+  --------------------------------------------------------------------------
+  data required time                                                 9.00
+  data arrival time                                                 -2.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.69
+
+
+1

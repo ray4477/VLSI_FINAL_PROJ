@@ -1,0 +1,95 @@
+ 
+****************************************
+check_design summary:
+Version:     T-2022.03-SP2
+Date:        Mon Dec  7 02:38:05 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                     34
+    Feedthrough (LINT-29)                                          33
+    Shorted outputs (LINT-31)                                       1
+
+Cells                                                              16
+    Cells do not drive (LINT-1)                                    16
+
+Nets                                                               24
+    Unloaded nets (LINT-2)                                         24
+--------------------------------------------------------------------------------
+
+Warning: In design 'axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'B_63' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1104' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'B_83' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'B_94' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1402' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1406' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1443' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1447' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1462' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'C1536' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'B_97' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5', cell 'B_107' does not drive any nets. (LINT-1)
+Warning: In design 'sync_fifo_WIDTH55_PTR_W2', cell 'C960' does not drive any nets. (LINT-1)
+Warning: In design 'sync_fifo_WIDTH55_PTR_W2', cell 'C962' does not drive any nets. (LINT-1)
+Warning: In design 'axi_id_tracker_ID_W4_NS2_D4', cell 'C1594' does not drive any nets. (LINT-1)
+Warning: In design 'axi_id_tracker_ID_W4_NS2_D4', cell 'C1600' does not drive any nets. (LINT-1)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[1].fifo_count_unused[0]' driven by pin 'u_read/MASTER[1].u_ar_fifo/o_count[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[1].fifo_count_unused[1]' driven by pin 'u_read/MASTER[1].u_ar_fifo/o_count[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[1].fifo_count_unused[2]' driven by pin 'u_read/MASTER[1].u_ar_fifo/o_count[2]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[1].tracker_empty_unused' driven by pin 'u_read/MASTER[1].u_read_tracker/o_empty' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[1].pop_slave_unused[0]' driven by pin 'u_read/MASTER[1].u_read_tracker/o_pop_slave[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[1].pop_slave_unused[1]' driven by pin 'u_read/MASTER[1].u_read_tracker/o_pop_slave[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[0].tracker_empty_unused' driven by pin 'u_read/MASTER[0].u_read_tracker/o_empty' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[0].pop_slave_unused[0]' driven by pin 'u_read/MASTER[0].u_read_tracker/o_pop_slave[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[0].pop_slave_unused[1]' driven by pin 'u_read/MASTER[0].u_read_tracker/o_pop_slave[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[0].fifo_count_unused[0]' driven by pin 'u_read/MASTER[0].u_ar_fifo/o_count[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[0].fifo_count_unused[1]' driven by pin 'u_read/MASTER[0].u_ar_fifo/o_count[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_read/MASTER[0].fifo_count_unused[2]' driven by pin 'u_read/MASTER[0].u_ar_fifo/o_count[2]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[0].fifo_count_unused[0]' driven by pin 'u_write/MASTER[0].u_aw_fifo/o_count[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[0].fifo_count_unused[1]' driven by pin 'u_write/MASTER[0].u_aw_fifo/o_count[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[0].fifo_count_unused[2]' driven by pin 'u_write/MASTER[0].u_aw_fifo/o_count[2]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[0].tracker_empty_unused' driven by pin 'u_write/MASTER[0].u_write_tracker/o_empty' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[0].pop_slave_unused[0]' driven by pin 'u_write/MASTER[0].u_write_tracker/o_pop_slave[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[0].pop_slave_unused[1]' driven by pin 'u_write/MASTER[0].u_write_tracker/o_pop_slave[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[1].fifo_count_unused[0]' driven by pin 'u_write/MASTER[1].u_aw_fifo/o_count[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[1].fifo_count_unused[1]' driven by pin 'u_write/MASTER[1].u_aw_fifo/o_count[1]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[1].fifo_count_unused[2]' driven by pin 'u_write/MASTER[1].u_aw_fifo/o_count[2]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[1].tracker_empty_unused' driven by pin 'u_write/MASTER[1].u_write_tracker/o_empty' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[1].pop_slave_unused[0]' driven by pin 'u_write/MASTER[1].u_write_tracker/o_pop_slave[0]' has no loads. (LINT-2)
+Warning: In design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2', net 'u_write/MASTER[1].pop_slave_unused[1]' driven by pin 'u_write/MASTER[1].u_write_tracker/o_pop_slave[1]' has no loads. (LINT-2)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[31]' is connected directly to output port 'o_decode[1]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[31]' is connected directly to output port 'o_addr[31]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[30]' is connected directly to output port 'o_addr[30]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[29]' is connected directly to output port 'o_addr[29]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[28]' is connected directly to output port 'o_addr[28]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[27]' is connected directly to output port 'o_addr[27]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[26]' is connected directly to output port 'o_addr[26]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[25]' is connected directly to output port 'o_addr[25]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[24]' is connected directly to output port 'o_addr[24]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[23]' is connected directly to output port 'o_addr[23]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[22]' is connected directly to output port 'o_addr[22]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[21]' is connected directly to output port 'o_addr[21]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[20]' is connected directly to output port 'o_addr[20]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[19]' is connected directly to output port 'o_addr[19]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[18]' is connected directly to output port 'o_addr[18]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[17]' is connected directly to output port 'o_addr[17]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[16]' is connected directly to output port 'o_addr[16]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[15]' is connected directly to output port 'o_addr[15]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[14]' is connected directly to output port 'o_addr[14]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[13]' is connected directly to output port 'o_addr[13]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[12]' is connected directly to output port 'o_addr[12]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[11]' is connected directly to output port 'o_addr[11]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[10]' is connected directly to output port 'o_addr[10]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[9]' is connected directly to output port 'o_addr[9]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[8]' is connected directly to output port 'o_addr[8]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[7]' is connected directly to output port 'o_addr[7]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[6]' is connected directly to output port 'o_addr[6]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[5]' is connected directly to output port 'o_addr[5]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[4]' is connected directly to output port 'o_addr[4]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[3]' is connected directly to output port 'o_addr[3]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[2]' is connected directly to output port 'o_addr[2]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[1]' is connected directly to output port 'o_addr[1]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', input port 'i_addr[0]' is connected directly to output port 'o_addr[0]'. (LINT-29)
+Warning: In design 'addrdecoder_NS2_AW32', output port 'o_decode[1]' is connected directly to output port 'o_addr[31]'. (LINT-31)
+1

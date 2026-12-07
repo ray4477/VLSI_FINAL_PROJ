@@ -1,0 +1,72 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : wb2axip_wrap_NM2_NS2_ADDR_W8_DATA_W32_ID_W4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:36:04 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_xbar/R3_ARBITRATE_READ_REQUESTS[0].r_mrindex_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_xbar/rerr_outstanding_reg[0][2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_xbar/R3_ARBITRATE_READ_REQUESTS[0].r_mrindex_reg[0]/CLK (DFFPOSX1)
+                                                          0.00       0.00 r
+  u_xbar/R3_ARBITRATE_READ_REQUESTS[0].r_mrindex_reg[0]/Q (DFFPOSX1)
+                                                          0.12       0.12 f
+  u_xbar/U2481/Y (INVX1)                                  0.05       0.17 r
+  u_xbar/U2401/Y (AND2X2)                                 0.04       0.21 r
+  u_xbar/U2807/Y (AOI22X1)                                0.03       0.24 f
+  u_xbar/U2478/Y (INVX1)                                  0.01       0.25 r
+  u_xbar/U1456/Y (NAND3X1)                                0.02       0.27 f
+  u_xbar/U467/Y (BUFX2)                                   0.03       0.30 f
+  u_xbar/U1455/Y (OAI21X1)                                0.05       0.35 r
+  u_xbar/U2371/Y (INVX1)                                  0.05       0.40 f
+  u_xbar/U451/Y (AND2X2)                                  0.04       0.44 f
+  u_xbar/U2370/Y (INVX1)                                  0.02       0.45 r
+  u_xbar/U1310/Y (AOI22X1)                                0.02       0.48 f
+  u_xbar/U563/Y (BUFX2)                                   0.04       0.52 f
+  u_xbar/U1305/Y (NAND3X1)                                0.03       0.55 r
+  u_xbar/U2402/Y (INVX1)                                  0.03       0.58 f
+  u_xbar/U826/Y (NAND3X1)                                 0.03       0.61 r
+  u_xbar/U779/Y (INVX1)                                   0.02       0.64 f
+  u_xbar/U781/Y (INVX1)                                   0.00       0.64 r
+  u_xbar/U824/Y (NAND3X1)                                 0.02       0.65 f
+  u_xbar/U806/Y (BUFX2)                                   0.04       0.70 f
+  u_xbar/U819/Y (NAND3X1)                                 0.03       0.72 r
+  u_xbar/U787/Y (INVX1)                                   0.03       0.75 f
+  u_xbar/U790/Y (INVX1)                                   0.02       0.77 r
+  u_xbar/U2417/Y (INVX1)                                  0.05       0.83 f
+  u_xbar/U800/Y (AOI22X1)                                 0.05       0.88 r
+  u_xbar/U547/Y (BUFX2)                                   0.04       0.91 r
+  u_xbar/U798/Y (NAND2X1)                                 0.01       0.93 f
+  u_xbar/rerr_outstanding_reg[0][2]/D (DFFPOSX1)          0.00       0.93 f
+  data arrival time                                                  0.93
+
+  clock clk (rise edge)                                   1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  u_xbar/rerr_outstanding_reg[0][2]/CLK (DFFPOSX1)        0.00       1.00 r
+  library setup time                                     -0.06       0.94
+  data required time                                                 0.94
+  --------------------------------------------------------------------------
+  data required time                                                 0.94
+  data arrival time                                                 -0.93
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+1

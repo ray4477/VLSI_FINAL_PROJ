@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : wb2axip_wrap_NM4_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:31:35 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              22.00
+  Critical Path Length:          3.30
+  Critical Path Slack:           5.65
+  Critical Path Clk Period:     10.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         33
+  Hierarchical Port Count:       4602
+  Leaf Cell Count:              15905
+  Buf/Inv Cell Count:            6061
+  Buf Cell Count:                1936
+  Inv Cell Count:                4125
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     13289
+  Sequential Cell Count:         2616
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    31597.968481
+  Noncombinational Area: 20870.709137
+  Buf/Inv Area:          10350.411245
+  Total Buffer Area:          4542.82
+  Total Inverter Area:        5807.59
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:             52468.677618
+  Design Area:           52468.677618
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         16732
+  Nets With Violations:          4420
+  Max Trans Violations:             0
+  Max Cap Violations:            4420
+  -----------------------------------
+
+
+  Hostname: daisy.ece.utexas.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    2.35
+  Logic Optimization:                  3.15
+  Mapping Optimization:               28.84
+  -----------------------------------------
+  Overall Compile Time:               36.49
+  Overall Compile Wall Clock Time:    36.99
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

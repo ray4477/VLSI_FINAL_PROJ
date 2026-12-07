@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:26:47 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: M_AXI_ARID[0]
+              (input port clocked by clk)
+  Endpoint: u_read/MASTER[0].u_ar_fifo/mem_reg[1][41]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 f
+  M_AXI_ARID[0] (in)                                      0.00       1.00 f
+  u_read/M_AXI_ARID[0] (axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5)
+                                                          0.00       1.00 f
+  u_read/MASTER[0].u_read_tracker/i_req_id[0] (axi_id_tracker_ID_W4_NS2_D4_0)
+                                                          0.00       1.00 f
+  u_read/MASTER[0].u_read_tracker/U399/Y (INVX1)          0.10       1.10 r
+  u_read/MASTER[0].u_read_tracker/U295/Y (XNOR2X1)        0.06       1.16 r
+  u_read/MASTER[0].u_read_tracker/U292/Y (NOR3X1)         0.04       1.21 f
+  u_read/MASTER[0].u_read_tracker/U291/Y (NAND3X1)        0.03       1.24 r
+  u_read/MASTER[0].u_read_tracker/U102/Y (BUFX2)          0.04       1.28 r
+  u_read/MASTER[0].u_read_tracker/U97/Y (AND2X1)          0.05       1.32 r
+  u_read/MASTER[0].u_read_tracker/U85/Y (OR2X1)           0.04       1.36 r
+  u_read/MASTER[0].u_read_tracker/U81/Y (OR2X1)           0.07       1.43 r
+  u_read/MASTER[0].u_read_tracker/U387/Y (INVX1)          0.06       1.49 f
+  u_read/MASTER[0].u_read_tracker/U354/Y (OR2X1)          0.05       1.54 f
+  u_read/MASTER[0].u_read_tracker/U355/Y (INVX1)          0.04       1.58 r
+  u_read/MASTER[0].u_read_tracker/U8/Y (AOI22X1)          0.03       1.61 f
+  u_read/MASTER[0].u_read_tracker/U104/Y (AND2X2)         0.04       1.65 f
+  u_read/MASTER[0].u_read_tracker/U105/Y (INVX1)          0.01       1.66 r
+  u_read/MASTER[0].u_read_tracker/U93/Y (OR2X1)           0.04       1.69 r
+  u_read/MASTER[0].u_read_tracker/U94/Y (INVX1)           0.02       1.71 f
+  u_read/MASTER[0].u_read_tracker/U129/Y (NAND3X1)        0.03       1.74 r
+  u_read/MASTER[0].u_read_tracker/U128/Y (OAI21X1)        0.02       1.77 f
+  u_read/MASTER[0].u_read_tracker/o_req_ok (axi_id_tracker_ID_W4_NS2_D4_0)
+                                                          0.00       1.77 f
+  u_read/U621/Y (NAND2X1)                                 0.01       1.78 r
+  u_read/U34/Y (OR2X2)                                    0.05       1.83 r
+  u_read/U35/Y (INVX1)                                    0.02       1.85 f
+  u_read/MASTER[0].u_ar_fifo/i_wr_valid (sync_fifo_WIDTH55_PTR_W2_0)
+                                                          0.00       1.85 f
+  u_read/MASTER[0].u_ar_fifo/U61/Y (AND2X1)               0.03       1.88 f
+  u_read/MASTER[0].u_ar_fifo/U62/Y (INVX1)                0.01       1.89 r
+  u_read/MASTER[0].u_ar_fifo/U927/Y (INVX1)               0.03       1.92 f
+  u_read/MASTER[0].u_ar_fifo/U301/Y (NAND3X1)             0.03       1.95 r
+  u_read/MASTER[0].u_ar_fifo/U953/Y (INVX1)               0.02       1.97 f
+  u_read/MASTER[0].u_ar_fifo/U952/Y (INVX1)               0.76       2.73 r
+  u_read/MASTER[0].u_ar_fifo/U941/Y (INVX1)               0.19       2.92 f
+  u_read/MASTER[0].u_ar_fifo/U933/Y (INVX1)               0.29       3.21 r
+  u_read/MASTER[0].u_ar_fifo/U217/Y (OAI21X1)             0.08       3.28 f
+  u_read/MASTER[0].u_ar_fifo/mem_reg[1][41]/D (DFFPOSX1)
+                                                          0.00       3.28 f
+  data arrival time                                                  3.28
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  u_read/MASTER[0].u_ar_fifo/mem_reg[1][41]/CLK (DFFPOSX1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.06       9.94
+  data required time                                                 9.94
+  --------------------------------------------------------------------------
+  data required time                                                 9.94
+  data arrival time                                                 -3.28
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.66
+
+
+1

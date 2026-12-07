@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : area
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:37:49 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    gscl45nm (File: /home/ecelrc/students/myang3/vlsi1_24/lab3/gscl45nm.db)
+
+Number of ports:                         1644
+Number of nets:                          6600
+Number of cells:                         5403
+Number of combinational cells:           4584
+Number of sequential cells:               626
+Number of macros/black boxes:               0
+Number of buf/inv:                       1867
+Number of references:                       2
+
+Combinational area:              10423.622066
+Buf/Inv area:                     3174.814422
+Noncombinational area:            5402.581558
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 15826.203624
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  --------------------------------------------------------------------------------------------------------
+axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2
+                                  15826.2036    100.0      0.0000     0.0000  0.0000  axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2
+u_read                             7825.1081     49.4    345.8741    30.9738  0.0000  axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5
+u_read/MASTER[0].u_ar_fifo         4241.0640     26.8   2438.0134  1803.0506  0.0000  sync_fifo_WIDTH55_PTR_W2_0
+u_read/MASTER[0].u_decode             1.4079      0.0      1.4079     0.0000  0.0000  addrdecoder_NS2_AW32_0
+u_read/MASTER[0].u_read_tracker    3205.7883     20.3   2379.8202   825.9680  0.0000  axi_id_tracker_ID_W4_NS2_D4_0
+u_write                            8001.0956     50.6    424.2472   113.5706  0.0000  axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM1_NS2_MASTER_ID_WIDTH1_EXT_ID_WIDTH5
+u_write/MASTER[0].u_aw_decode         1.4079      0.0      1.4079     0.0000  0.0000  addrdecoder_NS2_AW32_1
+u_write/MASTER[0].u_aw_fifo        4256.0816     26.9   2453.0310  1803.0506  0.0000  sync_fifo_WIDTH55_PTR_W2_1
+u_write/MASTER[0].u_write_tracker  3205.7883     20.3   2379.8202   825.9680  0.0000  axi_id_tracker_ID_W4_NS2_D4_1
+--------------------------------  ----------  -------  ----------  ---------  ------  --------------------------------------------------------------------------------------------------------
+Total                                                  10423.6221  5402.5816  0.0000
+
+1

@@ -1,0 +1,75 @@
+ 
+****************************************
+Report : area
+Design : wb2axip_wrap_NM2_NS1_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:30:20 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'wb2axip_wrap_NM2_NS1_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    gscl45nm (File: /home/ecelrc/students/myang3/vlsi1_24/lab3/gscl45nm.db)
+
+Number of ports:                         2636
+Number of nets:                          7595
+Number of cells:                         5242
+Number of combinational cells:           4118
+Number of sequential cells:              1104
+Number of macros/black boxes:               0
+Number of buf/inv:                       2044
+Number of references:                       2
+
+Combinational area:               9160.735824
+Buf/Inv area:                     3307.626325
+Noncombinational area:            8807.822205
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 17968.558029
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area           Local cell area
+                                  -------------------  ---------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-     Noncombi-  Black-
+                                  Total       Total    national   national   boxes   Design
+--------------------------------  ----------  -------  ---------  ---------  ------  ---------------------------------------------
+wb2axip_wrap_NM2_NS1_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3
+                                  17968.5580    100.0     1.4079     0.0000  0.0000  wb2axip_wrap_NM2_NS1_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3
+u_xbar                            17967.1501    100.0  4283.3010  2106.2184  0.0000  axixbar_32_32_4_2_1_00000000_00000000_0_4_0_3
+u_xbar/R1_DECODE_READ_REQUEST[0].arskid
+                                    805.3188      4.5   310.6766   494.6422  0.0000  skidbuffer_0_61_2
+u_xbar/R1_DECODE_READ_REQUEST[0].rdaddr
+                                    817.0513      4.5   314.4310   502.6203  0.0000  addrdecode_1_32_29_00000000_00000000_1_2
+u_xbar/R1_DECODE_READ_REQUEST[1].arskid
+                                    805.3188      4.5   310.6766   494.6422  0.0000  skidbuffer_0_61_1
+u_xbar/R1_DECODE_READ_REQUEST[1].rdaddr
+                                    817.0513      4.5   314.4310   502.6203  0.0000  addrdecode_1_32_29_00000000_00000000_1_1
+u_xbar/R6_READ_RETURN_CHANNEL[0].rskid
+                                   1192.9606      6.6   554.7126   638.2480  0.0000  skidbuffer_0_1_39_0
+u_xbar/R6_READ_RETURN_CHANNEL[1].rskid
+                                   1192.9606      6.6   554.7126   638.2480  0.0000  skidbuffer_0_1_39_1
+u_xbar/W1_DECODE_WRITE_REQUEST[0].awskid
+                                    805.3188      4.5   310.6766   494.6422  0.0000  skidbuffer_0_61_0
+u_xbar/W1_DECODE_WRITE_REQUEST[0].wraddr
+                                    817.0513      4.5   314.4310   502.6203  0.0000  addrdecode_1_32_29_00000000_00000000_1_0
+u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid
+                                   1136.6446      6.3   530.3090   606.3356  0.0000  skidbuffer_1_37_0
+u_xbar/W1_DECODE_WRITE_REQUEST[1].awskid
+                                    805.3188      4.5   310.6766   494.6422  0.0000  skidbuffer_0_61_3
+u_xbar/W1_DECODE_WRITE_REQUEST[1].wraddr
+                                    817.0513      4.5   314.4310   502.6203  0.0000  addrdecode_1_32_29_00000000_00000000_1_3
+u_xbar/W1_DECODE_WRITE_REQUEST[1].wskid
+                                   1136.6446      6.3   530.3090   606.3356  0.0000  skidbuffer_1_37_1
+u_xbar/W6_WRITE_RETURN_CHANNEL[0].bskid
+                                    214.4701      1.2   102.7767   111.6934  0.0000  skidbuffer_0_1_6_0
+u_xbar/W6_WRITE_RETURN_CHANNEL[1].bskid
+                                    214.4701      1.2   102.7767   111.6934  0.0000  skidbuffer_0_1_6_1
+--------------------------------  ----------  -------  ---------  ---------  ------  ---------------------------------------------
+Total                                                  9160.7358  8807.8222  0.0000
+
+1

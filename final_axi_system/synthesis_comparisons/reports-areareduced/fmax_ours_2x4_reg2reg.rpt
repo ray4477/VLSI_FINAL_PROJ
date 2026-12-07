@@ -1,0 +1,76 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH8_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:33:00 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_write/ARB_B[0].next_slave_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_write/MASTER[0].u_write_tracker/cnt_reg[2][1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write/ARB_B[0].next_slave_reg[1]/CLK (DFFSR)          0.00       0.00 r
+  u_write/ARB_B[0].next_slave_reg[1]/Q (DFFSR)            0.11       0.11 r
+  u_write/U127/Y (BUFX2)                                  0.03       0.14 r
+  u_write/U113/Y (INVX1)                                  0.02       0.16 f
+  u_write/U164/Y (XNOR2X1)                                0.03       0.19 f
+  u_write/U1671/Y (NAND3X1)                               0.03       0.23 r
+  u_write/U125/Y (INVX1)                                  0.02       0.25 f
+  u_write/U119/Y (OR2X2)                                  0.05       0.30 f
+  u_write/U94/Y (OR2X2)                                   0.04       0.33 f
+  u_write/U1686/Y (AOI21X1)                               0.03       0.36 r
+  u_write/U1687/Y (OAI21X1)                               0.02       0.38 f
+  u_write/U168/Y (AND2X2)                                 0.04       0.42 f
+  u_write/U160/Y (AND2X2)                                 0.04       0.46 f
+  u_write/U1695/Y (AOI22X1)                               0.04       0.50 r
+  u_write/U188/Y (AND2X2)                                 0.03       0.53 r
+  u_write/U7/Y (INVX2)                                    0.03       0.56 f
+  u_write/MASTER[0].u_write_tracker/i_pop_id[1] (axi_id_tracker_ID_W4_NS4_D4_2)
+                                                          0.00       0.56 f
+  u_write/MASTER[0].u_write_tracker/U227/Y (XNOR2X1)      0.04       0.60 r
+  u_write/MASTER[0].u_write_tracker/U457/Y (NAND3X1)      0.02       0.61 f
+  u_write/MASTER[0].u_write_tracker/U123/Y (BUFX2)        0.04       0.65 f
+  u_write/MASTER[0].u_write_tracker/U472/Y (OAI21X1)      0.04       0.70 r
+  u_write/MASTER[0].u_write_tracker/U276/Y (BUFX4)        0.03       0.72 r
+  u_write/MASTER[0].u_write_tracker/U117/Y (INVX1)        0.02       0.74 f
+  u_write/MASTER[0].u_write_tracker/U327/Y (AND2X2)       0.04       0.78 f
+  u_write/MASTER[0].u_write_tracker/U111/Y (AND2X2)       0.03       0.81 f
+  u_write/MASTER[0].u_write_tracker/U119/Y (OR2X2)        0.04       0.85 f
+  u_write/MASTER[0].u_write_tracker/U101/Y (OR2X2)        0.04       0.89 f
+  u_write/MASTER[0].u_write_tracker/U102/Y (XNOR2X1)      0.03       0.92 f
+  u_write/MASTER[0].u_write_tracker/U255/Y (INVX1)        0.00       0.92 r
+  u_write/MASTER[0].u_write_tracker/U253/Y (NAND2X1)      0.01       0.93 f
+  u_write/MASTER[0].u_write_tracker/U254/Y (NAND2X1)      0.03       0.96 r
+  u_write/MASTER[0].u_write_tracker/cnt_reg[2][1]/D (DFFSR)
+                                                          0.00       0.96 r
+  data arrival time                                                  0.96
+
+  clock clk (rise edge)                                   1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  u_write/MASTER[0].u_write_tracker/cnt_reg[2][1]/CLK (DFFSR)
+                                                          0.00       1.00 r
+  library setup time                                     -0.08       0.92
+  data required time                                                 0.92
+  --------------------------------------------------------------------------
+  data required time                                                 0.92
+  data arrival time                                                 -0.96
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+
+1

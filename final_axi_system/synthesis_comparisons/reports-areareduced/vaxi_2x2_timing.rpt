@@ -1,0 +1,63 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : verilog_axi_wrap_NM2_NS2_ADDR_W32_DATA_W32_ID_W4_KEEP_REG0
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:28:22 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: M_AXI_RREADY[0]
+              (input port clocked by clk)
+  Endpoint: S_AXI_RREADY[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 f
+  M_AXI_RREADY[0] (in)                                    0.00       1.00 f
+  u_xbar/s_axi_rready[0] (axi_crossbar_2_2_32_32_4_5_0000000200000002_0000000400000004_1_0_0000001f0000001f_0000000400000004_0_0_0_0_0_0_0_0_0_0)
+                                                          0.00       1.00 f
+  u_xbar/axi_crossbar_rd_inst/s_axi_rready[0] (axi_crossbar_rd_2_2_32_32_4_4_5_0_1_0_1_0000000200000002_0000000400000004_1_0_0000001f0000001f_f_0000000400000004_0_0_0)
+                                                          0.00       1.00 f
+  u_xbar/axi_crossbar_rd_inst/s_ifaces[0].reg_inst/s_axi_rready (axi_register_rd_32_32_4_4_0_1_0_1_0_0_0)
+                                                          0.00       1.00 f
+  u_xbar/axi_crossbar_rd_inst/s_ifaces[0].reg_inst/m_axi_rready (axi_register_rd_32_32_4_4_0_1_0_1_0_0_0)
+                                                          0.00       1.00 f
+  u_xbar/axi_crossbar_rd_inst/U748/Y (AND2X1)             0.04       1.04 f
+  u_xbar/axi_crossbar_rd_inst/U602/Y (NAND3X1)            0.03       1.07 r
+  u_xbar/axi_crossbar_rd_inst/U27/Y (BUFX2)               0.04       1.11 r
+  u_xbar/axi_crossbar_rd_inst/U17/Y (AND2X1)              0.05       1.16 r
+  u_xbar/axi_crossbar_rd_inst/U60/Y (INVX1)               0.02       1.18 f
+  u_xbar/axi_crossbar_rd_inst/m_ifaces[1].reg_inst/s_axi_rready (axi_register_rd_32_32_4_5_0_1_0_1_1_0_1)
+                                                          0.00       1.18 f
+  u_xbar/axi_crossbar_rd_inst/m_ifaces[1].reg_inst/m_axi_rready (axi_register_rd_32_32_4_5_0_1_0_1_1_0_1)
+                                                          0.00       1.18 f
+  u_xbar/axi_crossbar_rd_inst/m_axi_rready[1] (axi_crossbar_rd_2_2_32_32_4_4_5_0_1_0_1_0000000200000002_0000000400000004_1_0_0000001f0000001f_f_0000000400000004_0_0_0)
+                                                          0.00       1.18 f
+  u_xbar/m_axi_rready[1] (axi_crossbar_2_2_32_32_4_5_0000000200000002_0000000400000004_1_0_0000001f0000001f_0000000400000004_0_0_0_0_0_0_0_0_0_0)
+                                                          0.00       1.18 f
+  S_AXI_RREADY[1] (out)                                   0.00       1.18 f
+  data arrival time                                                  1.18
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -1.00       9.00
+  data required time                                                 9.00
+  --------------------------------------------------------------------------
+  data required time                                                 9.00
+  data arrival time                                                 -1.18
+  --------------------------------------------------------------------------
+  slack (MET)                                                        7.82
+
+
+1

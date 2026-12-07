@@ -1,0 +1,58 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:27:41 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: AXI_ARESETn
+              (input port clocked by clk)
+  Endpoint: S_AXI_RREADY[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 r
+  AXI_ARESETn (in)                                        0.00       1.00 r
+  u_read/AXI_ARESETn (axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4_MASTER_ID_WIDTH2_EXT_ID_WIDTH6)
+                                                          0.00       1.00 r
+  u_read/U2064/Y (INVX1)                                  0.10       1.10 f
+  u_read/U2063/Y (INVX1)                                  0.04       1.14 r
+  u_read/U1989/Y (INVX1)                                  0.04       1.18 f
+  u_read/U1920/Y (INVX1)                                  0.62       1.80 r
+  u_read/U1919/Y (INVX1)                                  0.21       2.01 f
+  u_read/U1868/Y (INVX1)                                  0.40       2.41 r
+  u_read/U2044/Y (AND2X1)                                 0.02       2.43 r
+  u_read/U1579/Y (AND2X1)                                 0.10       2.54 r
+  u_read/U467/Y (AOI22X1)                                 0.06       2.59 f
+  u_read/U465/Y (NAND2X1)                                 0.05       2.64 r
+  u_read/S_AXI_RREADY[2] (axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4_MASTER_ID_WIDTH2_EXT_ID_WIDTH6)
+                                                          0.00       2.64 r
+  S_AXI_RREADY[2] (out)                                   0.00       2.64 r
+  data arrival time                                                  2.64
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -1.00       9.00
+  data required time                                                 9.00
+  --------------------------------------------------------------------------
+  data required time                                                 9.00
+  data arrival time                                                 -2.64
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.36
+
+
+1

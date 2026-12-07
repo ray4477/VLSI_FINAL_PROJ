@@ -1,0 +1,137 @@
+ 
+****************************************
+check_design summary:
+Version:     T-2022.03-SP2
+Date:        Mon Dec  7 02:30:36 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                              53
+    Cells do not drive (LINT-1)                                    20
+    Connected to power or ground (LINT-32)                         32
+    Nets connected to multiple pins on same cell (LINT-33)          1
+
+Nets                                                               32
+    Unloaded nets (LINT-2)                                         32
+--------------------------------------------------------------------------------
+
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C5193' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C5279' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C5367' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C5455' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C5978' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C5979' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6013' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6014' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6025' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6026' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6057' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6058' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6073' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6074' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6105' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6112' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6129' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6130' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6161' does not drive any nets. (LINT-1)
+Warning: In design 'axixbar_32_32_4_2_4_0_4_0_3_401242', cell 'C6167' does not drive any nets. (LINT-1)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_4' driven by pin 'u_xbar/M_AXI_ARLEN[4]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_5' driven by pin 'u_xbar/M_AXI_ARLEN[5]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_6' driven by pin 'u_xbar/M_AXI_ARLEN[6]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_7' driven by pin 'u_xbar/M_AXI_ARLEN[7]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_12' driven by pin 'u_xbar/M_AXI_ARLEN[12]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_13' driven by pin 'u_xbar/M_AXI_ARLEN[13]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_14' driven by pin 'u_xbar/M_AXI_ARLEN[14]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_15' driven by pin 'u_xbar/M_AXI_ARLEN[15]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_20' driven by pin 'u_xbar/M_AXI_ARLEN[20]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_21' driven by pin 'u_xbar/M_AXI_ARLEN[21]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_22' driven by pin 'u_xbar/M_AXI_ARLEN[22]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8_23' driven by pin 'u_xbar/M_AXI_ARLEN[23]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8[28]' driven by pin 'u_xbar/M_AXI_ARLEN[28]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8[29]' driven by pin 'u_xbar/M_AXI_ARLEN[29]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8[30]' driven by pin 'u_xbar/M_AXI_ARLEN[30]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_arlen8[31]' driven by pin 'u_xbar/M_AXI_ARLEN[31]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_4' driven by pin 'u_xbar/M_AXI_AWLEN[4]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_5' driven by pin 'u_xbar/M_AXI_AWLEN[5]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_6' driven by pin 'u_xbar/M_AXI_AWLEN[6]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_7' driven by pin 'u_xbar/M_AXI_AWLEN[7]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_12' driven by pin 'u_xbar/M_AXI_AWLEN[12]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_13' driven by pin 'u_xbar/M_AXI_AWLEN[13]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_14' driven by pin 'u_xbar/M_AXI_AWLEN[14]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_15' driven by pin 'u_xbar/M_AXI_AWLEN[15]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_20' driven by pin 'u_xbar/M_AXI_AWLEN[20]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_21' driven by pin 'u_xbar/M_AXI_AWLEN[21]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_22' driven by pin 'u_xbar/M_AXI_AWLEN[22]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8_23' driven by pin 'u_xbar/M_AXI_AWLEN[23]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8[28]' driven by pin 'u_xbar/M_AXI_AWLEN[28]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8[29]' driven by pin 'u_xbar/M_AXI_AWLEN[29]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8[30]' driven by pin 'u_xbar/M_AXI_AWLEN[30]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', net 'm_awlen8[31]' driven by pin 'u_xbar/M_AXI_AWLEN[31]' has no loads. (LINT-2)
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[15]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[14]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[13]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[12]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[7]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[6]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[5]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWLEN[4]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[7]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[6]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[5]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[4]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[3]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[2]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[1]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_AWQOS[0]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[15]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[14]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[13]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[12]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[7]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[6]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[5]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARLEN[4]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[7]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[6]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[5]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[4]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[3]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[2]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[1]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', a pin on submodule 'u_xbar' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'S_AXI_ARQOS[0]' is connected to logic 0. 
+Warning: In design 'wb2axip_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3', the same net is connected to more than one pin on submodule 'u_xbar'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'S_AXI_AWLEN[15]', 'S_AXI_AWLEN[14]'', 'S_AXI_AWLEN[13]', 'S_AXI_AWLEN[12]', 'S_AXI_AWLEN[7]', 'S_AXI_AWLEN[6]', 'S_AXI_AWLEN[5]', 'S_AXI_AWLEN[4]', 'S_AXI_AWQOS[7]', 'S_AXI_AWQOS[6]', 'S_AXI_AWQOS[5]', 'S_AXI_AWQOS[4]', 'S_AXI_AWQOS[3]', 'S_AXI_AWQOS[2]', 'S_AXI_AWQOS[1]', 'S_AXI_AWQOS[0]', 'S_AXI_ARLEN[15]', 'S_AXI_ARLEN[14]', 'S_AXI_ARLEN[13]', 'S_AXI_ARLEN[12]', 'S_AXI_ARLEN[7]', 'S_AXI_ARLEN[6]', 'S_AXI_ARLEN[5]', 'S_AXI_ARLEN[4]', 'S_AXI_ARQOS[7]', 'S_AXI_ARQOS[6]', 'S_AXI_ARQOS[5]', 'S_AXI_ARQOS[4]', 'S_AXI_ARQOS[3]', 'S_AXI_ARQOS[2]', 'S_AXI_ARQOS[1]', 'S_AXI_ARQOS[0]'.
+1

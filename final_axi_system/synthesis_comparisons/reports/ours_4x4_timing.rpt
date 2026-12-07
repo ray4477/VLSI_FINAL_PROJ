@@ -1,0 +1,86 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:39:33 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_write/MASTER[2].u_aw_fifo/rd_ptr_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: S_AXI_AWADDR[30]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write/MASTER[2].u_aw_fifo/rd_ptr_reg[0]/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_write/MASTER[2].u_aw_fifo/rd_ptr_reg[0]/Q (DFFPOSX1)
+                                                          0.12       0.12 f
+  u_write/MASTER[2].u_aw_fifo/U983/Y (INVX1)              0.04       0.16 r
+  u_write/MASTER[2].u_aw_fifo/U1048/Y (AND2X1)            0.41       0.57 r
+  u_write/MASTER[2].u_aw_fifo/U984/Y (INVX1)              0.16       0.73 f
+  u_write/MASTER[2].u_aw_fifo/U965/Y (INVX1)              0.16       0.89 r
+  u_write/MASTER[2].u_aw_fifo/U1050/Y (AOI22X1)           0.06       0.96 f
+  u_write/MASTER[2].u_aw_fifo/U912/Y (BUFX2)              0.04       1.00 f
+  u_write/MASTER[2].u_aw_fifo/U3/Y (AND2X1)               0.03       1.03 f
+  u_write/MASTER[2].u_aw_fifo/U910/Y (INVX1)              0.04       1.07 r
+  u_write/MASTER[2].u_aw_fifo/o_rd_data[0] (sync_fifo_WIDTH57_PTR_W2_2)
+                                                          0.00       1.07 r
+  u_write/U61/Y (AOI22X1)                                 0.04       1.10 f
+  u_write/U196/Y (AND2X2)                                 0.04       1.14 f
+  u_write/U146/Y (OR2X1)                                  0.04       1.18 f
+  u_write/U158/Y (OR2X1)                                  0.06       1.24 f
+  u_write/U2322/Y (INVX1)                                 0.04       1.27 r
+  u_write/U190/Y (OR2X2)                                  0.05       1.32 r
+  u_write/U192/Y (OR2X1)                                  0.04       1.36 r
+  u_write/U140/Y (OR2X1)                                  0.06       1.42 r
+  u_write/U2323/Y (INVX1)                                 0.04       1.46 f
+  u_write/U1942/Y (NOR3X1)                                0.05       1.51 r
+  u_write/U266/Y (INVX1)                                  0.03       1.53 f
+  u_write/U191/Y (OR2X1)                                  0.04       1.57 f
+  u_write/U143/Y (OR2X1)                                  0.06       1.63 f
+  u_write/U222/Y (AND2X2)                                 0.04       1.67 f
+  u_write/U1939/Y (NAND3X1)                               0.04       1.71 r
+  u_write/U2324/Y (INVX1)                                 0.03       1.74 f
+  u_write/U1938/Y (AOI22X1)                               0.04       1.78 r
+  u_write/U546/Y (AND2X2)                                 0.03       1.81 r
+  u_write/U563/Y (INVX1)                                  0.01       1.83 f
+  u_write/U92/Y (AND2X1)                                  0.04       1.87 f
+  u_write/U542/Y (INVX1)                                  0.00       1.87 r
+  u_write/U1934/Y (OAI21X1)                               0.02       1.89 f
+  u_write/U2448/Y (INVX1)                                 0.03       1.91 r
+  u_write/U2384/Y (AND2X1)                                0.40       2.31 r
+  u_write/U2327/Y (INVX1)                                 0.16       2.47 f
+  u_write/U2302/Y (INVX1)                                 0.18       2.65 r
+  u_write/U1744/Y (AOI22X1)                               0.06       2.71 f
+  u_write/U1743/Y (NAND2X1)                               0.06       2.77 r
+  u_write/S_AXI_AWADDR[30] (axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4_MASTER_ID_WIDTH2_EXT_ID_WIDTH6)
+                                                          0.00       2.77 r
+  S_AXI_AWADDR[30] (out)                                  0.00       2.77 r
+  data arrival time                                                  2.77
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -1.00       9.00
+  data required time                                                 9.00
+  --------------------------------------------------------------------------
+  data required time                                                 9.00
+  data arrival time                                                 -2.77
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.23
+
+
+1

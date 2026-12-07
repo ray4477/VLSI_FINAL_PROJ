@@ -1,0 +1,153 @@
+ 
+****************************************
+Report : area
+Design : verilog_axi_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_KEEP_REG0
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:28:43 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'verilog_axi_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_KEEP_REG0' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    gscl45nm (File: /home/ecelrc/students/myang3/vlsi1_24/lab3/gscl45nm.db)
+
+Number of ports:                         7360
+Number of nets:                         15879
+Number of cells:                         9670
+Number of combinational cells:           8410
+Number of sequential cells:              1170
+Number of macros/black boxes:               0
+Number of buf/inv:                       3589
+Number of references:                       1
+
+Combinational area:              18649.043014
+Buf/Inv area:                     5500.665186
+Noncombinational area:            9334.376793
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 27983.419807
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------------------------------------------------------------------------------
+verilog_axi_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_KEEP_REG0
+                                  27983.4198    100.0      0.0000     0.0000  0.0000  verilog_axi_wrap_NM2_NS4_ADDR_W32_DATA_W32_ID_W4_KEEP_REG0
+u_xbar                            27983.4198    100.0      0.0000     0.0000  0.0000  axi_crossbar_2_4_32_32_4_5_0000000200000002_0000000400000004_1_0_0_0_0_0_0_00_00_00_00_00_006949
+u_xbar/axi_crossbar_rd_inst       10850.2158     38.8   3918.6549   319.1240  0.0000  axi_crossbar_rd_2_4_32_32_4_4_5_0_1_0_1_0000000200000002_0000000400000004_1_0_ff_0_0_0_006949
+u_xbar/axi_crossbar_rd_inst/m_ifaces[0].a_arb_inst
+                                    132.8119      0.5     77.4345    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_4
+u_xbar/axi_crossbar_rd_inst/m_ifaces[0].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_8
+u_xbar/axi_crossbar_rd_inst/m_ifaces[0].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_7
+u_xbar/axi_crossbar_rd_inst/m_ifaces[0].reg_inst
+                                    874.7752      3.1    332.2644   542.5108  0.0000  axi_register_rd_32_32_4_5_0_1_0_1_1_0_0
+u_xbar/axi_crossbar_rd_inst/m_ifaces[1].a_arb_inst
+                                    132.8119      0.5     77.4345    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_3
+u_xbar/axi_crossbar_rd_inst/m_ifaces[1].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_6
+u_xbar/axi_crossbar_rd_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_5
+u_xbar/axi_crossbar_rd_inst/m_ifaces[1].reg_inst
+                                    874.7752      3.1    332.2644   542.5108  0.0000  axi_register_rd_32_32_4_5_0_1_0_1_1_0_3
+u_xbar/axi_crossbar_rd_inst/m_ifaces[2].a_arb_inst
+                                    132.8119      0.5     77.4345    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_2
+u_xbar/axi_crossbar_rd_inst/m_ifaces[2].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_4
+u_xbar/axi_crossbar_rd_inst/m_ifaces[2].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_3
+u_xbar/axi_crossbar_rd_inst/m_ifaces[2].reg_inst
+                                    873.3673      3.1    330.8565   542.5108  0.0000  axi_register_rd_32_32_4_5_0_1_0_1_1_0_2
+u_xbar/axi_crossbar_rd_inst/m_ifaces[3].a_arb_inst
+                                    132.8119      0.5     77.4345    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_1
+u_xbar/axi_crossbar_rd_inst/m_ifaces[3].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_2
+u_xbar/axi_crossbar_rd_inst/m_ifaces[3].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_1
+u_xbar/axi_crossbar_rd_inst/m_ifaces[3].reg_inst
+                                    870.5515      3.1    328.0407   542.5108  0.0000  axi_register_rd_32_32_4_5_0_1_0_1_1_0_1
+u_xbar/axi_crossbar_rd_inst/s_ifaces[0].addr_inst
+                                    789.8319      2.8    526.5546   263.2773  0.0000  axi_crossbar_addr_0_2_4_32_4_00000002_00000004_1_0_ff_0_0_117255
+u_xbar/axi_crossbar_rd_inst/s_ifaces[0].r_arb_inst
+                                    504.0282      1.8    276.4177   111.6934  0.0000  arbiter_PORTS5_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_2
+u_xbar/axi_crossbar_rd_inst/s_ifaces[0].r_arb_inst/priority_encoder_inst
+                                     55.3774      0.2     55.3774     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_4
+u_xbar/axi_crossbar_rd_inst/s_ifaces[0].r_arb_inst/priority_encoder_masked
+                                     60.5397      0.2     60.5397     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_3
+u_xbar/axi_crossbar_rd_inst/s_ifaces[0].reg_inst
+                                      0.0000      0.0      0.0000     0.0000  0.0000  axi_register_rd_32_32_4_4_0_1_0_1_0_0_0
+u_xbar/axi_crossbar_rd_inst/s_ifaces[1].addr_inst
+                                    789.8319      2.8    526.5546   263.2773  0.0000  axi_crossbar_addr_1_2_4_32_4_00000002_00000004_1_0_ff_0_0_117255
+u_xbar/axi_crossbar_rd_inst/s_ifaces[1].r_arb_inst
+                                    504.0282      1.8    276.4177   111.6934  0.0000  arbiter_PORTS5_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_1
+u_xbar/axi_crossbar_rd_inst/s_ifaces[1].r_arb_inst/priority_encoder_inst
+                                     55.3774      0.2     55.3774     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_2
+u_xbar/axi_crossbar_rd_inst/s_ifaces[1].r_arb_inst/priority_encoder_masked
+                                     60.5397      0.2     60.5397     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_1
+u_xbar/axi_crossbar_rd_inst/s_ifaces[1].reg_inst
+                                      0.0000      0.0      0.0000     0.0000  0.0000  axi_register_rd_32_32_4_4_0_1_0_1_0_0_1
+u_xbar/axi_crossbar_wr_inst       17133.2040     61.2   4325.0687   335.0802  0.0000  axi_crossbar_wr_2_4_32_32_4_4_5_0_1_0_1_0_1_0000000200000002_0000000400000004_1_0_ff_0_0_0_0_006949
+u_xbar/axi_crossbar_wr_inst/m_ifaces[0].a_arb_inst
+                                    135.1584      0.5     79.7810    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_0
+u_xbar/axi_crossbar_wr_inst/m_ifaces[0].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_0
+u_xbar/axi_crossbar_wr_inst/m_ifaces[0].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_15
+u_xbar/axi_crossbar_wr_inst/m_ifaces[0].reg_inst
+                                   2338.9912      8.4   1182.1667  1156.8245  0.0000  axi_register_wr_32_32_4_5_0_1_0_1_0_1_1_2_0_0
+u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst
+                                    132.8119      0.5     77.4345    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_7
+u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_14
+u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_13
+u_xbar/axi_crossbar_wr_inst/m_ifaces[1].reg_inst
+                                   2336.6447      8.4   1179.8202  1156.8245  0.0000  axi_register_wr_32_32_4_5_0_1_0_1_0_1_1_2_0_3
+u_xbar/axi_crossbar_wr_inst/m_ifaces[2].a_arb_inst
+                                    135.1584      0.5     79.7810    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_6
+u_xbar/axi_crossbar_wr_inst/m_ifaces[2].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_12
+u_xbar/axi_crossbar_wr_inst/m_ifaces[2].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_11
+u_xbar/axi_crossbar_wr_inst/m_ifaces[2].reg_inst
+                                   2333.8289      8.3   1177.0044  1156.8245  0.0000  axi_register_wr_32_32_4_5_0_1_0_1_0_1_1_2_0_2
+u_xbar/axi_crossbar_wr_inst/m_ifaces[3].a_arb_inst
+                                    132.8119      0.5     77.4345    47.8686  0.0000  arbiter_PORTS2_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_5
+u_xbar/axi_crossbar_wr_inst/m_ifaces[3].a_arb_inst/priority_encoder_inst
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_10
+u_xbar/axi_crossbar_wr_inst/m_ifaces[3].a_arb_inst/priority_encoder_masked
+                                      3.7544      0.0      3.7544     0.0000  0.0000  priority_encoder_WIDTH2_LSB_HIGH_PRIORITY1_9
+u_xbar/axi_crossbar_wr_inst/m_ifaces[3].reg_inst
+                                   2333.8289      8.3   1177.0044  1156.8245  0.0000  axi_register_wr_32_32_4_5_0_1_0_1_0_1_1_2_0_1
+u_xbar/axi_crossbar_wr_inst/s_ifaces[0].addr_inst
+                                    791.7091      2.8    528.4318   263.2773  0.0000  axi_crossbar_addr_0_2_4_32_4_00000002_00000004_1_0_ff_0_1_117255
+u_xbar/axi_crossbar_wr_inst/s_ifaces[0].b_arb_inst
+                                    504.0282      1.8    276.4177   111.6934  0.0000  arbiter_PORTS5_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_0
+u_xbar/axi_crossbar_wr_inst/s_ifaces[0].b_arb_inst/priority_encoder_inst
+                                     55.3774      0.2     55.3774     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_0
+u_xbar/axi_crossbar_wr_inst/s_ifaces[0].b_arb_inst/priority_encoder_masked
+                                     60.5397      0.2     60.5397     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_7
+u_xbar/axi_crossbar_wr_inst/s_ifaces[0].reg_inst
+                                      0.0000      0.0      0.0000     0.0000  0.0000  axi_register_wr_32_32_4_4_0_1_0_1_0_1_0_0_0_0
+u_xbar/axi_crossbar_wr_inst/s_ifaces[1].addr_inst
+                                    794.0556      2.8    530.7783   263.2773  0.0000  axi_crossbar_addr_1_2_4_32_4_00000002_00000004_1_0_ff_0_1_117255
+u_xbar/axi_crossbar_wr_inst/s_ifaces[1].b_arb_inst
+                                    504.0282      1.8    276.4177   111.6934  0.0000  arbiter_PORTS5_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_3
+u_xbar/axi_crossbar_wr_inst/s_ifaces[1].b_arb_inst/priority_encoder_inst
+                                     55.3774      0.2     55.3774     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_6
+u_xbar/axi_crossbar_wr_inst/s_ifaces[1].b_arb_inst/priority_encoder_masked
+                                     60.5397      0.2     60.5397     0.0000  0.0000  priority_encoder_WIDTH5_LSB_HIGH_PRIORITY1_5
+u_xbar/axi_crossbar_wr_inst/s_ifaces[1].reg_inst
+                                      0.0000      0.0      0.0000     0.0000  0.0000  axi_register_wr_32_32_4_4_0_1_0_1_0_1_0_0_0_1
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------------------------------------------------------------------------------
+Total                                                  18649.0430  9334.3768  0.0000
+
+1

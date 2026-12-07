@@ -1,0 +1,73 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : wb2axip_wrap_NM1_NS2_ADDR_W32_DATA_W32_ID_W4_LGMAXBURST3
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:30:09 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: S_AXI_WREADY[0]
+              (input port clocked by clk)
+  Endpoint: u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/o_data_reg[10]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 f
+  S_AXI_WREADY[0] (in)                                    0.00       1.00 f
+  u_xbar/M_AXI_WREADY[0] (axixbar_32_32_4_1_2_8000000000000000_8000000080000000_0_4_0_3)
+                                                          0.00       1.00 f
+  u_xbar/U1511/Y (INVX1)                                  0.00       1.00 r
+  u_xbar/U1258/Y (AND2X1)                                 0.45       1.45 r
+  u_xbar/U1259/Y (INVX1)                                  0.18       1.63 f
+  u_xbar/U1492/Y (INVX1)                                  0.23       1.86 r
+  u_xbar/U1480/Y (INVX1)                                  0.09       1.94 f
+  u_xbar/U1869/Y (AOI22X1)                                0.04       1.99 r
+  u_xbar/U332/Y (BUFX2)                                   0.04       2.02 r
+  u_xbar/U98/Y (AND2X1)                                   0.03       2.05 r
+  u_xbar/U100/Y (INVX1)                                   0.02       2.07 f
+  u_xbar/U5/Y (AND2X1)                                    0.03       2.10 f
+  u_xbar/U364/Y (INVX1)                                   0.00       2.11 r
+  u_xbar/U1089/Y (AOI22X1)                                0.02       2.13 f
+  u_xbar/U92/Y (BUFX2)                                    0.04       2.17 f
+  u_xbar/U20/Y (AND2X1)                                   0.03       2.20 f
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/i_ready (skidbuffer_1_37)
+                                                          0.00       2.20 f
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/U200/Y (INVX1)
+                                                          0.01       2.21 r
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/U239/Y (AND2X1)
+                                                          0.41       2.62 r
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/U199/Y (INVX1)
+                                                          0.16       2.78 f
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/U196/Y (INVX1)
+                                                          0.28       3.06 r
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/U23/Y (OAI21X1)
+                                                          0.10       3.16 f
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/o_data_reg[10]/D (DFFPOSX1)
+                                                          0.00       3.16 f
+  data arrival time                                                  3.16
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  u_xbar/W1_DECODE_WRITE_REQUEST[0].wskid/o_data_reg[10]/CLK (DFFPOSX1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.07       9.93
+  data required time                                                 9.93
+  --------------------------------------------------------------------------
+  data required time                                                 9.93
+  data arrival time                                                 -3.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.77
+
+
+1

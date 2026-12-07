@@ -1,0 +1,75 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS1
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:38:04 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_write/MASTER[1].u_aw_fifo/rd_ptr_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: S_AXI_AWADDR[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write/MASTER[1].u_aw_fifo/rd_ptr_reg[0]/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_write/MASTER[1].u_aw_fifo/rd_ptr_reg[0]/Q (DFFPOSX1)
+                                                          0.12       0.12 f
+  u_write/MASTER[1].u_aw_fifo/U757/Y (INVX1)              0.04       0.16 r
+  u_write/MASTER[1].u_aw_fifo/U825/Y (AND2X1)             0.39       0.55 r
+  u_write/MASTER[1].u_aw_fifo/U758/Y (INVX1)              0.15       0.70 f
+  u_write/MASTER[1].u_aw_fifo/U744/Y (INVX1)              0.15       0.86 r
+  u_write/MASTER[1].u_aw_fifo/U827/Y (AOI22X1)            0.06       0.92 f
+  u_write/MASTER[1].u_aw_fifo/U631/Y (BUFX2)              0.04       0.96 f
+  u_write/MASTER[1].u_aw_fifo/U3/Y (AND2X1)               0.03       0.99 f
+  u_write/MASTER[1].u_aw_fifo/U629/Y (INVX1)              0.02       1.01 r
+  u_write/MASTER[1].u_aw_fifo/o_rd_data[0] (sync_fifo_WIDTH54_PTR_W2_1)
+                                                          0.00       1.01 r
+  u_write/U335/Y (AOI22X1)                                0.03       1.04 f
+  u_write/U31/Y (OR2X2)                                   0.04       1.08 f
+  u_write/U29/Y (OR2X1)                                   0.04       1.12 f
+  u_write/U30/Y (OR2X1)                                   0.05       1.17 f
+  u_write/U110/Y (INVX1)                                  0.01       1.18 r
+  u_write/U331/Y (AOI22X1)                                0.01       1.19 f
+  u_write/U56/Y (BUFX2)                                   0.04       1.23 f
+  u_write/U329/Y (OAI21X1)                                0.04       1.27 r
+  u_write/U134/Y (AND2X1)                                 0.29       1.56 r
+  u_write/U135/Y (INVX1)                                  0.23       1.79 f
+  u_write/U474/Y (INVX1)                                  0.11       1.90 r
+  u_write/U473/Y (INVX1)                                  0.04       1.94 f
+  u_write/U395/Y (INVX1)                                  0.07       2.01 r
+  u_write/U328/Y (INVX1)                                  0.09       2.10 f
+  u_write/U287/Y (INVX1)                                  0.18       2.28 r
+  u_write/U301/Y (AOI22X1)                                0.07       2.35 f
+  u_write/U384/Y (INVX1)                                  0.00       2.35 r
+  u_write/S_AXI_AWADDR[4] (axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS1_MASTER_ID_WIDTH1_EXT_ID_WIDTH5)
+                                                          0.00       2.35 r
+  S_AXI_AWADDR[4] (out)                                   0.00       2.35 r
+  data arrival time                                                  2.35
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -1.00       9.00
+  data required time                                                 9.00
+  --------------------------------------------------------------------------
+  data required time                                                 9.00
+  data arrival time                                                 -2.35
+  --------------------------------------------------------------------------
+  slack (MET)                                                        6.65
+
+
+1

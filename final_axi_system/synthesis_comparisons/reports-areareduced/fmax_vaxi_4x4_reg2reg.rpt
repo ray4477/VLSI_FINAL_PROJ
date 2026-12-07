@@ -1,0 +1,95 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'verilog_axi_wrap_NM4_NS4_ADDR_W8_DATA_W32_ID_W4' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : verilog_axi_wrap_NM4_NS4_ADDR_W8_DATA_W32_ID_W4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:35:34 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_xbar/axi_crossbar_wr_inst/m_ifaces[1].w_select_reg_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/grant_reg_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].w_select_reg_reg[0]/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].w_select_reg_reg[0]/Q (DFFPOSX1)
+                                                          0.11       0.11 f
+  u_xbar/axi_crossbar_wr_inst/U2113/Y (INVX1)             0.04       0.15 r
+  u_xbar/axi_crossbar_wr_inst/U1817/Y (OR2X1)             0.04       0.19 r
+  u_xbar/axi_crossbar_wr_inst/U1815/Y (INVX1)             0.02       0.21 f
+  u_xbar/axi_crossbar_wr_inst/U1688/Y (NAND3X1)           0.03       0.24 r
+  u_xbar/axi_crossbar_wr_inst/U2100/Y (INVX1)             0.03       0.27 f
+  u_xbar/axi_crossbar_wr_inst/U1631/Y (NAND2X1)           0.02       0.28 r
+  u_xbar/axi_crossbar_wr_inst/U1627/Y (NAND3X1)           0.02       0.30 f
+  u_xbar/axi_crossbar_wr_inst/U118/Y (AND2X2)             0.05       0.35 f
+  u_xbar/axi_crossbar_wr_inst/U1626/Y (NAND3X1)           0.04       0.38 r
+  u_xbar/axi_crossbar_wr_inst/U214/Y (AND2X2)             0.03       0.42 r
+  u_xbar/axi_crossbar_wr_inst/U215/Y (INVX1)              0.01       0.43 f
+  u_xbar/axi_crossbar_wr_inst/U47/Y (AND2X1)              0.04       0.47 f
+  u_xbar/axi_crossbar_wr_inst/U1814/Y (OAI21X1)           0.04       0.51 r
+  u_xbar/axi_crossbar_wr_inst/U1327/Y (NOR3X1)            0.04       0.55 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/request[0] (arbiter_PORTS4_ARB_TYPE_ROUND_ROBIN1_ARB_BLOCK1_ARB_BLOCK_ACK1_ARB_LSB_HIGH_PRIORITY1_7)
+                                                          0.00       0.55 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/U48/Y (AND2X1)
+                                                          0.04       0.60 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/input_unencoded[0] (priority_encoder_WIDTH4_LSB_HIGH_PRIORITY1_13)
+                                                          0.00       0.60 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U9/Y (OR2X2)
+                                                          0.05       0.64 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U3/Y (INVX2)
+                                                          0.04       0.68 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U12/Y (AND2X2)
+                                                          0.03       0.71 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U13/Y (INVX1)
+                                                          0.01       0.73 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U11/Y (OAI21X1)
+                                                          0.05       0.78 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U10/Y (BUFX4)
+                                                          0.02       0.80 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U5/Y (OR2X1)
+                                                          0.05       0.85 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/U16/Y (INVX1)
+                                                          0.02       0.86 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/priority_encoder_masked/output_unencoded[2] (priority_encoder_WIDTH4_LSB_HIGH_PRIORITY1_13)
+                                                          0.00       0.86 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/U28/Y (AOI22X1)
+                                                          0.03       0.90 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/U38/Y (BUFX2)
+                                                          0.04       0.93 r
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/U27/Y (OAI21X1)
+                                                          0.01       0.94 f
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/grant_reg_reg[2]/D (DFFPOSX1)
+                                                          0.00       0.94 f
+  data arrival time                                                  0.94
+
+  clock clk (rise edge)                                   1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  u_xbar/axi_crossbar_wr_inst/m_ifaces[1].a_arb_inst/grant_reg_reg[2]/CLK (DFFPOSX1)
+                                                          0.00       1.00 r
+  library setup time                                     -0.05       0.95
+  data required time                                                 0.95
+  --------------------------------------------------------------------------
+  data required time                                                 0.95
+  data arrival time                                                 -0.94
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

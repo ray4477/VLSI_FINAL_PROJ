@@ -1,0 +1,85 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH8_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM2_NS2
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:32:25 2026
+****************************************
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_write/MASTER[1].u_write_tracker/tid_reg[2][3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_write/MASTER[1].u_write_tracker/cnt_reg[3][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_write/MASTER[1].u_write_tracker/tid_reg[2][3]/CLK (DFFSR)
+                                                          0.00       0.00 r
+  u_write/MASTER[1].u_write_tracker/tid_reg[2][3]/Q (DFFSR)
+                                                          0.11       0.11 f
+  u_write/MASTER[1].u_write_tracker/U284/Y (BUFX2)        0.04       0.15 f
+  u_write/MASTER[1].u_write_tracker/U156/Y (XNOR2X1)      0.03       0.18 f
+  u_write/MASTER[1].u_write_tracker/U249/Y (NOR2X1)       0.03       0.21 r
+  u_write/MASTER[1].u_write_tracker/U250/Y (INVX1)        0.02       0.23 f
+  u_write/MASTER[1].u_write_tracker/U171/Y (OR2X2)        0.04       0.26 f
+  u_write/MASTER[1].u_write_tracker/U172/Y (INVX1)        0.00       0.27 r
+  u_write/MASTER[1].u_write_tracker/U424/Y (NAND3X1)      0.01       0.27 f
+  u_write/MASTER[1].u_write_tracker/U164/Y (BUFX2)        0.04       0.31 f
+  u_write/MASTER[1].u_write_tracker/U369/Y (OAI21X1)      0.05       0.36 r
+  u_write/MASTER[1].u_write_tracker/U316/Y (AND2X2)       0.04       0.40 r
+  u_write/MASTER[1].u_write_tracker/U528/Y (AOI22X1)      0.02       0.42 f
+  u_write/MASTER[1].u_write_tracker/U158/Y (BUFX2)        0.04       0.46 f
+  u_write/MASTER[1].u_write_tracker/U212/Y (NAND2X1)      0.01       0.47 r
+  u_write/MASTER[1].u_write_tracker/U402/Y (NAND2X1)      0.02       0.49 f
+  u_write/MASTER[1].u_write_tracker/U404/Y (NAND2X1)      0.03       0.52 r
+  u_write/MASTER[1].u_write_tracker/U243/Y (NAND2X1)      0.02       0.53 f
+  u_write/MASTER[1].u_write_tracker/U245/Y (INVX1)        0.00       0.54 r
+  u_write/MASTER[1].u_write_tracker/U244/Y (NAND2X1)      0.01       0.55 f
+  u_write/MASTER[1].u_write_tracker/U412/Y (MUX2X1)       0.05       0.60 r
+  u_write/MASTER[1].u_write_tracker/o_req_ok (axi_id_tracker_ID_W4_NS2_D4_1)
+                                                          0.00       0.60 r
+  u_write/U871/Y (NAND3X1)                                0.02       0.62 f
+  u_write/U81/Y (BUFX2)                                   0.07       0.69 f
+  u_write/U54/Y (OR2X2)                                   0.04       0.73 f
+  u_write/U628/Y (INVX1)                                  0.00       0.73 r
+  u_write/MASTER[1].u_write_tracker/i_push (axi_id_tracker_ID_W4_NS2_D4_1)
+                                                          0.00       0.73 r
+  u_write/MASTER[1].u_write_tracker/U415/Y (INVX1)        0.02       0.75 f
+  u_write/MASTER[1].u_write_tracker/U467/Y (OAI21X1)      0.04       0.79 r
+  u_write/MASTER[1].u_write_tracker/U219/Y (INVX2)        0.03       0.82 f
+  u_write/MASTER[1].u_write_tracker/U165/Y (AND2X2)       0.04       0.86 f
+  u_write/MASTER[1].u_write_tracker/U166/Y (INVX1)        0.00       0.85 r
+  u_write/MASTER[1].u_write_tracker/U154/Y (AND2X2)       0.03       0.89 r
+  u_write/MASTER[1].u_write_tracker/U213/Y (NAND2X1)      0.01       0.90 f
+  u_write/MASTER[1].u_write_tracker/U218/Y (INVX1)        0.01       0.91 r
+  u_write/MASTER[1].u_write_tracker/U181/Y (INVX1)        0.01       0.93 f
+  u_write/MASTER[1].u_write_tracker/U509/Y (OAI21X1)      0.04       0.97 r
+  u_write/MASTER[1].u_write_tracker/cnt_reg[3][0]/D (DFFSR)
+                                                          0.00       0.97 r
+  data arrival time                                                  0.97
+
+  clock clk (rise edge)                                   1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  u_write/MASTER[1].u_write_tracker/cnt_reg[3][0]/CLK (DFFSR)
+                                                          0.00       1.00 r
+  library setup time                                     -0.08       0.92
+  data required time                                                 0.92
+  --------------------------------------------------------------------------
+  data required time                                                 0.92
+  data arrival time                                                 -0.97
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.05
+
+
+1

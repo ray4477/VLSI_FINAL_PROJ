@@ -1,0 +1,72 @@
+ 
+****************************************
+Report : area
+Design : axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:27:41 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    gscl45nm (File: /home/ecelrc/students/myang3/vlsi1_24/lab3/gscl45nm.db)
+
+Number of ports:                         5018
+Number of nets:                         22121
+Number of cells:                        18265
+Number of combinational cells:          15895
+Number of sequential cells:              1876
+Number of macros/black boxes:               0
+Number of buf/inv:                       5413
+Number of references:                       2
+
+Combinational area:              38023.623900
+Buf/Inv area:                     8770.747500
+Noncombinational area:           16065.077454
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 54088.701354
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  --------------------------------------------------------------------------------------------------------
+axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4
+                                  54088.7014    100.0      0.0000      0.0000  0.0000  axi_mm_interconnect_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4
+u_read                            30361.3630     56.1   6037.5444    412.9840  0.0000  axi_mm_read_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4_MASTER_ID_WIDTH2_EXT_ID_WIDTH6
+u_read/MASTER[0].u_ar_fifo         4468.2052      8.3   2601.3298   1866.8754  0.0000  sync_fifo_WIDTH57_PTR_W2_0
+u_read/MASTER[0].u_decode            16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_0
+u_read/MASTER[0].u_read_tracker    1505.9837      2.8   1051.7013    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_0
+u_read/MASTER[1].u_ar_fifo         4469.6131      8.3   2602.7377   1866.8754  0.0000  sync_fifo_WIDTH57_PTR_W2_3
+u_read/MASTER[1].u_decode            16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_7
+u_read/MASTER[1].u_read_tracker    1494.7205      2.8   1040.4381    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_7
+u_read/MASTER[2].u_ar_fifo         4461.1657      8.2   2594.2903   1866.8754  0.0000  sync_fifo_WIDTH57_PTR_W2_2
+u_read/MASTER[2].u_decode            16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_6
+u_read/MASTER[2].u_read_tracker    1495.1898      2.8   1040.9074    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_6
+u_read/MASTER[3].u_ar_fifo         4457.8806      8.2   2591.0052   1866.8754  0.0000  sync_fifo_WIDTH57_PTR_W2_1
+u_read/MASTER[3].u_decode            16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_5
+u_read/MASTER[3].u_read_tracker    1492.3740      2.8   1038.0916    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_5
+u_write                           23727.3384     43.9   7656.1601    784.6696  0.0000  axi_mm_write_path_AXI_ADDR_WIDTH32_AXI_DATA_WIDTH32_AXI_ID_WIDTH4_NM4_NS4_MASTER_ID_WIDTH2_EXT_ID_WIDTH6
+u_write/MASTER[0].u_aw_decode        16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_4
+u_write/MASTER[0].u_aw_fifo        2316.9340      4.3   1375.5183    941.4158  0.0000  sync_fifo_WIDTH57_PTR_W1_0
+u_write/MASTER[0].u_write_tracker  1488.6196      2.8   1034.3372    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_4
+u_write/MASTER[1].u_aw_decode        16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_3
+u_write/MASTER[1].u_aw_fifo        2312.7103      4.3   1371.2946    941.4158  0.0000  sync_fifo_WIDTH57_PTR_W1_3
+u_write/MASTER[1].u_write_tracker  1491.4354      2.8   1037.1530    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_3
+u_write/MASTER[2].u_aw_decode        16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_2
+u_write/MASTER[2].u_aw_fifo        2312.7103      4.3   1371.2946    941.4158  0.0000  sync_fifo_WIDTH57_PTR_W1_2
+u_write/MASTER[2].u_write_tracker  1491.4354      2.8   1037.1530    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_2
+u_write/MASTER[3].u_aw_decode        16.4255      0.0     16.4255      0.0000  0.0000  addrdecoder_NS4_AW32_1
+u_write/MASTER[3].u_aw_fifo        2318.3419      4.3   1376.9262    941.4158  0.0000  sync_fifo_WIDTH57_PTR_W1_1
+u_write/MASTER[3].u_write_tracker  1488.6196      2.8   1034.3372    454.2824  0.0000  axi_id_tracker_ID_W4_NS4_D4_1
+--------------------------------  ----------  -------  ----------  ----------  ------  --------------------------------------------------------------------------------------------------------
+Total                                                  38023.6239  16065.0775  0.0000
+
+1

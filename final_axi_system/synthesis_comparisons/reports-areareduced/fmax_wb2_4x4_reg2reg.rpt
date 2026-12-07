@@ -1,0 +1,83 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'wb2axip_wrap_NM4_NS4_ADDR_W8_DATA_W32_ID_W4' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : wb2axip_wrap_NM4_NS4_ADDR_W8_DATA_W32_ID_W4
+Version: T-2022.03-SP2
+Date   : Mon Dec  7 02:36:55 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: gscl45nm
+Wire Load Model Mode: top
+
+  Startpoint: u_xbar/R5_READ_SLAVE_OUTPUTS[1].axi_arvalid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_xbar/R1_DECODE_READ_REQUEST[3].arskid/LOGIC.r_valid_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_xbar/R5_READ_SLAVE_OUTPUTS[1].axi_arvalid_reg/CLK (DFFPOSX1)
+                                                          0.00 #     0.00 r
+  u_xbar/R5_READ_SLAVE_OUTPUTS[1].axi_arvalid_reg/Q (DFFPOSX1)
+                                                          0.10       0.10 f
+  u_xbar/U5144/Y (AND2X1)                                 0.06       0.16 f
+  u_xbar/U4948/Y (INVX1)                                  0.12       0.29 r
+  u_xbar/U7389/Y (AOI22X1)                                0.06       0.35 f
+  u_xbar/U7392/Y (NAND3X1)                                0.04       0.39 r
+  u_xbar/U895/Y (OR2X2)                                   0.05       0.44 r
+  u_xbar/U897/Y (INVX1)                                   0.02       0.46 f
+  u_xbar/U2328/Y (NOR3X1)                                 0.05       0.51 r
+  u_xbar/U2327/Y (NAND3X1)                                0.02       0.53 f
+  u_xbar/U5117/Y (INVX1)                                  0.04       0.56 r
+  u_xbar/U805/Y (AND2X2)                                  0.05       0.61 r
+  u_xbar/U4500/Y (INVX1)                                  0.02       0.63 f
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/i_stall (addrdecode_4_8_29_c0804000_c0c0c0c0_1_1)
+                                                          0.00       0.63 f
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/U3/Y (AND2X2)
+                                                          0.04       0.67 f
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/U16/Y (INVX1)
+                                                          0.02       0.69 r
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/U33/Y (INVX1)
+                                                          0.02       0.71 f
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/U7/Y (INVX1)
+                                                          0.05       0.76 r
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/U25/Y (INVX1)
+                                                          0.09       0.85 f
+  u_xbar/R1_DECODE_READ_REQUEST[3].rdaddr/o_stall (addrdecode_4_8_29_c0804000_c0c0c0c0_1_1)
+                                                          0.00       0.85 f
+  u_xbar/U5034/Y (INVX1)                                  0.04       0.89 r
+  u_xbar/R1_DECODE_READ_REQUEST[3].arskid/i_ready (skidbuffer_0_37_1)
+                                                          0.00       0.89 r
+  u_xbar/R1_DECODE_READ_REQUEST[3].arskid/U7/Y (OR2X1)
+                                                          0.04       0.93 r
+  u_xbar/R1_DECODE_READ_REQUEST[3].arskid/U9/Y (INVX1)
+                                                          0.02       0.94 f
+  u_xbar/R1_DECODE_READ_REQUEST[3].arskid/LOGIC.r_valid_reg/D (DFFPOSX1)
+                                                          0.00       0.94 f
+  data arrival time                                                  0.94
+
+  clock clk (rise edge)                                   1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  u_xbar/R1_DECODE_READ_REQUEST[3].arskid/LOGIC.r_valid_reg/CLK (DFFPOSX1)
+                                                          0.00       1.00 r
+  library setup time                                     -0.06       0.94
+  data required time                                                 0.94
+  --------------------------------------------------------------------------
+  data required time                                                 0.94
+  data arrival time                                                 -0.94
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1
