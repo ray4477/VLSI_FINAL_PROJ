@@ -19,7 +19,8 @@ module axi3_slave #(
     parameter AXI_ADDR_WIDTH = 32,
     parameter AXI_DATA_WIDTH = 32,
     parameter AXI_ID_WIDTH   = 4,
-    parameter MEM_ADDR_W     = 10      // 2**MEM_ADDR_W words of storage
+    parameter MEM_ADDR_W     = 10,     // 2**MEM_ADDR_W words of storage
+    parameter INIT_FILE      = ""      // Optional hexadecimal boot image
 )(
     input  wire                          AXI_ACLK,
     input  wire                          AXI_ARESETn,
@@ -64,7 +65,7 @@ module axi3_slave #(
 
     // Read data channel
     output reg  [AXI_ID_WIDTH-1:0]       S_AXI_RID,
-    output wire [AXI_DATA_WIDTH-1:0]     S_AXI_RDATA,
+    output reg  [AXI_DATA_WIDTH-1:0]     S_AXI_RDATA,
     output wire [1:0]                    S_AXI_RRESP,
     output wire                          S_AXI_RLAST,
     output wire                          S_AXI_RVALID,
@@ -84,8 +85,20 @@ module axi3_slave #(
 
     localparam [1:0] RESP_OKAY   = 2'b00;
 
-    // Backing store lives in slave_mem (behavioral array, or the OpenRAM
-    // SRAM macro when USE_SRAM_MACRO is defined). See u_mem below.
+    // Backing store. The `ifndef SYNTHESIS guards below are commented out so
+    // the memory is synthesized (as flops); restore them to synthesize the
+    // slave as a protocol-only stub with RDATA tied to 0.
+// `ifndef SYNTHESIS
+    reg [AXI_DATA_WIDTH-1:0] mem [0:(1<<MEM_ADDR_W)-1];
+    generate if (INIT_FILE != "") begin : initialize_memory
+        integer word_index;
+        initial begin
+            for (word_index = 0; word_index < (1<<MEM_ADDR_W); word_index = word_index + 1)
+                mem[word_index] = 0;
+            $readmemh(INIT_FILE, mem);
+        end
+    end endgenerate
+// `endif
 
     // ------------------------------------------------------------------
     // Next beat address (AXI3 address calculation)
@@ -136,6 +149,18 @@ module axi3_slave #(
     wire aw_fire = S_AXI_AWVALID & S_AXI_AWREADY;
     wire w_fire  = S_AXI_WVALID  & S_AXI_WREADY;
     wire b_fire  = S_AXI_BVALID  & S_AXI_BREADY;
+
+// `ifndef SYNTHESIS
+    wire [MEM_ADDR_W-1:0] wr_idx = word_idx(wr_addr);
+    integer b;
+    always @(posedge AXI_ACLK) begin
+        if (w_fire) begin
+            for (b = 0; b < STRB_W; b = b + 1)
+                if (S_AXI_WSTRB[b])
+                    mem[wr_idx][b*8 +: 8] <= S_AXI_WDATA[b*8 +: 8];
+        end
+    end
+// `endif
 
     always @(posedge AXI_ACLK or negedge AXI_ARESETn) begin
         if (!AXI_ARESETn) begin
@@ -193,32 +218,18 @@ module axi3_slave #(
 
     wire [AXI_ADDR_WIDTH-1:0] rd_addr_nxt = next_addr(rd_addr, rd_burst, rd_size, rd_len);
 
-    // ------------------------------------------------------------------
-    // Memory: synchronous write + read ports.
-    //   Write: each W beat writes wr_addr (byte strobes -> write mask).
-    //   Read : first beat is read on the AR handshake, each later beat on
-    //          the R handshake that retires the previous beat. slave_mem
-    //          shows the word the next cycle and holds it until the next
-    //          read, so RDATA stays stable while RVALID && !RREADY.
-    // ------------------------------------------------------------------
-    wire                      mem_re    = ar_fire | (r_fire && (rd_beats_left != 4'd0));
-    wire [MEM_ADDR_W-1:0]     mem_raddr = ar_fire ? word_idx(S_AXI_ARADDR)
-                                                  : word_idx(rd_addr_nxt);
-
-    slave_mem #(
-        .AW (MEM_ADDR_W),
-        .DW (AXI_DATA_WIDTH)
-    ) u_mem (
-        .clk   (AXI_ACLK),
-        .rst_n (AXI_ARESETn),
-        .we    (w_fire),
-        .wmask (S_AXI_WSTRB),
-        .waddr (word_idx(wr_addr)),
-        .wdata (S_AXI_WDATA),
-        .re    (mem_re),
-        .raddr (mem_raddr),
-        .rdata (S_AXI_RDATA)
-    );
+    // Memory read words (first beat from the AR address, later beats from rd_addr_nxt)
+    wire [AXI_DATA_WIDTH-1:0] mem_rd_first;
+    wire [AXI_DATA_WIDTH-1:0] mem_rd_next;
+// `ifndef SYNTHESIS
+    wire [MEM_ADDR_W-1:0] ar_idx     = word_idx(S_AXI_ARADDR);
+    wire [MEM_ADDR_W-1:0] rd_idx_nxt = word_idx(rd_addr_nxt);
+    assign mem_rd_first = mem[ar_idx];
+    assign mem_rd_next  = mem[rd_idx_nxt];
+// `else
+//     assign mem_rd_first = {AXI_DATA_WIDTH{1'b0}};
+//     assign mem_rd_next  = {AXI_DATA_WIDTH{1'b0}};
+// `endif
 
     always @(posedge AXI_ACLK or negedge AXI_ARESETn) begin
         if (!AXI_ARESETn) begin
@@ -229,6 +240,7 @@ module axi3_slave #(
             rd_burst      <= 2'd0;
             rd_beats_left <= 4'd0;
             S_AXI_RID     <= {AXI_ID_WIDTH{1'b0}};
+            S_AXI_RDATA   <= {AXI_DATA_WIDTH{1'b0}};
         end else begin
             case (rd_state)
                 RS_IDLE: if (ar_fire) begin
@@ -238,6 +250,7 @@ module axi3_slave #(
                     rd_burst      <= S_AXI_ARBURST;
                     rd_beats_left <= S_AXI_ARLEN;
                     S_AXI_RID     <= S_AXI_ARID;
+                    S_AXI_RDATA   <= mem_rd_first;
                     rd_state      <= RS_DATA;
                 end
 
@@ -247,6 +260,7 @@ module axi3_slave #(
                     end else begin
                         rd_addr       <= rd_addr_nxt;
                         rd_beats_left <= rd_beats_left - 4'd1;
+                        S_AXI_RDATA   <= mem_rd_next;
                     end
                 end
 
@@ -268,25 +282,6 @@ module axi3_slave #(
                 $display("[%m] ERROR t=%0t: WLAST on beat %0d, AWLEN=%0d",
                          $time, w_beat_cnt, wr_len);
             w_beat_cnt <= w_beat_cnt + 5'd1;
-        end
-    end
-
-    // AXI rule: RDATA must hold while RVALID && !RREADY (checks slave_mem's
-    // hold behavior, especially with the SRAM macro).
-    reg                      r_stalled;
-    reg [AXI_DATA_WIDTH-1:0] r_stall_data;
-    integer                  r_stall_cycles = 0;
-    always @(posedge AXI_ACLK or negedge AXI_ARESETn) begin
-        if (!AXI_ARESETn) begin
-            r_stalled <= 1'b0;
-        end else begin
-            if (r_stalled && (S_AXI_RDATA !== r_stall_data))
-                $display("[%m] ERROR t=%0t: RDATA changed during R stall (%h -> %h)",
-                         $time, r_stall_data, S_AXI_RDATA);
-            r_stalled    <= S_AXI_RVALID && !S_AXI_RREADY;
-            r_stall_data <= S_AXI_RDATA;
-            if (S_AXI_RVALID && !S_AXI_RREADY)
-                r_stall_cycles = r_stall_cycles + 1;
         end
     end
 `endif

@@ -1,0 +1,17 @@
+implementation,workload,active_masters,words_per_group,groups_per_master,stalls,total_cycles,read_bytes,write_bytes,read_bytes_per_cycle,write_bytes_per_cycle,total_bytes_per_cycle,clock_mhz,total_MB_per_s,m0_min_cycles,m0_mean_cycles,m0_max_cycles,m1_min_cycles,m1_mean_cycles,m1_max_cycles
+axi3_project,single_read,1,1,32,0,159,128,0,0.805031,0,0.805031,100,80.503,4,4,4,,,
+axi3_project,single_write,1,1,32,0,159,0,128,0,0.805031,0.805031,100,80.503,4,4,4,,,
+axi3_project,sequential_read,1,16,32,0,639,2048,0,3.205008,0,3.205008,100,320.501,19,19,19,,,
+axi3_project,sequential_write,1,16,32,0,639,0,2048,0,3.205008,3.205008,100,320.501,19,19,19,,,
+axi3_project,contended_read,2,16,32,0,1153,4096,0,3.552472,0,3.552472,100,355.247,35,35.062,37,19,34.5,35
+axi3_project,contended_write,2,16,32,0,1153,0,4096,0,3.552472,3.552472,100,355.247,19,34.5,35,35,35.062,37
+axi3_project,mixed,2,16,32,0,639,2048,2048,3.205008,3.205008,6.410016,100,641.002,19,19,19,19,19,19
+axi3_project,mixed_stalled,2,16,32,1,772,2048,2048,2.65285,2.65285,5.305699,100,530.57,23,23.156,25,23,23.156,25
+wishbone_b4_reference,single_read,1,1,32,0,95,128,0,1.347368,0,1.347368,100,134.737,2,2,2,,,
+wishbone_b4_reference,single_write,1,1,32,0,95,0,128,0,1.347368,1.347368,100,134.737,2,2,2,,,
+wishbone_b4_reference,sequential_read,1,16,32,0,575,2048,0,3.561739,0,3.561739,100,356.174,17,17,17,,,
+wishbone_b4_reference,sequential_write,1,16,32,0,575,0,2048,0,3.561739,3.561739,100,356.174,17,17,17,,,
+wishbone_b4_reference,contended_read,2,16,32,0,1088,4096,0,3.764706,0,3.764706,100,376.471,17,32.5,33,33,33.031,34
+wishbone_b4_reference,contended_write,2,16,32,0,1088,0,4096,0,3.764706,3.764706,100,376.471,17,32.5,33,33,33.031,34
+wishbone_b4_reference,mixed,2,16,32,0,1088,2048,2048,1.882353,1.882353,3.764706,100,376.471,33,33.031,34,17,32.5,33
+wishbone_b4_reference,mixed_stalled,2,16,32,1,1434,2048,2048,1.428173,1.428173,2.856346,100,285.635,42,43.844,45,21,43.125,45
