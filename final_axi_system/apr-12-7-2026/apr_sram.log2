@@ -1,0 +1,2492 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2017 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v17.11-s080_1, built Fri Aug 4 11:13:11 PDT 2017
+Options:	-init apr_sram.tcl -log apr_sram.log 
+Date:		Mon Dec  7 04:46:53 2026
+Host:		daisy.ece.utexas.edu (x86_64 w/Linux 4.18.0-553.191.1.el8_10.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB)
+OS:		Red Hat Enterprise Linux release 8.10 (Ootpa)
+
+License:
+		invs	Innovus Implementation System	17.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+**ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPOAX-142):	OA features will be disabled in this session.
+
+Change the soft stacksize limit to 0.2%RAM (771 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getDrawView
+<CMD> loadWorkspace -name Physical
+Sourcing file "apr_sram.tcl" ...
+<CMD> set init_lef_file {gscl45nm.lef sram_256x32_1rw1r.lef}
+<CMD> set init_verilog {apr45nm.v axi_full_system.v}
+<CMD> set init_top_cell axi_full_system_MEM_ADDR_W8
+<CMD> set init_pwr_net vdd
+<CMD> set init_gnd_net gnd
+<CMD> init_design
+**ERROR: (IMPOAX-820):	The OA features are disabled in the current session of Innovus because the oax shared library could not be loaded properly. This could be because your installation was not properly configured. To enable OA features, exit the current session and re-launch Innovus either after fixing your installation by running the Configure Installation phase, or after setting the OA_HOME variable to point to a proper OA installation. Check the "OpenAccess Installation and Configuration Guide" manual for more information.
+
+**ERROR: (IMPOAX-850):	oaxCreateCdsLibArray command cannot be run as OA features are disabled in this session.
+
+Loading LEF file gscl45nm.lef ...
+**WARN: (IMPLF-155):	ViaRule only supports routing/cut layer, but poly layer found for viaRule 'M1_POLY', 
+Set DBUPerIGU to M2 pitch 380.
+
+Loading LEF file sram_256x32_1rw1r.lef ...
+
+viaInitial starts at Mon Dec  7 04:47:01 2026
+viaInitial ends at Mon Dec  7 04:47:01 2026
+*** End library_loading (cpu=0.00min, real=0.00min, mem=0.0M, fe_cpu=0.12min, fe_real=0.13min, fe_mem=487.4M) ***
+#% Begin Load netlist data ... (date=12/07 04:47:01, mem=497.7M)
+*** Begin netlist parsing (mem=487.4M) ***
+Created 0 new cells from 0 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist 'apr45nm.v'
+Reading verilog netlist 'axi_full_system.v'
+
+*** Memory Usage v#1 (Current mem = 503.391M, initial mem = 194.469M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=503.4M) ***
+#% End Load netlist data ... (date=12/07 04:47:01, total cpu=0:00:00.1, real=0:00:00.0, peak res=514.4M, current mem=514.4M)
+Set top cell to axi_full_system_MEM_ADDR_W8.
+Hooked 0 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell axi_full_system_MEM_ADDR_W8 ...
+*** Netlist is unique.
+Set DBUPerIGU to techSite CoreSite width 760.
+** info: there are 98 modules.
+** info: there are 25703 stdCell insts.
+** info: there are 4 macros.
+
+*** Memory Usage v#1 (Current mem = 558.555M, initial mem = 194.469M) ***
+Horizontal Layer M1 offset = 190 (guessed)
+Vertical Layer M2 offset = 190 (guessed)
+Suggestion: specify LAYER OFFSET in LEF file
+Reason: hard to extract LAYER OFFSET from standard cells
+Generated pitch 1.68 in metal10 is different from 1.71 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.95 in metal7 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal6 is different from 0.285 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal4 is different from 0.285 defined in technology file in preferred direction.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Set Default Input Pin Transition as 0.1 ps.
+**WARN: (IMPSYT-7328):	The design has been initialized in physical-only mode because the init_mmmc_file global variable was not defined. Timing analysis will not be possible within this session. You can only use commands that do not depend on timing data. If you need to use timing, you need to restart with an init_mmmc_file to define the timing setup, or you can save this design and use restoreDesign -mmmc_file <viewDef.tcl> to add the timing setup information.
+Extraction setup Started 
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-155            1  ViaRule only supports routing/cut layer,...
+WARNING   IMPSYT-7328          1  The design has been initialized in physi...
+ERROR     IMPOAX-820           1  The OA features are disabled in the curr...
+ERROR     IMPOAX-850           1  %s command cannot be run as OA features ...
+*** Message Summary: 2 warning(s), 2 error(s)
+
+<CMD> floorPlan -site CoreSite -r 1.0 0.50 20 20 20 20
+Horizontal Layer M1 offset = 190 (guessed)
+Vertical Layer M2 offset = 190 (guessed)
+Suggestion: specify LAYER OFFSET in LEF file
+Reason: hard to extract LAYER OFFSET from standard cells
+Generated pitch 1.68 in metal10 is different from 1.71 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.95 in metal7 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal6 is different from 0.285 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal4 is different from 0.285 defined in technology file in preferred direction.
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+<CMD> globalNetConnect vdd -type pgpin -pin vdd -inst * -override
+<CMD> globalNetConnect gnd -type pgpin -pin gnd -inst * -override
+<CMD> globalNetConnect vdd -type tiehi -inst *
+<CMD> globalNetConnect gnd -type tielo -inst *
+<CMD> placeInstance GEN_SLAVES_0__u_slave/u_mem/u_sram 86.2966666667 20.14 R0 -fixed
+<CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_0__u_slave/u_mem/u_sram
+<CMD> placeInstance GEN_SLAVES_1__u_slave/u_mem/u_sram 86.2966666667 533.7075 MX -fixed
+<CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_1__u_slave/u_mem/u_sram
+<CMD> placeInstance GEN_SLAVES_2__u_slave/u_mem/u_sram 387.048333333 20.14 R0 -fixed
+<CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_2__u_slave/u_mem/u_sram
+<CMD> placeInstance GEN_SLAVES_3__u_slave/u_mem/u_sram 387.048333333 533.7075 MX -fixed
+<CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_3__u_slave/u_mem/u_sram
+<CMD> addRing -nets {vdd gnd} -type core_rings -follow core -layer {top metal1 bottom metal1 left metal2 right metal2} -width 0.5 -spacing 0.3 -offset 1.8 -center 1
+#% Begin addRing (date=12/07 04:47:01, mem=658.6M)
+
+Ring generation is complete.
+vias are now being generated.
+addRing created 8 wires.
+ViaGen created 8 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| metal1 |        4       |       NA       |
+|  via1  |        8       |        0       |
+| metal2 |        4       |       NA       |
++--------+----------------+----------------+
+#% End addRing (date=12/07 04:47:01, total cpu=0:00:00.0, real=0:00:00.0, peak res=661.7M, current mem=661.7M)
+<CMD> addStripe -nets {vdd gnd} -layer metal6 -direction vertical -width 1 -spacing 1 -set_to_set_distance 40 -start_from left
+#% Begin addStripe (date=12/07 04:47:01, mem=661.7M)
+
+Starting stripe generation ...
+Non-Default Mode Option Settings :
+  NONE
+Stripe generation is complete.
+vias are now being generated.
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 20.70) (101.14, 20.84).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 170.30) (101.14, 171.00).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 534.27) (101.14, 534.41).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 684.29) (101.14, 684.57).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (140.30, 20.14) (140.30, 20.42).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (141.14, 170.72) (141.14, 171.00).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (141.14, 533.71) (141.14, 534.41).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (140.30, 684.29) (140.30, 684.57).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.62, 20.14) (180.62, 20.42).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.38, 170.72) (180.38, 171.00).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.38, 533.71) (180.38, 533.99).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.62, 684.29) (180.62, 684.57).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 20.14) (221.14, 20.84).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 170.72) (221.14, 171.00).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 533.71) (221.14, 534.41).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 684.29) (221.14, 684.57).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 20.14) (260.27, 20.42).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 170.72) (260.27, 171.00).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 533.71) (260.27, 533.99).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 684.29) (260.27, 684.57).
+**WARN: (EMS-27):	Message (IMPPP-531) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+**WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal4 & metal6 at (620.94, 20.14) (621.64, 171.00)
+**WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal4 & metal6 at (620.94, 533.71) (621.64, 684.57)
+addStripe created 34 wires.
+ViaGen created 352 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|  via1  |       68       |        0       |
+|  via2  |       68       |        0       |
+|  via3  |       72       |        0       |
+|  via4  |       72       |        0       |
+|  via5  |       72       |        0       |
+| metal6 |       34       |       NA       |
++--------+----------------+----------------+
+#% End addStripe (date=12/07 04:47:01, total cpu=0:00:00.0, real=0:00:00.0, peak res=662.4M, current mem=662.4M)
+<CMD> addStripe -nets {vdd gnd} -layer metal5 -direction horizontal -width 1 -spacing 1 -set_to_set_distance 40 -start_from bottom
+#% Begin addStripe (date=12/07 04:47:01, mem=662.4M)
+
+Starting stripe generation ...
+Non-Default Mode Option Settings :
+  NONE
+Stripe generation is complete.
+vias are now being generated.
+**WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (86.30, 20.14) (320.89, 20.84)
+**WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (387.05, 20.14) (621.64, 20.84)
+**WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (87.70, 21.54) (319.49, 22.24)
+**WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (388.45, 21.54) (620.24, 22.24)
+addStripe created 34 wires.
+ViaGen created 846 vias, deleted 2 vias to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+|  via2  |       68       |        0       |
+|  via3  |       68       |        0       |
+|  via4  |       132      |        1       |
+| metal5 |       34       |       NA       |
+|  via5  |       578      |        1       |
++--------+----------------+----------------+
+#% End addStripe (date=12/07 04:47:01, total cpu=0:00:00.0, real=0:00:00.0, peak res=663.2M, current mem=663.2M)
+<CMD> sroute -connect {blockPin corePin floatingStripe} -nets {vdd gnd} -blockPinTarget nearestTarget -allowJogging 1 -allowLayerChange 1
+#% Begin sroute (date=12/07 04:47:01, mem=663.2M)
+*** Begin SPECIAL ROUTE on Mon Dec  7 04:47:01 2026 ***
+SPECIAL ROUTE ran on directory: /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/apr-12-7-2026
+SPECIAL ROUTE ran on machine: daisy.ece.utexas.edu (Linux 4.18.0-553.191.1.el8_10.x86_64 Xeon 3.90Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "vdd gnd"
+routeSpecial set to true
+srouteConnectConverterPin set to false
+srouteConnectPadPin set to false
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteStopBlockPin set to "nearestTarget"
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1329.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+Read in 21 layers, 10 routing layers, 1 overlap layer
+Read in 34 macros, 21 used
+Read in 24 components
+  20 core components: 20 unplaced, 0 placed, 0 fixed
+  4 block/ring components: 0 unplaced, 0 placed, 4 fixed
+Read in 686 logical pins
+Read in 5 blockages
+Read in 686 nets
+Read in 2 special nets, 2 routed
+Read in 48 terminals
+2 nets selected.
+
+Begin power routing ...
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (341.14, 183.09) (341.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (381.14, 183.09) (381.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (421.14, 183.09) (421.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (461.14, 183.09) (461.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (501.14, 183.09) (501.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (541.14, 183.09) (541.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (581.14, 183.09) (581.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (621.14, 183.09) (621.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (661.14, 183.09) (661.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (21.14, 183.09) (21.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (61.14, 183.09) (61.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 183.09) (101.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (141.14, 183.09) (141.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (181.14, 183.09) (181.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 183.09) (221.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (261.14, 183.09) (261.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (301.14, 183.09) (301.14, 183.23).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (341.14, 222.61) (341.14, 222.75).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (381.14, 222.61) (381.14, 222.75).
+**WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (421.14, 222.61) (421.14, 222.75).
+**WARN: (EMS-27):	Message (IMPPP-531) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+CPU time for FollowPin 0 seconds
+CPU time for FollowPin 0 seconds
+  Number of Block ports routed: 3
+  Number of Stripe ports routed: 0
+  Number of Core ports routed: 1052
+  Number of Power Bump ports routed: 0
+  Number of Followpin connections: 526
+End power routing: cpu: 0:00:04, real: 0:00:04, peak: 1374.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 10 via definition ...Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+
+
+sroute post-processing starts at Mon Dec  7 04:47:05 2026
+The viaGen is rebuilding shadow vias for net gnd.
+sroute post-processing ends at Mon Dec  7 04:47:05 2026
+
+sroute post-processing starts at Mon Dec  7 04:47:05 2026
+The viaGen is rebuilding shadow vias for net vdd.
+sroute post-processing ends at Mon Dec  7 04:47:05 2026
+sroute created 1999 wires.
+ViaGen created 17239 vias, deleted 13 vias to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| metal1 |      1609      |       NA       |
+|  via1  |      3894      |        0       |
+| metal2 |       22       |       NA       |
+|  via2  |      3354      |        0       |
+| metal3 |        1       |       NA       |
+|  via3  |      3354      |        0       |
+| metal4 |        5       |       NA       |
+|  via4  |      3354      |        0       |
+| metal5 |       361      |       NA       |
+|  via5  |      3283      |       13       |
+| metal6 |        1       |       NA       |
++--------+----------------+----------------+
+#% End sroute (date=12/07 04:47:05, total cpu=0:00:04.0, real=0:00:04.0, peak res=711.2M, current mem=711.2M)
+<CMD> saveDesign axi_full_system_MEM_ADDR_W8_floorplan.enc
+#% Begin save design ... (date=12/07 04:47:05, mem=711.2M)
+% Begin Save netlist data ... (date=12/07 04:47:05, mem=713.1M)
+Writing Binary DB to axi_full_system_MEM_ADDR_W8_floorplan.enc.dat/axi_full_system_MEM_ADDR_W8.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/07 04:47:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=713.1M, current mem=713.1M)
+% Begin Save AAE data ... (date=12/07 04:47:05, mem=713.1M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/07 04:47:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=713.1M, current mem=713.1M)
+% Begin Save clock tree data ... (date=12/07 04:47:05, mem=713.2M)
+% End Save clock tree data ... (date=12/07 04:47:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=713.3M, current mem=713.3M)
+Saving preference file axi_full_system_MEM_ADDR_W8_floorplan.enc.dat/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=12/07 04:47:05, mem=714.1M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=12/07 04:47:05, total cpu=0:00:00.0, real=0:00:00.0, peak res=714.1M, current mem=714.1M)
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/07 04:47:05, mem=714.1M)
+** Saving stdCellPlacement_binary (version# 1) ...
+% End Save placement data ... (date=12/07 04:47:06, total cpu=0:00:00.0, real=0:00:00.0, peak res=714.5M, current mem=714.5M)
+% Begin Save routing data ... (date=12/07 04:47:06, mem=714.5M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=717.2M) ***
+% End Save routing data ... (date=12/07 04:47:06, total cpu=0:00:00.0, real=0:00:00.0, peak res=714.8M, current mem=714.8M)
+Saving property file axi_full_system_MEM_ADDR_W8_floorplan.enc.dat/axi_full_system_MEM_ADDR_W8.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=717.2M) ***
+% Begin Save power constraints data ... (date=12/07 04:47:06, mem=717.3M)
+% End Save power constraints data ... (date=12/07 04:47:06, total cpu=0:00:00.0, real=0:00:00.0, peak res=717.3M, current mem=717.3M)
+**ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPSYT-6245):	Error , while saving MS constraint file.
+Generated self-contained design axi_full_system_MEM_ADDR_W8_floorplan.enc.dat
+#% End save design ... (date=12/07 04:47:06, total cpu=0:00:00.3, real=0:00:01.0, peak res=719.3M, current mem=719.3M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+ERROR     IMPSYT-6245          1  Error %s, while saving MS constraint fil...
+ERROR     IMPOAX-142           2  %s                                       
+*** Message Summary: 0 warning(s), 3 error(s)
+
+<CMD> placeDesign
+**WARN: (IMPSP-9513):	Timing constraint file does not exist
+**WARN: (IMPSP-9514):	Non-TimingDriven placement will be performed.
+*** Starting placeDesign default flow ***
+Deleted 0 physical inst  (cell - / prefix -).
+*** Starting "NanoPlace(TM) placement v#10 (mem=706.5M)" ...
+No user setting net weight.
+Options: clkGateAware ignoreScan pinGuide congEffort=auto gpeffort=medium 
+Scan chains were not defined.
+#std cell=25703 (0 fixed + 25703 movable) #block=4 (0 floating + 4 preplaced)
+#ioInst=0 #net=26353 #term=83372 #term/net=3.16, #fixedIo=0, #floatIo=0, #fixedPin=0, #floatPin=686
+stdCell: 25703 single + 0 double + 0 multi
+Total standard cell length = 31.6031 (mm), area = 0.0781 (mm^2)
+**Info: (IMPSP-307): Design contains fractional 20 cells.
+Estimated cell power/ground rail width = 0.193 um
+Average module density = 0.273.
+Density for the design = 0.273.
+       = stdcell_area 83166 sites (78060 um^2) / alloc_area 305078 sites (286346 um^2).
+Pin Density = 0.1764.
+            = total # of pins 83372 / total area 472633.
+=== lastAutoLevel = 9 
+**WARN: (IMPSP-9531):	Turning off clkGateAware when timingDriven is off
+Iteration  1: Total net bbox = 2.624e+05 (9.90e+04 1.63e+05)
+              Est.  stn bbox = 2.733e+05 (1.04e+05 1.70e+05)
+              cpu = 0:00:00.1 real = 0:00:00.0 mem = 726.7M
+Iteration  2: Total net bbox = 2.624e+05 (9.90e+04 1.63e+05)
+              Est.  stn bbox = 2.733e+05 (1.04e+05 1.70e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 727.7M
+Iteration  3: Total net bbox = 2.487e+05 (9.86e+04 1.50e+05)
+              Est.  stn bbox = 2.721e+05 (1.11e+05 1.61e+05)
+              cpu = 0:00:01.1 real = 0:00:01.0 mem = 746.3M
+Iteration  4: Total net bbox = 4.087e+05 (1.23e+05 2.86e+05)
+              Est.  stn bbox = 4.677e+05 (1.43e+05 3.24e+05)
+              cpu = 0:00:02.5 real = 0:00:03.0 mem = 746.3M
+Iteration  5: Total net bbox = 4.914e+05 (2.21e+05 2.71e+05)
+              Est.  stn bbox = 5.694e+05 (2.59e+05 3.10e+05)
+              cpu = 0:00:02.5 real = 0:00:03.0 mem = 746.3M
+Iteration  6: Total net bbox = 4.803e+05 (2.14e+05 2.66e+05)
+              Est.  stn bbox = 5.727e+05 (2.58e+05 3.15e+05)
+              cpu = 0:00:03.8 real = 0:00:04.0 mem = 743.8M
+Iteration  7: Total net bbox = 9.712e+05 (4.48e+05 5.24e+05)
+              Est.  stn bbox = 1.076e+06 (4.96e+05 5.80e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 743.8M
+Iteration  8: Total net bbox = 9.712e+05 (4.48e+05 5.24e+05)
+              Est.  stn bbox = 1.076e+06 (4.96e+05 5.80e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 743.8M
+Iteration  9: Total net bbox = 9.749e+05 (4.50e+05 5.25e+05)
+              Est.  stn bbox = 1.089e+06 (5.01e+05 5.87e+05)
+              cpu = 0:00:04.8 real = 0:00:05.0 mem = 757.2M
+Iteration 10: Total net bbox = 9.749e+05 (4.50e+05 5.25e+05)
+              Est.  stn bbox = 1.089e+06 (5.01e+05 5.87e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 757.2M
+Iteration 11: Total net bbox = 9.842e+05 (4.56e+05 5.28e+05)
+              Est.  stn bbox = 1.102e+06 (5.10e+05 5.92e+05)
+              cpu = 0:00:05.9 real = 0:00:06.0 mem = 760.4M
+Iteration 12: Total net bbox = 9.842e+05 (4.56e+05 5.28e+05)
+              Est.  stn bbox = 1.102e+06 (5.10e+05 5.92e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 760.4M
+Iteration 13: Total net bbox = 9.829e+05 (4.58e+05 5.25e+05)
+              Est.  stn bbox = 1.099e+06 (5.11e+05 5.88e+05)
+              cpu = 0:00:05.7 real = 0:00:06.0 mem = 764.6M
+Iteration 14: Total net bbox = 9.829e+05 (4.58e+05 5.25e+05)
+              Est.  stn bbox = 1.099e+06 (5.11e+05 5.88e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 764.6M
+Iteration 15: Total net bbox = 1.006e+06 (4.70e+05 5.36e+05)
+              Est.  stn bbox = 1.120e+06 (5.23e+05 5.97e+05)
+              cpu = 0:00:03.3 real = 0:00:03.0 mem = 768.1M
+Iteration 16: Total net bbox = 1.006e+06 (4.70e+05 5.36e+05)
+              Est.  stn bbox = 1.120e+06 (5.23e+05 5.97e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 768.1M
+Iteration 17: Total net bbox = 1.016e+06 (4.73e+05 5.42e+05)
+              Est.  stn bbox = 1.130e+06 (5.26e+05 6.04e+05)
+              cpu = 0:00:01.8 real = 0:00:02.0 mem = 768.1M
+Iteration 18: Total net bbox = 1.016e+06 (4.73e+05 5.42e+05)
+              Est.  stn bbox = 1.130e+06 (5.26e+05 6.04e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 768.1M
+*** cost = 1.016e+06 (4.73e+05 5.42e+05) (cpu for global=0:00:32.0) real=0:00:34.0***
+Solver runtime cpu: 0:00:28.5 real: 0:00:29.2
+Core Placement runtime cpu: 0:00:30.8 real: 0:00:31.0
+**WARN: (IMPSP-9025):	No scan chain specified/traced.
+Type 'man IMPSP-9025' for more detail.
+**Info: (IMPSP-307): Design contains fractional 20 cells.
+*** Starting refinePlace (0:00:44.3 mem=768.1M) ***
+Total net bbox length = 1.016e+06 (4.735e+05 5.423e+05) (ext = 4.894e+05)
+Density distribution unevenness ratio = 13.474%
+Move report: Detail placement moves 25703 insts, mean move: 1.19 um, max move: 29.04 um
+	Max move on inst (u_interconnect/u_write/U2569): (216.27, 502.56) --> (217.36, 474.62)
+	Runtime: CPU: 0:00:03.0 REAL: 0:00:03.0 MEM: 768.1MB
+Summary Report:
+Instances move: 25703 (out of 25703 movable)
+Instances flipped: 0
+Mean displacement: 1.19 um
+Max displacement: 29.04 um (Instance: u_interconnect/u_write/U2569) (216.267, 502.562) -> (217.36, 474.62)
+	Length: 2 sites, height: 1 rows, site name: CoreSite, cell type: BUFX2
+Total net bbox length = 1.017e+06 (4.727e+05 5.447e+05) (ext = 4.893e+05)
+Runtime: CPU: 0:00:03.0 REAL: 0:00:03.0 MEM: 768.1MB
+*** Finished refinePlace (0:00:47.3 mem=768.1M) ***
+*** End of Placement (cpu=0:00:35.3, real=0:00:37.0, mem=768.1M) ***
+**Info: (IMPSP-307): Design contains fractional 20 cells.
+default core: bins with density >  0.75 = 28.6 % ( 216 / 756 )
+Density distribution unevenness ratio = 27.518%
+Starting congestion repair ...
+[NR-eGR] honorMsvRouteConstraint: false
+[NR-eGR] honorClockSpecNDR      : 0
+[NR-eGR] minRouteLayer          : 2
+[NR-eGR] maxRouteLayer          : 127
+[NR-eGR] numTracksPerClockWire  : 0
+[NR-eGR] Layer1 has no routable track
+[NR-eGR] Layer2 has single uniform track structure
+[NR-eGR] Layer3 has single uniform track structure
+[NR-eGR] Layer4 has single uniform track structure
+[NR-eGR] Layer5 has single uniform track structure
+[NR-eGR] Layer6 has single uniform track structure
+[NR-eGR] Layer7 has single uniform track structure
+[NR-eGR] Layer8 has single uniform track structure
+[NR-eGR] Layer9 has single uniform track structure
+[NR-eGR] Layer10 has single uniform track structure
+[NR-eGR] numRoutingBlks=0 numInstBlks=5032 numPGBlocks=33348 numBumpBlks=0 numBoundaryFakeBlks=0
+[NR-eGR] numPreroutedNet = 0  numPreroutedWires = 0
+[NR-eGR] Read numTotalNets=25969  numIgnoredNets=0
+[NR-eGR] ============ Routing rule table ============
+[NR-eGR] Rule id 0. Nets 25969 
+[NR-eGR] id=0  ndrTrackId=0  ndrViaId=-1  extraSpace=0  numShields=0  maxHorDemand=1  maxVerDemand=1
+[NR-eGR] Pitch:  L1=260  L2=380  L3=380  L4=560  L5=570  L6=560  L7=1900  L8=1680  L9=3420  L10=3360
+[NR-eGR] ========================================
+[NR-eGR] 
+[NR-eGR] Layer group 1: route 25969 net(s) in layer range [2, 10]
+[NR-eGR] earlyGlobalRoute overflow of layer group 1: 0.00% H + 0.00% V. EstWL: 6.127329e+05um
+[NR-eGR] 
+[NR-eGR] Congestion Analysis Layer By layer: (blocked Gcells are excluded) 
+[NR-eGR]                OverCon            
+[NR-eGR]                 #Gcell     %Gcell
+[NR-eGR] Layer              (1)    OverCon 
+[NR-eGR] ------------------------------------
+[NR-eGR] Layer1       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer2       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer3       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer4       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer5       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer6       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer7       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer8       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer9       0( 0.00%)   ( 0.00%) 
+[NR-eGR] Layer10       0( 0.00%)   ( 0.00%) 
+[NR-eGR] ------------------------------------
+[NR-eGR] Total        0( 0.00%)   ( 0.00%) 
+[NR-eGR] 
+[NR-eGR] Overflow after earlyGlobalRoute (GR compatible) 0.00% H + 0.00% V
+[NR-eGR] Overflow after earlyGlobalRoute 0.00% H + 0.00% V
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+Skipped repairing congestion.
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Layer1(metal1)(F) length: 0.000000e+00um, number of vias: 80434
+[NR-eGR] Layer2(metal2)(V) length: 1.555006e+05um, number of vias: 112350
+[NR-eGR] Layer3(metal3)(H) length: 1.493976e+05um, number of vias: 33032
+[NR-eGR] Layer4(metal4)(V) length: 1.252143e+05um, number of vias: 30526
+[NR-eGR] Layer5(metal5)(H) length: 1.273873e+05um, number of vias: 986
+[NR-eGR] Layer6(metal6)(V) length: 5.968336e+04um, number of vias: 445
+[NR-eGR] Layer7(metal7)(H) length: 1.057717e+04um, number of vias: 66
+[NR-eGR] Layer8(metal8)(V) length: 6.533628e+03um, number of vias: 58
+[NR-eGR] Layer9(metal9)(H) length: 3.296160e+03um, number of vias: 0
+[NR-eGR] Layer10(metal10)(V) length: 0.000000e+00um, number of vias: 0
+[NR-eGR] Total length: 6.375902e+05um, number of vias: 257897
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total clock nets wire length: 0.000000e+00um 
+[NR-eGR] --------------------------------------------------------------------------
+End of congRepair (cpu=0:00:00.7, real=0:00:01.0)
+*** Finishing placeDesign default flow ***
+**placeDesign ... cpu = 0: 0:36, real = 0: 0:38, mem = 774.4M **
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPSP-9513           1  Timing constraint file does not exist    
+WARNING   IMPSP-9514           1  Non-TimingDriven placement will be perfo...
+WARNING   IMPSP-9531           1  Turning off clkGateAware when timingDriv...
+WARNING   IMPSP-9025           1  No scan chain specified/traced.          
+*** Message Summary: 4 warning(s), 0 error(s)
+
+<CMD> routeDesign
+#% Begin routeDesign (date=12/07 04:47:44, mem=773.0M)
+#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 755.12 (MB), peak = 772.99 (MB)
+#No active setup or hold rc corner
+#No active RC corner or QRC tech file is missing.
+#**INFO: setDesignMode -flowEffort standard
+#**INFO: multi-cut via swapping will be performed after routing.
+#**INFO: All auto set options tuned by routeDesign will be restored to their original settings on command completion.
+#**INFO: auto set of routeReserveSpaceForMultiCut to true
+#**INFO: auto set of routeConcurrentMinimizeViaCountEffort to high
+**Info: (IMPSP-307): Design contains fractional 20 cells.
+Begin checking placement ... (start mem=774.4M, init mem=774.4M)
+*info: Placed = 25707          (Fixed = 4)
+*info: Unplaced = 0           
+Placement Density:27.04%(78060/288632)
+Placement Density (including fixed std cells):27.04%(78060/288632)
+Finished checkPlace (cpu: total=0:00:00.1, vio checks=0:00:00.1; mem=774.4M)
+#**INFO: auto set of routeWithTimingDriven to true
+#**INFO: auto set of routeWithSiDriven to true
+**WARN: (IMPCK-8086):	The command changeUseClockNetStatus is obsolete and will be removed in the next release. This command still works in this release, but by the next release you must transition to the CCOpt-based CTS flow.
+
+changeUseClockNetStatus Option :  -noFixedNetWires 
+*** Changed status on (0) nets in Clock.
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=774.4M) ***
+#**INFO: auto set of droutePostRouteSwapVia to multiCut
+% Begin globalDetailRoute (date=12/07 04:47:44, mem=755.2M)
+
+globalDetailRoute
+
+#setNanoRouteMode -droutePostRouteSwapVia "multiCut"
+#setNanoRouteMode -routeConcurrentMinimizeViaCountEffort "high"
+#setNanoRouteMode -routeReserveSpaceForMultiCut true
+#setNanoRouteMode -routeWithSiDriven true
+#setNanoRouteMode -routeWithTimingDriven true
+#Start globalDetailRoute on Mon Dec  7 04:47:44 2026
+#
+#Generating timing data, please wait...
+#26621 total nets, 0 already routed, 0 will ignore in trialRoute
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command setDesignMode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+**WARN: (IMPEXT-6197):	The Cap table file is not specified. This will result in lower parasitic accuracy when using preRoute extraction or postRoute extraction with effort level 'low'. It is recommended to generate the Cap table file using the 'generateCapTbl' command and specify it before extraction using 'create_rc_corner/update_rc_corner -cap_table'.
+#Dump tif for version 2.1
+**ERROR: (IMPDC-634):	Failed to build the timing graph since timing library files have not yet been loaded. To resolve this, check that timing library files have been correctly specified in the loaded design database.
+**ERROR: (IMPDC-634):	Failed to build the timing graph since timing library files have not yet been loaded. To resolve this, check that timing library files have been correctly specified in the loaded design database.
+AAE DB initialization (MEM=856.387 CPU=0:00:00.1 REAL=0:00:00.0) 
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (IMPEXT-2883):	The resistance extracted for a wire belonging to net AXI_ACLK is 0 ohms. Therefore, a small value of 0.1 ohms is assigned to it.
+**WARN: (EMS-27):	Message (IMPEXT-2883) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M2_M1_viaB' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M4_M3_viaB' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M3_M2_viaB' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M5_M4_via' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M6_M5_via' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M7_M6_via' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M8_M7_via' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+**WARN: (IMPEXT-2882):	Unable to find the resistance for via 'M9_M8_via' in Cap table or LEF or OA files. The default value of 4.0 ohms is being assigned. To avoid this, check the Cap table and LEF and OA files, provide the resistance and read the files again.
+Total number of fetched objects 26621
+End delay calculation. (MEM=1190.21 CPU=0:00:00.8 REAL=0:00:00.0)
+**WARN: (IMPEXT-3493):	The design extraction status has been reset by set_analysis_view/update_rc_corner or setExtractRCMode  command. The parasitic data can be regenerated either by extracting the design using the extractRC command or by loading the SPEF or RCDB file(s). To prevent resetting of the extraction status, avoid changing extraction modes.
+#Generating timing data took: cpu time = 00:00:03, elapsed time = 00:00:03, memory = 835.90 (MB), peak = 850.16 (MB)
+#Done generating timing data.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[3] of net write_start[3] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[2] of net write_start[2] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[1] of net write_start[1] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[0] of net write_start[0] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[127] of net write_addr[127] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[126] of net write_addr[126] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[125] of net write_addr[125] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[124] of net write_addr[124] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[123] of net write_addr[123] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[122] of net write_addr[122] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[121] of net write_addr[121] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[120] of net write_addr[120] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[119] of net write_addr[119] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[118] of net write_addr[118] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[117] of net write_addr[117] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[116] of net write_addr[116] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[115] of net write_addr[115] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[114] of net write_addr[114] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[113] of net write_addr[113] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[112] of net write_addr[112] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (EMS-27) Message (NRIG-39) has exceeded the current message display limit of 20.
+#To increase the message display limit, refer to the product command reference manual.
+#WARNING (NRDB-976) The TRACK STEP 0.2800 for preferred direction tracks is smaller than the PITCH 0.2850 for LAYER metal4. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 0.2800 for preferred direction tracks is smaller than the PITCH 0.2850 for LAYER metal6. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 0.8400 for preferred direction tracks is smaller than the PITCH 0.8550 for LAYER metal8. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 1.6800 for preferred direction tracks is smaller than the PITCH 1.7100 for LAYER metal10. This will cause routability problems for NanoRoute.
+#Start reading timing information from file .timing_file_828063.tif.gz ...
+#WARNING (NRDB-194) 
+#No setup time constraints read in
+#Read in timing information for 686 ports, 25707 instances from timing file .timing_file_828063.tif.gz.
+#NanoRoute Version 17.11-s080_1 NR170721-2155/17_11-UB
+#Start routing data preparation on Mon Dec  7 04:47:49 2026
+#
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal1 is not specified for width 0.0650.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal2 is not specified for width 0.0700.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal1 is not specified for width 0.0650.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal2 is not specified for width 0.0700.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal2 is not specified for width 0.0700.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal3 is not specified for width 0.0700.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal2 is not specified for width 0.0700.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal3 is not specified for width 0.0700.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal3 is not specified for width 0.0700.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal4 is not specified for width 0.1400.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal3 is not specified for width 0.0700.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal4 is not specified for width 0.1400.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal4 is not specified for width 0.1400.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal5 is not specified for width 0.1400.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal4 is not specified for width 0.1400.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal5 is not specified for width 0.1400.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal5 is not specified for width 0.1400.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal6 is not specified for width 0.1400.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal5 is not specified for width 0.1400.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal6 is not specified for width 0.1400.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal6 is not specified for width 0.1400.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal7 is not specified for width 0.4000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal6 is not specified for width 0.1400.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal7 is not specified for width 0.4000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal7 is not specified for width 0.4000.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal8 is not specified for width 0.4000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal7 is not specified for width 0.4000.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal8 is not specified for width 0.4000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal8 is not specified for width 0.4000.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal9 is not specified for width 0.8000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal8 is not specified for width 0.4000.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal9 is not specified for width 0.8000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal9 is not specified for width 0.8000.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal10 is not specified for width 0.8000.
+#WARNING (NRDB-2077) The below via enclosure for LAYER metal9 is not specified for width 0.8000.
+#WARNING (NRDB-2078) The above via enclosure for LAYER metal10 is not specified for width 0.8000.
+# metal1       H   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1300
+# metal2       V   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1450
+# metal3       H   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1400
+# metal4       V   Track-Pitch = 0.2800    Line-2-Via Pitch = 0.2800
+# metal5       H   Track-Pitch = 0.2850    Line-2-Via Pitch = 0.2800
+# metal6       V   Track-Pitch = 0.2800    Line-2-Via Pitch = 0.2800
+# metal7       H   Track-Pitch = 0.9500    Line-2-Via Pitch = 0.8000
+# metal8       V   Track-Pitch = 0.8400    Line-2-Via Pitch = 0.8000
+# metal9       H   Track-Pitch = 1.7100    Line-2-Via Pitch = 1.6000
+# metal10      V   Track-Pitch = 1.6800    Line-2-Via Pitch = 1.6000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer metal3's pitch = 0.1900.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 850.34 (MB), peak = 882.11 (MB)
+#Merging special wires...
+#
+#Connectivity extraction summary:
+#25971 (93.75%) nets are without wires.
+#1732 nets are fixed|skipped|trivial (not extracted).
+#Total number of nets = 27703.
+#
+#
+#Finished routing data preparation on Mon Dec  7 04:47:49 2026
+#
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:01
+#Increased memory = 10.73 (MB)
+#Total memory = 851.16 (MB)
+#Peak memory = 882.11 (MB)
+#
+#
+#Start global routing on Mon Dec  7 04:47:49 2026
+#
+#Number of eco nets is 0
+#
+#Start global routing data preparation on Mon Dec  7 04:47:49 2026
+#
+#Start routing resource analysis on Mon Dec  7 04:47:49 2026
+#
+#Routing resource analysis is done on Mon Dec  7 04:47:50 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  metal1         H        2652        1057       61256    51.26%
+#  metal2         V        2650        1076       61256    28.55%
+#  metal3         H        2657        1052       61256    28.55%
+#  metal4         V        1777         706       61256    28.55%
+#  metal5         H        2307         165       61256     0.00%
+#  metal6         V        2317         166       61256     0.00%
+#  metal7         H         741           0       61256     0.00%
+#  metal8         V         842           0       61256     0.00%
+#  metal9         H         410           0       61256     0.00%
+#  metal10        V         419           0       61256     0.00%
+#  --------------------------------------------------------------
+#  Total                  16773      12.75%      612560    13.69%
+#
+#
+#
+#
+#Global routing data preparation is done on Mon Dec  7 04:47:50 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 857.63 (MB), peak = 882.11 (MB)
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 860.23 (MB), peak = 882.11 (MB)
+#
+#start global routing iteration 1...
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 876.91 (MB), peak = 882.11 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:08, elapsed time = 00:00:08, memory = 995.16 (MB), peak = 995.16 (MB)
+#
+#start global routing iteration 3...
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1004.50 (MB), peak = 1004.50 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 1732 (skipped).
+#Total number of routable nets = 25971.
+#Total number of nets in the design = 27703.
+#
+#25971 routable nets have only global wires.
+#
+#Routed nets constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default           25971  
+#-----------------------------
+#        Total           25971  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default           25971  
+#-----------------------------
+#        Total           25971  
+#-----------------------------
+#
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon       OverCon          
+#                  #Gcell        #Gcell    %Gcell
+#     Layer           (1)           (2)   OverCon
+#  ----------------------------------------------
+#  metal1        0(0.00%)      0(0.00%)   (0.00%)
+#  metal2        7(0.02%)      1(0.00%)   (0.02%)
+#  metal3        0(0.00%)      0(0.00%)   (0.00%)
+#  metal4        0(0.00%)      0(0.00%)   (0.00%)
+#  metal5        0(0.00%)      0(0.00%)   (0.00%)
+#  metal6        0(0.00%)      0(0.00%)   (0.00%)
+#  metal7        0(0.00%)      0(0.00%)   (0.00%)
+#  metal8        0(0.00%)      0(0.00%)   (0.00%)
+#  metal9        0(0.00%)      0(0.00%)   (0.00%)
+#  metal10       0(0.00%)      0(0.00%)   (0.00%)
+#  ----------------------------------------------
+#     Total      7(0.00%)      1(0.00%)   (0.00%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 2
+#  Overflow after GR: 0.00% H + 0.00% V
+#
+[hotspot] +------------+---------------+---------------+
+[hotspot] |            |   max hotspot | total hotspot |
+[hotspot] +------------+---------------+---------------+
+[hotspot] | normalized |          0.00 |          0.00 |
+[hotspot] +------------+---------------+---------------+
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+#Complete Global Routing.
+#Total wire length = 616236 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 2973 um.
+#Total wire length on LAYER metal2 = 246613 um.
+#Total wire length on LAYER metal3 = 269470 um.
+#Total wire length on LAYER metal4 = 75526 um.
+#Total wire length on LAYER metal5 = 5616 um.
+#Total wire length on LAYER metal6 = 16038 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 142805
+#Up-Via Summary (total 142805):
+#           
+#-----------------------
+# metal1          81382
+# metal2          59479
+# metal3           1439
+# metal4            298
+# metal5            207
+#-----------------------
+#                142805 
+#
+#Max overcon = 2 tracks.
+#Total overcon = 0.00%.
+#Worst layer Gcell overcon rate = 0.00%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:10
+#Elapsed time = 00:00:10
+#Increased memory = 154.38 (MB)
+#Total memory = 1005.54 (MB)
+#Peak memory = 1007.41 (MB)
+#
+#Finished global routing on Mon Dec  7 04:47:59 2026
+#
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 887.70 (MB), peak = 1007.41 (MB)
+#Start Track Assignment.
+#Done with 40614 horizontal wires in 2 hboxes and 45166 vertical wires in 2 hboxes.
+#Done with 8198 horizontal wires in 2 hboxes and 9415 vertical wires in 2 hboxes.
+#Done with 2 horizontal wires in 2 hboxes and 2 vertical wires in 2 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# metal1      2840.19 	  0.08%  	  0.00% 	  0.08%
+# metal2    244730.09 	  0.05%  	  0.00% 	  0.02%
+# metal3    265152.46 	  0.09%  	  0.00% 	  0.05%
+# metal4     75696.95 	  0.50%  	  0.00% 	  0.50%
+# metal5      5646.85 	  0.00%  	  0.00% 	  0.00%
+# metal6     16049.46 	  0.00%  	  0.00% 	  0.00%
+# metal7         0.00 	  0.00%  	  0.00% 	  0.00%
+# metal8         0.00 	  0.00%  	  0.00% 	  0.00%
+# metal9         0.00 	  0.00%  	  0.00% 	  0.00%
+# metal10        0.00 	  0.00%  	  0.00% 	  0.00%
+#------------------------------------------------------------------------
+# All      610116.00  	  0.12% 	  0.00% 	  0.00%
+#Complete Track Assignment.
+#Total wire length = 640032 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 21724 um.
+#Total wire length on LAYER metal2 = 245882 um.
+#Total wire length on LAYER metal3 = 274956 um.
+#Total wire length on LAYER metal4 = 75753 um.
+#Total wire length on LAYER metal5 = 5642 um.
+#Total wire length on LAYER metal6 = 16076 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 142805
+#Up-Via Summary (total 142805):
+#           
+#-----------------------
+# metal1          81382
+# metal2          59479
+# metal3           1439
+# metal4            298
+# metal5            207
+#-----------------------
+#                142805 
+#
+#cpu time = 00:00:05, elapsed time = 00:00:05, memory = 900.19 (MB), peak = 1007.41 (MB)
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:16
+#Elapsed time = 00:00:16
+#Increased memory = 59.98 (MB)
+#Total memory = 900.41 (MB)
+#Peak memory = 1007.41 (MB)
+#
+#Start Detail Routing..
+#start initial detail routing ...
+#   number of violations = 248
+#
+#    By Layer and Type :
+#	         MetSpc    Short     Loop   Totals
+#	metal1        2      185        3      190
+#	metal2       47        6        0       53
+#	metal3        1        1        0        2
+#	metal4        0        0        0        0
+#	metal5        0        3        0        3
+#	Totals       50      195        3      248
+#cpu time = 00:02:03, elapsed time = 00:02:04, memory = 962.43 (MB), peak = 1007.41 (MB)
+#start 1st optimization iteration ...
+#   number of violations = 10
+#
+#    By Layer and Type :
+#	         MetSpc    NSMet    Short     Loop   Totals
+#	metal1        1        0        0        0        1
+#	metal2        5        1        1        2        9
+#	Totals        6        1        1        2       10
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 963.69 (MB), peak = 1007.41 (MB)
+#start 2nd optimization iteration ...
+#   number of violations = 2
+#
+#    By Layer and Type :
+#	         MetSpc     Loop   Totals
+#	metal1        0        0        0
+#	metal2        1        1        2
+#	Totals        1        1        2
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 3rd optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 4th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	          Short   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 5th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 6th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 7th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	          Short   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 8th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 9th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 10th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 932.77 (MB), peak = 1007.41 (MB)
+#start 11th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	          Short   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 943.09 (MB), peak = 1007.41 (MB)
+#start 12th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 943.09 (MB), peak = 1007.41 (MB)
+#Complete Detail Routing.
+#Total wire length = 636681 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34063 um.
+#Total wire length on LAYER metal2 = 237107 um.
+#Total wire length on LAYER metal3 = 244289 um.
+#Total wire length on LAYER metal4 = 98867 um.
+#Total wire length on LAYER metal5 = 5934 um.
+#Total wire length on LAYER metal6 = 16421 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#Total number of DRC violations = 1
+#Total number of violations on LAYER metal1 = 0
+#Total number of violations on LAYER metal2 = 1
+#Total number of violations on LAYER metal3 = 0
+#Total number of violations on LAYER metal4 = 0
+#Total number of violations on LAYER metal5 = 0
+#Total number of violations on LAYER metal6 = 0
+#Total number of violations on LAYER metal7 = 0
+#Total number of violations on LAYER metal8 = 0
+#Total number of violations on LAYER metal9 = 0
+#Total number of violations on LAYER metal10 = 0
+#Cpu time = 00:02:06
+#Elapsed time = 00:02:06
+#Increased memory = -9.79 (MB)
+#Total memory = 890.61 (MB)
+#Peak memory = 1007.41 (MB)
+#
+#Start Post Routing Optimization.
+#start 1st post routing optimization iteration ...
+#    number of DRC violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 892.22 (MB), peak = 1007.41 (MB)
+#Complete Post Routing Optimization.
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:01
+#Increased memory = 1.61 (MB)
+#Total memory = 892.22 (MB)
+#Peak memory = 1007.41 (MB)
+#Total wire length = 636681 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34063 um.
+#Total wire length on LAYER metal2 = 237107 um.
+#Total wire length on LAYER metal3 = 244289 um.
+#Total wire length on LAYER metal4 = 98867 um.
+#Total wire length on LAYER metal5 = 5934 um.
+#Total wire length on LAYER metal6 = 16421 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#Total number of DRC violations = 1
+#Total number of violations on LAYER metal1 = 0
+#Total number of violations on LAYER metal2 = 1
+#Total number of violations on LAYER metal3 = 0
+#Total number of violations on LAYER metal4 = 0
+#Total number of violations on LAYER metal5 = 0
+#Total number of violations on LAYER metal6 = 0
+#Total number of violations on LAYER metal7 = 0
+#Total number of violations on LAYER metal8 = 0
+#Total number of violations on LAYER metal9 = 0
+#Total number of violations on LAYER metal10 = 0
+#
+#Start Post Route via swapping...
+#69.46% of area are rerouted by ECO routing.
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 874.63 (MB), peak = 1007.41 (MB)
+#CELL_VIEW axi_full_system_MEM_ADDR_W8,init has 1 DRC violations
+#Total number of DRC violations = 1
+#Total number of violations on LAYER metal1 = 0
+#Total number of violations on LAYER metal2 = 1
+#Total number of violations on LAYER metal3 = 0
+#Total number of violations on LAYER metal4 = 0
+#Total number of violations on LAYER metal5 = 0
+#Total number of violations on LAYER metal6 = 0
+#Total number of violations on LAYER metal7 = 0
+#Total number of violations on LAYER metal8 = 0
+#Total number of violations on LAYER metal9 = 0
+#Total number of violations on LAYER metal10 = 0
+#No via is swapped.
+#Post Route via swapping is done.
+#Total wire length = 636681 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34063 um.
+#Total wire length on LAYER metal2 = 237107 um.
+#Total wire length on LAYER metal3 = 244289 um.
+#Total wire length on LAYER metal4 = 98867 um.
+#Total wire length on LAYER metal5 = 5934 um.
+#Total wire length on LAYER metal6 = 16421 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#
+#Start Post Route wire spreading..
+#
+#Start DRC checking..
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:11, elapsed time = 00:00:11, memory = 929.73 (MB), peak = 1007.41 (MB)
+#CELL_VIEW axi_full_system_MEM_ADDR_W8,init has 1 DRC violations
+#Total number of DRC violations = 1
+#Total number of violations on LAYER metal1 = 0
+#Total number of violations on LAYER metal2 = 1
+#Total number of violations on LAYER metal3 = 0
+#Total number of violations on LAYER metal4 = 0
+#Total number of violations on LAYER metal5 = 0
+#Total number of violations on LAYER metal6 = 0
+#Total number of violations on LAYER metal7 = 0
+#Total number of violations on LAYER metal8 = 0
+#Total number of violations on LAYER metal9 = 0
+#Total number of violations on LAYER metal10 = 0
+#
+#Start data preparation for wire spreading...
+#
+#Data preparation is done on Mon Dec  7 04:50:27 2026
+#
+#
+#Start Post Route Wire Spread.
+#Done with 11785 horizontal wires in 4 hboxes and 14485 vertical wires in 4 hboxes.
+#Complete Post Route Wire Spread.
+#
+#Total wire length = 646996 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34572 um.
+#Total wire length on LAYER metal2 = 241487 um.
+#Total wire length on LAYER metal3 = 249010 um.
+#Total wire length on LAYER metal4 = 99538 um.
+#Total wire length on LAYER metal5 = 5966 um.
+#Total wire length on LAYER metal6 = 16423 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#
+#Start DRC checking..
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:12, elapsed time = 00:00:12, memory = 943.75 (MB), peak = 1007.41 (MB)
+#CELL_VIEW axi_full_system_MEM_ADDR_W8,init has 1 DRC violations
+#Total number of DRC violations = 1
+#Total number of violations on LAYER metal1 = 0
+#Total number of violations on LAYER metal2 = 1
+#Total number of violations on LAYER metal3 = 0
+#Total number of violations on LAYER metal4 = 0
+#Total number of violations on LAYER metal5 = 0
+#Total number of violations on LAYER metal6 = 0
+#Total number of violations on LAYER metal7 = 0
+#Total number of violations on LAYER metal8 = 0
+#Total number of violations on LAYER metal9 = 0
+#Total number of violations on LAYER metal10 = 0
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:15, elapsed time = 00:00:15, memory = 896.61 (MB), peak = 1007.41 (MB)
+#CELL_VIEW axi_full_system_MEM_ADDR_W8,init has 1 DRC violations
+#Total number of DRC violations = 1
+#Total number of violations on LAYER metal1 = 0
+#Total number of violations on LAYER metal2 = 1
+#Total number of violations on LAYER metal3 = 0
+#Total number of violations on LAYER metal4 = 0
+#Total number of violations on LAYER metal5 = 0
+#Total number of violations on LAYER metal6 = 0
+#Total number of violations on LAYER metal7 = 0
+#Total number of violations on LAYER metal8 = 0
+#Total number of violations on LAYER metal9 = 0
+#Total number of violations on LAYER metal10 = 0
+#Post Route wire spread is done.
+#Total wire length = 646996 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34572 um.
+#Total wire length on LAYER metal2 = 241487 um.
+#Total wire length on LAYER metal3 = 249010 um.
+#Total wire length on LAYER metal4 = 99538 um.
+#Total wire length on LAYER metal5 = 5966 um.
+#Total wire length on LAYER metal6 = 16423 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#detailRoute Statistics:
+#Cpu time = 00:02:36
+#Elapsed time = 00:02:37
+#Increased memory = -5.91 (MB)
+#Total memory = 894.49 (MB)
+#Peak memory = 1007.41 (MB)
+#
+#globalDetailRoute statistics:
+#Cpu time = 00:02:57
+#Elapsed time = 00:02:58
+#Increased memory = 105.25 (MB)
+#Total memory = 860.76 (MB)
+#Peak memory = 1007.41 (MB)
+#Number of warnings = 62
+#Total number of warnings = 63
+#Number of fails = 0
+#Total number of fails = 0
+#Complete globalDetailRoute on Mon Dec  7 04:50:42 2026
+#
+% End globalDetailRoute (date=12/07 04:50:42, total cpu=0:02:57, real=0:02:58, peak res=1007.4M, current mem=860.8M)
+#routeDesign: cpu time = 00:02:57, elapsed time = 00:02:58, memory = 860.76 (MB), peak = 1007.41 (MB)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPEXT-6197          1  The Cap table file is not specified. Thi...
+WARNING   IMPEXT-2882          8  Unable to find the resistance for via '%...
+WARNING   IMPEXT-2883      121042  The resistance extracted for a wire belo...
+WARNING   IMPEXT-3493          1  The design extraction status has been re...
+WARNING   IMPEXT-3530          1  The process node is not set. Use the com...
+WARNING   IMPCK-8086           1  The command %s is obsolete and will be r...
+ERROR     IMPDC-634            2  Failed to build the timing graph since t...
+*** Message Summary: 121054 warning(s), 2 error(s)
+
+#% End routeDesign (date=12/07 04:50:42, total cpu=0:02:57, real=0:02:58, peak res=1007.4M, current mem=860.8M)
+<CMD> addFiller -cell FILL -prefix FILL
+**WARN: (IMPSP-5217):	addFiller command is running on a postRoute database. It is recommended to be followed by ecoRoute -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-307): Design contains fractional 20 cells.
+*INFO: Adding fillers to top-module.
+*INFO:   Added 218863 filler insts (cell FILL / prefix FILL).
+*INFO: Total 218863 filler insts added - prefix FILL (CPU: 0:00:03.4).
+For 218863 new insts, *** Applied 2 GNC rules (cpu = 0:00:00.1)
+<CMD> verifyConnectivity -type all -report axi_full_system_MEM_ADDR_W8_conn.rpt
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Mon Dec  7 04:50:46 2026
+
+Design Name: axi_full_system_MEM_ADDR_W8
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (707.9400, 704.7100)
+Error Limit = 1000; Warning Limit = 50
+Check all nets
+**** 04:50:46 **** Processed 5000 nets.
+**** 04:50:46 **** Processed 10000 nets.
+**** 04:50:47 **** Processed 15000 nets.
+**** 04:50:47 **** Processed 20000 nets.
+**** 04:50:47 **** Processed 25000 nets.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Mon Dec  7 04:50:48 2026
+Time Elapsed: 0:00:02.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:01.9  MEM: 50.586M)
+
+<CMD> verifyGeometry -report axi_full_system_MEM_ADDR_W8_geom.rpt
+ *** Starting Verify Geometry (MEM: 1359.4) ***
+
+**WARN: (IMPVFG-257):	verifyGeometry command is replaced by verify_drc command. It still works in this release but will be removed in future release. Please update your script to use the new command.
+  VERIFY GEOMETRY ...... Starting Verification
+  VERIFY GEOMETRY ...... Initializing
+  VERIFY GEOMETRY ...... Deleting Existing Violations
+  VERIFY GEOMETRY ...... Creating Sub-Areas
+                  ...... bin size: 2080
+VG: elapsed time: 7.00
+Begin Summary ...
+  Cells       : 0
+  SameNet     : 1
+  Wiring      : 0
+  Antenna     : 0
+  Short       : 0
+  Overlap     : 0
+End Summary
+
+  Verification Complete : 1 Viols.  0 Wrngs.
+
+**********End: VERIFY GEOMETRY**********
+ *** verify geometry (CPU: 0:00:07.2  MEM: 106.3M)
+
+<CMD> verify_drc -report axi_full_system_MEM_ADDR_W8_drc.rpt
+#-report axi_full_system_MEM_ADDR_W8_drc.rpt # string, default="", user setting
+ *** Starting Verify DRC (MEM: 1465.7) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+  VERIFY DRC ...... Sub-Area: {0.000 0.000 79.040 79.040} 1 of 81
+  VERIFY DRC ...... Sub-Area : 1 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 0.000 158.080 79.040} 2 of 81
+  VERIFY DRC ...... Sub-Area : 2 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 0.000 237.120 79.040} 3 of 81
+  VERIFY DRC ...... Sub-Area : 3 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 0.000 316.160 79.040} 4 of 81
+  VERIFY DRC ...... Sub-Area : 4 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 0.000 395.200 79.040} 5 of 81
+  VERIFY DRC ...... Sub-Area : 5 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 0.000 474.240 79.040} 6 of 81
+  VERIFY DRC ...... Sub-Area : 6 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 0.000 553.280 79.040} 7 of 81
+  VERIFY DRC ...... Sub-Area : 7 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 0.000 632.320 79.040} 8 of 81
+  VERIFY DRC ...... Sub-Area : 8 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 0.000 707.940 79.040} 9 of 81
+  VERIFY DRC ...... Sub-Area : 9 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 79.040 79.040 158.080} 10 of 81
+  VERIFY DRC ...... Sub-Area : 10 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 79.040 158.080 158.080} 11 of 81
+  VERIFY DRC ...... Sub-Area : 11 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 79.040 237.120 158.080} 12 of 81
+  VERIFY DRC ...... Sub-Area : 12 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 79.040 316.160 158.080} 13 of 81
+  VERIFY DRC ...... Sub-Area : 13 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 79.040 395.200 158.080} 14 of 81
+  VERIFY DRC ...... Sub-Area : 14 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 79.040 474.240 158.080} 15 of 81
+  VERIFY DRC ...... Sub-Area : 15 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 79.040 553.280 158.080} 16 of 81
+  VERIFY DRC ...... Sub-Area : 16 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 79.040 632.320 158.080} 17 of 81
+  VERIFY DRC ...... Sub-Area : 17 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 79.040 707.940 158.080} 18 of 81
+  VERIFY DRC ...... Sub-Area : 18 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 158.080 79.040 237.120} 19 of 81
+  VERIFY DRC ...... Sub-Area : 19 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 158.080 158.080 237.120} 20 of 81
+  VERIFY DRC ...... Sub-Area : 20 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 158.080 237.120 237.120} 21 of 81
+  VERIFY DRC ...... Sub-Area : 21 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 158.080 316.160 237.120} 22 of 81
+  VERIFY DRC ...... Sub-Area : 22 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 158.080 395.200 237.120} 23 of 81
+  VERIFY DRC ...... Sub-Area : 23 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 158.080 474.240 237.120} 24 of 81
+  VERIFY DRC ...... Sub-Area : 24 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 158.080 553.280 237.120} 25 of 81
+  VERIFY DRC ...... Sub-Area : 25 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 158.080 632.320 237.120} 26 of 81
+  VERIFY DRC ...... Sub-Area : 26 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 158.080 707.940 237.120} 27 of 81
+  VERIFY DRC ...... Sub-Area : 27 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 237.120 79.040 316.160} 28 of 81
+  VERIFY DRC ...... Sub-Area : 28 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 237.120 158.080 316.160} 29 of 81
+  VERIFY DRC ...... Sub-Area : 29 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 237.120 237.120 316.160} 30 of 81
+  VERIFY DRC ...... Sub-Area : 30 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 237.120 316.160 316.160} 31 of 81
+  VERIFY DRC ...... Sub-Area : 31 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 237.120 395.200 316.160} 32 of 81
+  VERIFY DRC ...... Sub-Area : 32 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 237.120 474.240 316.160} 33 of 81
+  VERIFY DRC ...... Sub-Area : 33 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 237.120 553.280 316.160} 34 of 81
+  VERIFY DRC ...... Sub-Area : 34 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 237.120 632.320 316.160} 35 of 81
+  VERIFY DRC ...... Sub-Area : 35 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 237.120 707.940 316.160} 36 of 81
+  VERIFY DRC ...... Sub-Area : 36 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 316.160 79.040 395.200} 37 of 81
+  VERIFY DRC ...... Sub-Area : 37 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 316.160 158.080 395.200} 38 of 81
+  VERIFY DRC ...... Sub-Area : 38 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 316.160 237.120 395.200} 39 of 81
+  VERIFY DRC ...... Sub-Area : 39 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 316.160 316.160 395.200} 40 of 81
+  VERIFY DRC ...... Sub-Area : 40 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 316.160 395.200 395.200} 41 of 81
+  VERIFY DRC ...... Sub-Area : 41 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 316.160 474.240 395.200} 42 of 81
+  VERIFY DRC ...... Sub-Area : 42 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 316.160 553.280 395.200} 43 of 81
+  VERIFY DRC ...... Sub-Area : 43 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 316.160 632.320 395.200} 44 of 81
+  VERIFY DRC ...... Sub-Area : 44 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 316.160 707.940 395.200} 45 of 81
+  VERIFY DRC ...... Sub-Area : 45 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 395.200 79.040 474.240} 46 of 81
+  VERIFY DRC ...... Sub-Area : 46 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 395.200 158.080 474.240} 47 of 81
+  VERIFY DRC ...... Sub-Area : 47 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 395.200 237.120 474.240} 48 of 81
+  VERIFY DRC ...... Sub-Area : 48 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 395.200 316.160 474.240} 49 of 81
+  VERIFY DRC ...... Sub-Area : 49 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 395.200 395.200 474.240} 50 of 81
+  VERIFY DRC ...... Sub-Area : 50 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 395.200 474.240 474.240} 51 of 81
+  VERIFY DRC ...... Sub-Area : 51 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 395.200 553.280 474.240} 52 of 81
+  VERIFY DRC ...... Sub-Area : 52 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 395.200 632.320 474.240} 53 of 81
+  VERIFY DRC ...... Sub-Area : 53 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 395.200 707.940 474.240} 54 of 81
+  VERIFY DRC ...... Sub-Area : 54 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 474.240 79.040 553.280} 55 of 81
+  VERIFY DRC ...... Sub-Area : 55 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 474.240 158.080 553.280} 56 of 81
+  VERIFY DRC ...... Sub-Area : 56 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 474.240 237.120 553.280} 57 of 81
+  VERIFY DRC ...... Sub-Area : 57 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 474.240 316.160 553.280} 58 of 81
+  VERIFY DRC ...... Sub-Area : 58 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 474.240 395.200 553.280} 59 of 81
+  VERIFY DRC ...... Sub-Area : 59 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 474.240 474.240 553.280} 60 of 81
+  VERIFY DRC ...... Sub-Area : 60 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 474.240 553.280 553.280} 61 of 81
+  VERIFY DRC ...... Sub-Area : 61 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 474.240 632.320 553.280} 62 of 81
+  VERIFY DRC ...... Sub-Area : 62 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 474.240 707.940 553.280} 63 of 81
+  VERIFY DRC ...... Sub-Area : 63 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 553.280 79.040 632.320} 64 of 81
+  VERIFY DRC ...... Sub-Area : 64 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 553.280 158.080 632.320} 65 of 81
+  VERIFY DRC ...... Sub-Area : 65 complete 1 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 553.280 237.120 632.320} 66 of 81
+  VERIFY DRC ...... Sub-Area : 66 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 553.280 316.160 632.320} 67 of 81
+  VERIFY DRC ...... Sub-Area : 67 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 553.280 395.200 632.320} 68 of 81
+  VERIFY DRC ...... Sub-Area : 68 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 553.280 474.240 632.320} 69 of 81
+  VERIFY DRC ...... Sub-Area : 69 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 553.280 553.280 632.320} 70 of 81
+  VERIFY DRC ...... Sub-Area : 70 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 553.280 632.320 632.320} 71 of 81
+  VERIFY DRC ...... Sub-Area : 71 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 553.280 707.940 632.320} 72 of 81
+  VERIFY DRC ...... Sub-Area : 72 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 632.320 79.040 704.710} 73 of 81
+  VERIFY DRC ...... Sub-Area : 73 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {79.040 632.320 158.080 704.710} 74 of 81
+  VERIFY DRC ...... Sub-Area : 74 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {158.080 632.320 237.120 704.710} 75 of 81
+  VERIFY DRC ...... Sub-Area : 75 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {237.120 632.320 316.160 704.710} 76 of 81
+  VERIFY DRC ...... Sub-Area : 76 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {316.160 632.320 395.200 704.710} 77 of 81
+  VERIFY DRC ...... Sub-Area : 77 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {395.200 632.320 474.240 704.710} 78 of 81
+  VERIFY DRC ...... Sub-Area : 78 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {474.240 632.320 553.280 704.710} 79 of 81
+  VERIFY DRC ...... Sub-Area : 79 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {553.280 632.320 632.320 704.710} 80 of 81
+  VERIFY DRC ...... Sub-Area : 80 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {632.320 632.320 707.940 704.710} 81 of 81
+  VERIFY DRC ...... Sub-Area : 81 complete 0 Viols.
+
+  Verification Complete : 1 Viols.
+
+ *** End Verify DRC (CPU: 0:00:04.4  ELAPSED TIME: 5.00  MEM: 0.0M) ***
+
+<CMD> saveDesign axi_full_system_MEM_ADDR_W8_final.enc
+#% Begin save design ... (date=12/07 04:51:00, mem=996.3M)
+% Begin Save netlist data ... (date=12/07 04:51:00, mem=996.4M)
+Writing Binary DB to axi_full_system_MEM_ADDR_W8_final.enc.dat/axi_full_system_MEM_ADDR_W8.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/07 04:51:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=1000.7M, current mem=1000.7M)
+% Begin Save AAE data ... (date=12/07 04:51:00, mem=1000.7M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/07 04:51:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=1000.7M, current mem=1000.7M)
+% Begin Save clock tree data ... (date=12/07 04:51:00, mem=1000.8M)
+% End Save clock tree data ... (date=12/07 04:51:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=1000.8M, current mem=1000.8M)
+Saving preference file axi_full_system_MEM_ADDR_W8_final.enc.dat/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=12/07 04:51:00, mem=1001.4M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=12/07 04:51:00, total cpu=0:00:00.2, real=0:00:00.0, peak res=1001.4M, current mem=1001.4M)
+Saving Drc markers ...
+... 3 markers are saved ...
+... 2 geometry drc markers are saved ...
+... 0 antenna drc markers are saved ...
+% Begin Save placement data ... (date=12/07 04:51:00, mem=1001.4M)
+** Saving stdCellPlacement_binary (version# 1) ...
+% End Save placement data ... (date=12/07 04:51:00, total cpu=0:00:00.1, real=0:00:00.0, peak res=1003.2M, current mem=1003.2M)
+% Begin Save routing data ... (date=12/07 04:51:00, mem=1003.2M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.4 real=0:00:01.0 mem=1365.1M) ***
+% End Save routing data ... (date=12/07 04:51:01, total cpu=0:00:00.4, real=0:00:01.0, peak res=1003.8M, current mem=1003.8M)
+Saving property file axi_full_system_MEM_ADDR_W8_final.enc.dat/axi_full_system_MEM_ADDR_W8.prop
+*** Completed saveProperty (cpu=0:00:00.1 real=0:00:00.0 mem=1365.1M) ***
+#Saving pin access info...
+#
+% Begin Save power constraints data ... (date=12/07 04:51:01, mem=1004.0M)
+% End Save power constraints data ... (date=12/07 04:51:01, total cpu=0:00:00.0, real=0:00:00.0, peak res=1004.0M, current mem=1004.0M)
+**ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPSYT-6245):	Error , while saving MS constraint file.
+Generated self-contained design axi_full_system_MEM_ADDR_W8_final.enc.dat
+#% End save design ... (date=12/07 04:51:01, total cpu=0:00:01.0, real=0:00:01.0, peak res=1004.0M, current mem=996.7M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+ERROR     IMPSYT-6245          1  Error %s, while saving MS constraint fil...
+ERROR     IMPOAX-142           2  %s                                       
+*** Message Summary: 0 warning(s), 3 error(s)
+
+<CMD> saveNetlist axi_full_system_MEM_ADDR_W8_apr.v
+Writing Netlist "axi_full_system_MEM_ADDR_W8_apr.v" ...
+<CMD> streamOut axi_full_system_MEM_ADDR_W8.gds -merge ../sram/macro/sram_256x32_1rw1r.gds -mode ALL
+Finding the highest version number among the merge files
+Merge file: ../sram/macro/sram_256x32_1rw1r.gds has version number: 5
+
+Parse map file...
+Writing GDSII file ...
+	****** db unit per micron = 2000 ******
+	****** output gds2 file unit per micron = 2000 ******
+	****** unit scaling factor = 1 ******
+Output for instance
+Output for bump
+Output for physical terminals
+Output for logical terminals
+Output for regular nets
+Output for special nets and metal fills
+Output for via structure generation
+Statistics for GDS generated (version 5)
+----------------------------------------
+Stream Out Layer Mapping Information:
+GDS Layer Number          GDS Layer Name
+----------------------------------------
+    212                             COMP
+    213                          DIEAREA
+    1                            contact
+    2                            contact
+    5                            contact
+    3                            contact
+    4                            contact
+    6                            contact
+    7                            contact
+    8                             metal1
+    9                             metal1
+    10                            metal1
+    11                            metal1
+    14                            metal1
+    12                            metal1
+    13                            metal1
+    15                            metal1
+    16                            metal1
+    17                            metal1
+    22                              via1
+    23                              via1
+    26                              via1
+    24                              via1
+    25                              via1
+    27                              via1
+    28                              via1
+    29                            metal2
+    30                            metal2
+    31                            metal2
+    32                            metal2
+    35                            metal2
+    33                            metal2
+    34                            metal2
+    36                            metal2
+    37                            metal2
+    38                            metal2
+    43                              via2
+    44                              via2
+    47                              via2
+    45                              via2
+    46                              via2
+    48                              via2
+    49                              via2
+    50                            metal3
+    51                            metal3
+    52                            metal3
+    53                            metal3
+    56                            metal3
+    54                            metal3
+    55                            metal3
+    57                            metal3
+    58                            metal3
+    59                            metal3
+    64                              via3
+    65                              via3
+    68                              via3
+    66                              via3
+    67                              via3
+    69                              via3
+    70                              via3
+    71                            metal4
+    72                            metal4
+    73                            metal4
+    74                            metal4
+    77                            metal4
+    75                            metal4
+    76                            metal4
+    78                            metal4
+    79                            metal4
+    80                            metal4
+    85                              via4
+    86                              via4
+    89                              via4
+    87                              via4
+    88                              via4
+    90                              via4
+    91                              via4
+    92                            metal5
+    93                            metal5
+    94                            metal5
+    95                            metal5
+    98                            metal5
+    96                            metal5
+    97                            metal5
+    99                            metal5
+    100                           metal5
+    101                           metal5
+    106                             via5
+    107                             via5
+    110                             via5
+    108                             via5
+    109                             via5
+    111                             via5
+    112                             via5
+    113                           metal6
+    114                           metal6
+    115                           metal6
+    116                           metal6
+    119                           metal6
+    117                           metal6
+    118                           metal6
+    120                           metal6
+    121                           metal6
+    122                           metal6
+    127                             via6
+    128                             via6
+    131                             via6
+    129                             via6
+    130                             via6
+    132                             via6
+    133                             via6
+    134                           metal7
+    135                           metal7
+    136                           metal7
+    137                           metal7
+    140                           metal7
+    138                           metal7
+    139                           metal7
+    141                           metal7
+    142                           metal7
+    143                           metal7
+    148                             via7
+    149                             via7
+    152                             via7
+    150                             via7
+    151                             via7
+    153                             via7
+    154                             via7
+    155                           metal8
+    156                           metal8
+    157                           metal8
+    158                           metal8
+    161                           metal8
+    159                           metal8
+    160                           metal8
+    162                           metal8
+    163                           metal8
+    164                           metal8
+    169                             via8
+    170                             via8
+    173                             via8
+    171                             via8
+    172                             via8
+    174                             via8
+    175                             via8
+    176                           metal9
+    177                           metal9
+    178                           metal9
+    179                           metal9
+    182                           metal9
+    180                           metal9
+    181                           metal9
+    183                           metal9
+    184                           metal9
+    185                           metal9
+    190                             via9
+    191                             via9
+    194                             via9
+    192                             via9
+    193                             via9
+    195                             via9
+    196                             via9
+    197                          metal10
+    198                          metal10
+    199                          metal10
+    200                          metal10
+    203                          metal10
+    201                          metal10
+    202                          metal10
+    204                          metal10
+    205                          metal10
+    206                          metal10
+    18                            metal1
+    19                            metal1
+    20                            metal1
+    21                            metal1
+    39                            metal2
+    40                            metal2
+    41                            metal2
+    42                            metal2
+    60                            metal3
+    61                            metal3
+    62                            metal3
+    63                            metal3
+    81                            metal4
+    82                            metal4
+    83                            metal4
+    84                            metal4
+    102                           metal5
+    103                           metal5
+    104                           metal5
+    105                           metal5
+    123                           metal6
+    124                           metal6
+    125                           metal6
+    126                           metal6
+    144                           metal7
+    145                           metal7
+    146                           metal7
+    147                           metal7
+    165                           metal8
+    166                           metal8
+    167                           metal8
+    168                           metal8
+    186                           metal9
+    187                           metal9
+    188                           metal9
+    189                           metal9
+    207                          metal10
+    208                          metal10
+    209                          metal10
+    210                          metal10
+
+
+Stream Out Information Processed for GDS version 5:
+Units: 2000 DBU
+
+Object                             Count
+----------------------------------------
+Instances                         244570
+
+Ports/Pins                             0
+
+Nets                              356747
+    metal layer metal1             35667
+    metal layer metal2            214612
+    metal layer metal3             96376
+    metal layer metal4              9461
+    metal layer metal5               482
+    metal layer metal6               149
+
+    Via Instances                 157501
+
+Special Nets                        2075
+    metal layer metal1              1613
+    metal layer metal2                26
+    metal layer metal3                 1
+    metal layer metal4                 5
+    metal layer metal5               395
+    metal layer metal6                35
+
+    Via Instances                  18428
+
+Metal Fills                            0
+
+    Via Instances                      0
+
+Metal FillOPCs                         0
+
+    Via Instances                      0
+
+Text                               26659
+    metal layer metal1              7235
+    metal layer metal2             14005
+    metal layer metal3              5096
+    metal layer metal4               266
+    metal layer metal5                15
+    metal layer metal6                42
+
+
+Blockages                              0
+
+
+Custom Text                            0
+
+
+Custom Box                             0
+
+Trim Metal                             0
+
+Merging with GDS libraries
+Scanning GDS file ../sram/macro/sram_256x32_1rw1r.gds to register cell name ......
+Merging GDS file ../sram/macro/sram_256x32_1rw1r.gds ......
+	****** Merge file: ../sram/macro/sram_256x32_1rw1r.gds has version number: 5.
+	****** Merge file: ../sram/macro/sram_256x32_1rw1r.gds has units: 2000 per micron.
+	****** unit scaling factor = 1 ******
+**WARN: (IMPOGDS-217):	Master cell: FAX1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: HAX1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: NAND2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: NOR2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: DFFSR not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: NAND3X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: XOR2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: AND2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: XNOR2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: AND2X2 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: DFFPOSX1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: OR2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: OR2X2 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: MUX2X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: NOR3X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: INVX1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: BUFX2 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: FILL not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: OAI21X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (IMPOGDS-217):	Master cell: AOI21X1 not found in merged file(s) and will therefore not be included in the resulting streamOut file. Verify the file names specified with the -merge option are correct and that they contain a definition of this cell.
+**WARN: (EMS-27):	Message (IMPOGDS-217) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+**WARN: (IMPOGDS-218):	Number of master cells not found after merging: 21
+
+######Streamout is finished!
+invalid command name "gui_show"
+<CMD> win
+<CMD> pan -135.886 -165.611
+<CMD> pan 305.894 171.364
+<CMD> pan -118.514 234.892
+<CMD> pan -25.671 -52.711
+<CMD> pan 51.800 -116.714
+<CMD> pan 9.983 -49.915
+<CMD> routeDesign -wireOpt
+#% Begin routeDesign (date=12/07 04:53:29, mem=1716.3M)
+#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1716.35 (MB), peak = 1716.35 (MB)
+#No active setup or hold rc corner
+#No active RC corner or QRC tech file is missing.
+#**INFO: setDesignMode -flowEffort standard
+#**INFO: mulit-cut via swapping is disabled by user.
+#**INFO: All auto set options tuned by routeDesign will be restored to their original settings on command completion.
+#**INFO: auto set of routeReserveSpaceForMultiCut to true
+#**INFO: auto set of routeConcurrentMinimizeViaCountEffort to high
+**Info: (IMPSP-307): Design contains fractional 20 cells.
+Begin checking placement ... (start mem=2172.4M, init mem=2172.4M)
+*info: Placed = 244570         (Fixed = 4)
+*info: Unplaced = 0           
+Placement Density:98.22%(283484/288632)
+Placement Density (including fixed std cells):98.22%(283484/288632)
+Finished checkPlace (cpu: total=0:00:00.8, vio checks=0:00:00.6; mem=2172.4M)
+#**INFO: auto set of routeWithTimingDriven to false
+#**INFO: auto set of routeWithSiDriven to true
+**WARN: (IMPCK-8086):	The command changeUseClockNetStatus is obsolete and will be removed in the next release. This command still works in this release, but by the next release you must transition to the CCOpt-based CTS flow.
+
+changeUseClockNetStatus Option :  -noFixedNetWires 
+*** Changed status on (0) nets in Clock.
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=2172.4M) ***
+% Begin detailRoute (date=12/07 04:53:30, mem=1759.4M)
+
+detailRoute
+
+#setNanoRouteMode -routeConcurrentMinimizeViaCountEffort "high"
+#setNanoRouteMode -routeReserveSpaceForMultiCut true
+#setNanoRouteMode -routeStrictlyHonorNonDefaultRule "false"
+#Start detailRoute on Mon Dec  7 04:53:30 2026
+#
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[3] of net write_start[3] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[2] of net write_start[2] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[1] of net write_start[1] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[0] of net write_start[0] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[127] of net write_addr[127] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[126] of net write_addr[126] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[125] of net write_addr[125] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[124] of net write_addr[124] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[123] of net write_addr[123] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[122] of net write_addr[122] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[121] of net write_addr[121] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[120] of net write_addr[120] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[119] of net write_addr[119] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[118] of net write_addr[118] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[117] of net write_addr[117] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[116] of net write_addr[116] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[115] of net write_addr[115] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[114] of net write_addr[114] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[113] of net write_addr[113] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[112] of net write_addr[112] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (EMS-27) Message (NRIG-39) has exceeded the current message display limit of 20.
+#To increase the message display limit, refer to the product command reference manual.
+#WARNING (NRDB-976) The TRACK STEP 0.2800 for preferred direction tracks is smaller than the PITCH 0.2850 for LAYER metal4. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 0.2800 for preferred direction tracks is smaller than the PITCH 0.2850 for LAYER metal6. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 0.8400 for preferred direction tracks is smaller than the PITCH 0.8550 for LAYER metal8. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 1.6800 for preferred direction tracks is smaller than the PITCH 1.7100 for LAYER metal10. This will cause routability problems for NanoRoute.
+#NanoRoute Version 17.11-s080_1 NR170721-2155/17_11-UB
+#Start routing data preparation on Mon Dec  7 04:53:32 2026
+#
+# metal1       H   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1300
+# metal2       V   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1450
+# metal3       H   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1400
+# metal4       V   Track-Pitch = 0.2800    Line-2-Via Pitch = 0.2800
+# metal5       H   Track-Pitch = 0.2850    Line-2-Via Pitch = 0.2800
+# metal6       V   Track-Pitch = 0.2800    Line-2-Via Pitch = 0.2800
+# metal7       H   Track-Pitch = 0.9500    Line-2-Via Pitch = 0.8000
+# metal8       V   Track-Pitch = 0.8400    Line-2-Via Pitch = 0.8000
+# metal9       H   Track-Pitch = 1.7100    Line-2-Via Pitch = 1.6000
+# metal10      V   Track-Pitch = 1.6800    Line-2-Via Pitch = 1.6000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer metal3's pitch = 0.1900.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1832.06 (MB), peak = 1832.06 (MB)
+#Merging special wires...
+#
+#Start Detail Routing..
+#start 1st optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1846.83 (MB), peak = 1846.83 (MB)
+#start 2nd optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1847.05 (MB), peak = 1847.05 (MB)
+#start 3rd optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1847.05 (MB), peak = 1847.05 (MB)
+#start 4th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	          Short   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1847.30 (MB), peak = 1847.30 (MB)
+#start 5th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1847.30 (MB), peak = 1847.30 (MB)
+#start 6th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1858.19 (MB), peak = 1858.19 (MB)
+#start 7th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	          Short   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1861.12 (MB), peak = 1861.12 (MB)
+#start 8th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1861.12 (MB), peak = 1861.12 (MB)
+#start 9th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1861.12 (MB), peak = 1861.12 (MB)
+#start 10th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1861.12 (MB), peak = 1861.12 (MB)
+#start 11th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1876.64 (MB), peak = 1876.64 (MB)
+#start 12th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1878.66 (MB), peak = 1878.66 (MB)
+#start 13th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1878.81 (MB), peak = 1878.81 (MB)
+#start 14th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        0        0
+#	metal3        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1878.81 (MB), peak = 1878.81 (MB)
+#start 15th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         MetSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1878.81 (MB), peak = 1878.81 (MB)
+#start 16th optimization iteration ...
+#   number of violations = 1
+#
+#    By Layer and Type :
+#	         CutSpc   Totals
+#	metal1        0        0
+#	metal2        1        1
+#	Totals        1        1
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1901.79 (MB), peak = 1901.79 (MB)
+#start 17th optimization iteration ...
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1904.43 (MB), peak = 1904.43 (MB)
+#Complete Detail Routing.
+#Total wire length = 646996 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34572 um.
+#Total wire length on LAYER metal2 = 241487 um.
+#Total wire length on LAYER metal3 = 249010 um.
+#Total wire length on LAYER metal4 = 99538 um.
+#Total wire length on LAYER metal5 = 5966 um.
+#Total wire length on LAYER metal6 = 16423 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:03
+#Elapsed time = 00:00:03
+#Increased memory = 22.67 (MB)
+#Total memory = 1843.03 (MB)
+#Peak memory = 1904.56 (MB)
+#
+#detailRoute statistics:
+#Cpu time = 00:00:06
+#Elapsed time = 00:00:06
+#Increased memory = -31.63 (MB)
+#Total memory = 1727.80 (MB)
+#Peak memory = 1904.56 (MB)
+#Number of warnings = 25
+#Total number of warnings = 88
+#Number of fails = 0
+#Total number of fails = 0
+#Complete detailRoute on Mon Dec  7 04:53:36 2026
+#
+% End detailRoute (date=12/07 04:53:36, total cpu=0:00:05.9, real=0:00:06.0, peak res=1904.6M, current mem=1904.6M)
+#routeDesign: cpu time = 00:00:07, elapsed time = 00:00:07, memory = 1728.02 (MB), peak = 1904.56 (MB)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPCK-8086           1  The command %s is obsolete and will be r...
+*** Message Summary: 1 warning(s), 0 error(s)
+
+#% End routeDesign (date=12/07 04:53:36, total cpu=0:00:06.8, real=0:00:07.0, peak res=1904.6M, current mem=1728.0M)
+<CMD> ecoRoute
+#% Begin globalDetailRoute (date=12/07 04:53:47, mem=1728.0M)
+
+globalDetailRoute
+
+#setNanoRouteMode -routeStrictlyHonorNonDefaultRule "false"
+#setNanoRouteMode -routeWithEco true
+#Start globalDetailRoute on Mon Dec  7 04:53:47 2026
+#
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[3] of net write_start[3] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[2] of net write_start[2] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[1] of net write_start[1] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_start[0] of net write_start[0] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[127] of net write_addr[127] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[126] of net write_addr[126] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[125] of net write_addr[125] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[124] of net write_addr[124] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[123] of net write_addr[123] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[122] of net write_addr[122] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[121] of net write_addr[121] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[120] of net write_addr[120] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[119] of net write_addr[119] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[118] of net write_addr[118] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[117] of net write_addr[117] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[116] of net write_addr[116] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[115] of net write_addr[115] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[114] of net write_addr[114] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[113] of net write_addr[113] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (NRIG-39) NanoRoute cannot route to pin PIN/write_addr[112] of net write_addr[112] because it might be a logical pin and does not have physical shapes. To fix the problem, check the pin connection in the netlist and ensure the pin shapes exist in the floorplan.
+#WARNING (EMS-27) Message (NRIG-39) has exceeded the current message display limit of 20.
+#To increase the message display limit, refer to the product command reference manual.
+#WARNING (NRDB-976) The TRACK STEP 0.2800 for preferred direction tracks is smaller than the PITCH 0.2850 for LAYER metal4. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 0.2800 for preferred direction tracks is smaller than the PITCH 0.2850 for LAYER metal6. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 0.8400 for preferred direction tracks is smaller than the PITCH 0.8550 for LAYER metal8. This will cause routability problems for NanoRoute.
+#WARNING (NRDB-976) The TRACK STEP 1.6800 for preferred direction tracks is smaller than the PITCH 1.7100 for LAYER metal10. This will cause routability problems for NanoRoute.
+#NanoRoute Version 17.11-s080_1 NR170721-2155/17_11-UB
+#Start routing data preparation on Mon Dec  7 04:53:49 2026
+#
+# metal1       H   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1300
+# metal2       V   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1450
+# metal3       H   Track-Pitch = 0.1900    Line-2-Via Pitch = 0.1400
+# metal4       V   Track-Pitch = 0.2800    Line-2-Via Pitch = 0.2800
+# metal5       H   Track-Pitch = 0.2850    Line-2-Via Pitch = 0.2800
+# metal6       V   Track-Pitch = 0.2800    Line-2-Via Pitch = 0.2800
+# metal7       H   Track-Pitch = 0.9500    Line-2-Via Pitch = 0.8000
+# metal8       V   Track-Pitch = 0.8400    Line-2-Via Pitch = 0.8000
+# metal9       H   Track-Pitch = 1.7100    Line-2-Via Pitch = 1.6000
+# metal10      V   Track-Pitch = 1.6800    Line-2-Via Pitch = 1.6000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer metal3's pitch = 0.1900.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1835.39 (MB), peak = 1904.56 (MB)
+#Merging special wires...
+#
+#Finished routing data preparation on Mon Dec  7 04:53:50 2026
+#
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:01
+#Increased memory = 12.44 (MB)
+#Total memory = 1836.23 (MB)
+#Peak memory = 1904.56 (MB)
+#
+#
+#Start global routing on Mon Dec  7 04:53:50 2026
+#
+#WARNING (NRGR-22) Design is already detail routed.
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:02
+#Elapsed time = 00:00:02
+#Increased memory = 13.36 (MB)
+#Total memory = 1837.15 (MB)
+#Peak memory = 1904.56 (MB)
+#
+#Start Detail Routing..
+#start initial detail routing ...
+# ECO: 85.8% of the total area was rechecked for DRC, and 0.0% required routing.
+#   number of violations = 0
+#218863 out of 244570 instances (89.5%) need to be verified(marked ipoed), dirty area=43.3%.
+#   number of violations = 0
+#cpu time = 00:00:46, elapsed time = 00:00:46, memory = 1895.66 (MB), peak = 1921.69 (MB)
+#start 1st optimization iteration ...
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1895.66 (MB), peak = 1921.69 (MB)
+#Complete Detail Routing.
+#Total wire length = 646996 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34572 um.
+#Total wire length on LAYER metal2 = 241487 um.
+#Total wire length on LAYER metal3 = 249010 um.
+#Total wire length on LAYER metal4 = 99538 um.
+#Total wire length on LAYER metal5 = 5966 um.
+#Total wire length on LAYER metal6 = 16423 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:47
+#Elapsed time = 00:00:47
+#Increased memory = 16.70 (MB)
+#Total memory = 1853.84 (MB)
+#Peak memory = 1921.69 (MB)
+#
+#Start Post Route wire spreading..
+#
+#Start data preparation for wire spreading...
+#
+#Data preparation is done on Mon Dec  7 04:54:38 2026
+#
+#
+#Start Post Route Wire Spread.
+#Done with 1139 horizontal wires in 4 hboxes and 3270 vertical wires in 4 hboxes.
+#Complete Post Route Wire Spread.
+#
+#Total wire length = 647466 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34572 um.
+#Total wire length on LAYER metal2 = 241809 um.
+#Total wire length on LAYER metal3 = 249140 um.
+#Total wire length on LAYER metal4 = 99553 um.
+#Total wire length on LAYER metal5 = 5968 um.
+#Total wire length on LAYER metal6 = 16423 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#   number of violations = 0
+#cpu time = 00:00:03, elapsed time = 00:00:03, memory = 1923.92 (MB), peak = 1923.92 (MB)
+#CELL_VIEW axi_full_system_MEM_ADDR_W8,init has no DRC violation.
+#Total number of DRC violations = 0
+#Post Route wire spread is done.
+#Total wire length = 647466 um.
+#Total half perimeter of net bounding box = 557973 um.
+#Total wire length on LAYER metal1 = 34572 um.
+#Total wire length on LAYER metal2 = 241809 um.
+#Total wire length on LAYER metal3 = 249140 um.
+#Total wire length on LAYER metal4 = 99553 um.
+#Total wire length on LAYER metal5 = 5968 um.
+#Total wire length on LAYER metal6 = 16423 um.
+#Total wire length on LAYER metal7 = 0 um.
+#Total wire length on LAYER metal8 = 0 um.
+#Total wire length on LAYER metal9 = 0 um.
+#Total wire length on LAYER metal10 = 0 um.
+#Total number of vias = 157501
+#Up-Via Summary (total 157501):
+#           
+#-----------------------
+# metal1          89440
+# metal2          60749
+# metal3           6785
+# metal4            291
+# metal5            236
+#-----------------------
+#                157501 
+#
+#detailRoute Statistics:
+#Cpu time = 00:00:50
+#Elapsed time = 00:00:50
+#Increased memory = 17.50 (MB)
+#Total memory = 1854.64 (MB)
+#Peak memory = 1923.92 (MB)
+#
+#globalDetailRoute statistics:
+#Cpu time = 00:00:55
+#Elapsed time = 00:00:55
+#Increased memory = 9.49 (MB)
+#Total memory = 1737.52 (MB)
+#Peak memory = 1923.92 (MB)
+#Number of warnings = 26
+#Total number of warnings = 114
+#Number of fails = 0
+#Total number of fails = 0
+#Complete globalDetailRoute on Mon Dec  7 04:54:42 2026
+#
+#% End globalDetailRoute (date=12/07 04:54:42, total cpu=0:00:55.1, real=0:00:55.0, peak res=1923.9M, current mem=1923.9M)
+<CMD> pan -290.146 -319.947
+<CMD> uiSetTool cutWire
+<CMD> set layerNameNoAbbreviation 0
+<CMD> set layerNameNoAbbreviation 1
+<CMD> editCutWire -only_visible_wires -line { 207.5055 446.879 -41.808 446.879 }
+Cut-line is auto-snapped from (207.505500 446.879000 -41.808000 446.879000) to (207.505000 446.880000 -41.807500 446.880000).
+<CMD> pan 19.770 -141.591
+<CMD> pan 10.152 -204.106
+<CMD> pan 63.489 234.467
+<CMD> pan 41.761 -122.674
+<CMD> pan 19.487 30.172
+<CMD> set layerNameNoAbbreviation 0
+<CMD> set layerNameNoAbbreviation 1
+<CMD> saveDesign axi_full_system_MEM_ADDR_W8_final.enc
+#% Begin save design ... (date=12/07 04:55:44, mem=1738.1M)
+% Begin Save netlist data ... (date=12/07 04:55:44, mem=1738.3M)
+Writing Binary DB to axi_full_system_MEM_ADDR_W8_final.enc.dat.tmp/axi_full_system_MEM_ADDR_W8.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/07 04:55:44, total cpu=0:00:00.1, real=0:00:00.0, peak res=1740.3M, current mem=1740.3M)
+% Begin Save AAE data ... (date=12/07 04:55:44, mem=1740.4M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/07 04:55:44, total cpu=0:00:00.0, real=0:00:00.0, peak res=1740.4M, current mem=1740.4M)
+% Begin Save clock tree data ... (date=12/07 04:55:44, mem=1740.4M)
+% End Save clock tree data ... (date=12/07 04:55:44, total cpu=0:00:00.0, real=0:00:00.0, peak res=1740.4M, current mem=1740.4M)
+Saving preference file axi_full_system_MEM_ADDR_W8_final.enc.dat.tmp/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=12/07 04:55:44, mem=1741.3M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=12/07 04:55:44, total cpu=0:00:00.2, real=0:00:00.0, peak res=1741.3M, current mem=1741.3M)
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/07 04:55:44, mem=1741.3M)
+** Saving stdCellPlacement_binary (version# 1) ...
+% End Save placement data ... (date=12/07 04:55:45, total cpu=0:00:00.1, real=0:00:01.0, peak res=1741.8M, current mem=1741.8M)
+% Begin Save routing data ... (date=12/07 04:55:45, mem=1741.8M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.4 real=0:00:01.0 mem=2274.3M) ***
+% End Save routing data ... (date=12/07 04:55:46, total cpu=0:00:00.4, real=0:00:01.0, peak res=1743.1M, current mem=1743.1M)
+Saving property file axi_full_system_MEM_ADDR_W8_final.enc.dat.tmp/axi_full_system_MEM_ADDR_W8.prop
+*** Completed saveProperty (cpu=0:00:00.1 real=0:00:00.0 mem=2274.3M) ***
+#Saving pin access info...
+#
+% Begin Save power constraints data ... (date=12/07 04:55:46, mem=1743.2M)
+% End Save power constraints data ... (date=12/07 04:55:46, total cpu=0:00:00.0, real=0:00:00.0, peak res=1743.2M, current mem=1743.2M)
+**ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPSYT-6245):	Error , while saving MS constraint file.
+Generated self-contained design axi_full_system_MEM_ADDR_W8_final.enc.dat.tmp
+error deleting "axi_full_system_MEM_ADDR_W8_final.enc.dat": file already exists
+<CMD> set layerNameNoAbbreviation 0
+<CMD> set layerNameNoAbbreviation 1
+<CMD> summaryReport -noHtml -outfile axi_full_system_MEM_ADDR_W8_summary.rpt
+Creating directory summaryReport.
+Start to collect the design information.
+Build netlist information for Cell axi_full_system_MEM_ADDR_W8.
+Finished collecting the design information.
+Generating macro cells used in the design report.
+Generating standard cells used in the design report.
+Analyze library ... 
+Analyze netlist ... 
+Generating HFO information report.
+Generate no-driven nets information report.
+Analyze timing ... 
+Analyze floorplan/placement ... 
+Analysis Routing ...
+Report saved in file axi_full_system_MEM_ADDR_W8_summary.rpt.
+<CMD> uiSetTool flightline
+<CMD> uiSetTool ruler

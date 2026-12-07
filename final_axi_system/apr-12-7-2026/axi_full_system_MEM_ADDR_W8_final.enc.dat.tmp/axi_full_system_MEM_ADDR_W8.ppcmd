@@ -1,0 +1,80 @@
+# PPCMD 1 
+# sroute -connect {blockPin corePin floatingStripe} -nets {vdd gnd} -blockPinTarget nearestTarget -allowJogging 1 -allowLayerChange 1
+# 4 
+# 16 
+# 0 
+# 0 
+# 0 
+# 0 
+# BOX_LIST 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# END_NET_INFO_LIST 
+# END_PPCMD 1 
+
+# PPCMD 2 
+# addStripe -nets {vdd gnd} -layer metal5 -direction horizontal -width 1 -spacing 1 -set_to_set_distance 40 -start_from bottom
+# 3 
+# 2 
+# 1 
+# 0 
+# 0 
+# 2 
+# BOX_LIST 
+# 18840 19840 1396040 1390580 0 
+# 20440 21440 1394440 1388980 0 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# gnd 2000 5 0 44280 1369140 80000 0 0 
+# vdd 2000 5 0 40280 1369140 80000 0 0 
+# END_NET_INFO_LIST 
+# END_PPCMD 2 
+
+# PPCMD 3 
+# addStripe -nets {vdd gnd} -layer metal6 -direction vertical -width 1 -spacing 1 -set_to_set_distance 40 -start_from left
+# 2 
+# 2 
+# 1 
+# 0 
+# 0 
+# 2 
+# BOX_LIST 
+# 18840 18840 1396040 1389580 0 
+# 20440 20440 1394440 1387980 0 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# gnd 2000 6 0 44280 1375600 80000 0 0 
+# vdd 2000 6 0 40280 1375600 80000 0 0 
+# END_NET_INFO_LIST 
+# END_PPCMD 3 
+
+# PPCMD 4 
+# addRing -nets {vdd gnd} -type core_rings -follow core -layer {top metal1 bottom metal1 left metal2 right metal2} -width 0.5 -spacing 0.3 -offset 1.8 -center 1
+# 1 
+# 32 
+# 1 
+# 0 
+# 0 
+# 0 
+# BOX_LIST 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# gnd 1000 1 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 707940 19340 707940 1390080 
+# END_RING_PT_INFO_LIST 
+# gnd 1000 2 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 19340 704710 1396540 704710 
+# END_RING_PT_INFO_LIST 
+# vdd 1000 1 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 707940 20940 707940 1388480 
+# END_RING_PT_INFO_LIST 
+# vdd 1000 2 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 20940 704710 1394940 704710 
+# END_RING_PT_INFO_LIST 
+# END_NET_INFO_LIST 
+# END_PPCMD 4 
+

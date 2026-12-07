@@ -1,0 +1,149 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2017 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v17.11-s080_1, built Fri Aug 4 11:13:11 PDT 2017
+Options:	-init apr_sram.tcl -log apr_sram.log 
+Date:		Mon Dec  7 04:44:31 2026
+Host:		daisy.ece.utexas.edu (x86_64 w/Linux 4.18.0-553.191.1.el8_10.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB)
+OS:		Red Hat Enterprise Linux release 8.10 (Ootpa)
+
+License:
+		invs	Innovus Implementation System	17.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+**ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPOAX-142):	OA features will be disabled in this session.
+
+Change the soft stacksize limit to 0.2%RAM (771 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getDrawView
+<CMD> loadWorkspace -name Physical
+Sourcing file "apr_sram.tcl" ...
+<CMD> set init_lef_file {gscl45nm.lef sram_256x32_1rw1r.lef}
+<CMD> set init_verilog {apr45nm.v axi_full_system.v}
+<CMD> set init_top_cell axi_full_system_MEM_ADDR_W8
+<CMD> set init_pwr_net vdd
+<CMD> set init_gnd_net gnd
+<CMD> init_design
+**ERROR: (IMPOAX-820):	The OA features are disabled in the current session of Innovus because the oax shared library could not be loaded properly. This could be because your installation was not properly configured. To enable OA features, exit the current session and re-launch Innovus either after fixing your installation by running the Configure Installation phase, or after setting the OA_HOME variable to point to a proper OA installation. Check the "OpenAccess Installation and Configuration Guide" manual for more information.
+
+**ERROR: (IMPOAX-850):	oaxCreateCdsLibArray command cannot be run as OA features are disabled in this session.
+
+Loading LEF file gscl45nm.lef ...
+**WARN: (IMPLF-155):	ViaRule only supports routing/cut layer, but poly layer found for viaRule 'M1_POLY', 
+Set DBUPerIGU to M2 pitch 380.
+
+Loading LEF file sram_256x32_1rw1r.lef ...
+
+viaInitial starts at Mon Dec  7 04:44:39 2026
+viaInitial ends at Mon Dec  7 04:44:39 2026
+*** End library_loading (cpu=0.00min, real=0.00min, mem=0.0M, fe_cpu=0.12min, fe_real=0.13min, fe_mem=487.4M) ***
+#% Begin Load netlist data ... (date=12/07 04:44:39, mem=502.8M)
+*** Begin netlist parsing (mem=487.4M) ***
+Created 0 new cells from 0 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist 'apr45nm.v'
+Reading verilog netlist 'axi_full_system.v'
+
+*** Memory Usage v#1 (Current mem = 503.383M, initial mem = 186.469M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=503.4M) ***
+#% End Load netlist data ... (date=12/07 04:44:39, total cpu=0:00:00.1, real=0:00:00.0, peak res=519.4M, current mem=519.4M)
+Set top cell to axi_full_system_MEM_ADDR_W8.
+Hooked 0 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell axi_full_system_MEM_ADDR_W8 ...
+*** Netlist is unique.
+Set DBUPerIGU to techSite CoreSite width 760.
+** info: there are 98 modules.
+** info: there are 25703 stdCell insts.
+** info: there are 4 macros.
+
+*** Memory Usage v#1 (Current mem = 558.547M, initial mem = 186.469M) ***
+Horizontal Layer M1 offset = 190 (guessed)
+Vertical Layer M2 offset = 190 (guessed)
+Suggestion: specify LAYER OFFSET in LEF file
+Reason: hard to extract LAYER OFFSET from standard cells
+Generated pitch 1.68 in metal10 is different from 1.71 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.95 in metal7 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal6 is different from 0.285 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal4 is different from 0.285 defined in technology file in preferred direction.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Set Default Input Pin Transition as 0.1 ps.
+**WARN: (IMPSYT-7328):	The design has been initialized in physical-only mode because the init_mmmc_file global variable was not defined. Timing analysis will not be possible within this session. You can only use commands that do not depend on timing data. If you need to use timing, you need to restart with an init_mmmc_file to define the timing setup, or you can save this design and use restoreDesign -mmmc_file <viewDef.tcl> to add the timing setup information.
+Extraction setup Started 
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-155            1  ViaRule only supports routing/cut layer,...
+WARNING   IMPSYT-7328          1  The design has been initialized in physi...
+ERROR     IMPOAX-820           1  The OA features are disabled in the curr...
+ERROR     IMPOAX-850           1  %s command cannot be run as OA features ...
+*** Message Summary: 2 warning(s), 2 error(s)
+
+<CMD> floorPlan -site CoreSite -r 1.0 0.50 20 20 20 20
+Horizontal Layer M1 offset = 190 (guessed)
+Vertical Layer M2 offset = 190 (guessed)
+Suggestion: specify LAYER OFFSET in LEF file
+Reason: hard to extract LAYER OFFSET from standard cells
+Generated pitch 1.68 in metal10 is different from 1.71 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.95 in metal7 is different from 0.855 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal6 is different from 0.285 defined in technology file in preferred direction.
+Generated pitch 0.28 in metal4 is different from 0.285 defined in technology file in preferred direction.
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+<CMD> globalNetConnect vdd -type pgpin -pin vdd -inst * -override
+<CMD> globalNetConnect gnd -type pgpin -pin gnd -inst * -override
+<CMD> globalNetConnect vdd -type tiehi -inst *
+<CMD> globalNetConnect gnd -type tielo -inst *
+<CMD> placeInstance sram_256x32_1rw1r 86.2966666667 20.14 R0 -fixed
+**ERROR: (IMPSYC-281):	Instance sram_256x32_1rw1r cannot be found.
+**ERROR: (IMPSYT-6692):	Invalid return code while executing 'apr_sram.tcl' was returned and script processing was stopped. Review the following error in 'apr_sram.tcl' then restart.
+Error info: apr_sram.tcl: 
+    while executing
+"placeInstance $m $x $y $orient -fixed"
+    ("foreach" body line 10)
+    invoked from within
+"foreach m $macros {
+    set row [expr {$i % 2}]            ;# 0 = bottom, 1 = top
+    set col [expr {$i / 2}]
+    set x [expr {$cx0 + $gap + $col * ($..."
+    (file "apr_sram.tcl" line 78)
+    invoked from within
+"::se_source_orig apr_sram.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel [concat ::se_source_orig $args]"
+    (procedure "source" line 156)
+    invoked from within
+"source apr_sram.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 source apr_sram.tcl"
+    ("eval" body line 1)
+    invoked from within
+"eval {uplevel #0 source apr_sram.tcl}"
+    (in namespace inscope "::" script line 1)
+    invoked from within
+"namespace inscope :: eval "uplevel #0 source $fileName"".
+<CMD> win
+<CMD> pan -97.455 -69.782
+<CMD> pan 164.832 46.922
+<CMD> pan -93.846 -21.657
+invalid command name "quit"
+
+*** Memory Usage v#1 (Current mem = 869.391M, initial mem = 186.469M) ***
+*** Message Summary: 3 warning(s), 7 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:11.5, real=0:01:19, mem=869.4M) ---
