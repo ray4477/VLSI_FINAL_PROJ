@@ -1,0 +1,6 @@
+[submodule "final_axi_system/synthesis_comparisons/verilog_axi"]
+	path = final_axi_system/synthesis_comparisons/verilog_axi
+	url = https://github.com/alexforencich/verilog-axi.git
+[submodule "final_axi_system/synthesis_comparisons/wb2axip"]
+	path = final_axi_system/synthesis_comparisons/wb2axip
+	url = https://github.com/ZipCPU/wb2axip.git
