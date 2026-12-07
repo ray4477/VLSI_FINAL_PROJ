@@ -3,7 +3,7 @@
 // AXI3 multi-master AW/W/B write path (development module, not a full crossbar).
 //
 // * NM parameterized masters; NS parameterized; slave chosen by the top clog2(NS) address bits.
-// * Per-master, four-entry AW FIFO and per-master original-ID write tracker.
+// * Per-master, two-entry AW FIFO and per-master original-ID write tracker.
 // * Independent round-robin AW arbitration at each slave, with held selection
 //   whenever AWVALID is asserted and the slave does not accept it.
 // * One outstanding *active W burst per master* and one per destination slave:
@@ -102,7 +102,7 @@ module axi_mm_write_path #(
         wire decode_ok;
         wire tracker_ok;
         wire fifo_ready;
-        wire [2:0] fifo_count_unused;
+        wire [1:0] fifo_count_unused;
         wire [NS-1:0] pop_slave_unused;
         wire tracker_empty_unused;
         wire [AW_BUNDLE_W-1:0] live_bundle;
@@ -143,7 +143,7 @@ module axi_mm_write_path #(
         assign M_AXI_AWREADY[m] = AXI_ARESETn && fifo_ready && decode_ok && tracker_ok;
         assign m_aw_fire = M_AXI_AWVALID[m] && M_AXI_AWREADY[m];
 
-        sync_fifo #(.WIDTH(AW_BUNDLE_W),.PTR_W(2)) u_aw_fifo (
+        sync_fifo #(.WIDTH(AW_BUNDLE_W),.PTR_W(1)) u_aw_fifo (
             .i_clk(AXI_ACLK), .i_reset(~AXI_ARESETn),
             .i_wr_valid(AXI_ARESETn && M_AXI_AWVALID[m] && decode_ok && tracker_ok),
             .i_wr_data(live_bundle), .o_wr_ready(fifo_ready),
