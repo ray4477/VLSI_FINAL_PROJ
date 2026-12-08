@@ -1,0 +1,12 @@
+****************************************
+Report : global_timing
+	-format { narrow }
+Design : axi_full_system_MEM_ADDR_W8
+Version: T-2022.03-SP5
+Date   : Mon Dec  7 17:05:08 2026
+****************************************
+
+No setup violations found.
+
+No hold violations found.
+1

@@ -3890,3 +3890,237 @@ AAE DB initialization (MEM=856.387 CPU=0:00:00.1 REAL=0:00:00.0)
 [12/07 04:57:46    337s] Report saved in file axi_full_system_MEM_ADDR_W8_summary.rpt.
 [12/07 04:59:00    342s] <CMD> uiSetTool flightline
 [12/07 04:59:05    342s] <CMD> uiSetTool ruler
+[12/07 05:04:16    361s] **ERROR: (IMPOAX-820):	The OA features are disabled in the current session of Innovus because the oax shared library could not be loaded properly. This could be because your installation was not properly configured. To enable OA features, exit the current session and re-launch Innovus either after fixing your installation by running the Configure Installation phase, or after setting the OA_HOME variable to point to a proper OA installation. Check the "OpenAccess Installation and Configuration Guide" manual for more information.
+
+**ERROR: (IMPOAX-850):	getG2Libs command cannot be run as OA features are disabled in this session.
+**ERROR: (IMPQTF-4044):	Error happens when execute '`i(' with error message: ''.This is probably an inner GUI action error.Use direct TCL command instead of GUI interactive.
+<CMD> get_visible_nets
+[12/07 05:04:44    363s] <CMD> deselectAll
+[12/07 05:04:46    364s] <CMD> get_visible_nets
+[12/07 05:04:50    364s] <CMD> deselectAll
+[12/07 05:04:55    364s] <CMD> deselectAll
+[12/07 05:04:55    364s] <CMD> deselectAll
+[12/07 05:04:56    364s] <CMD> deselectAll
+[12/07 05:04:56    364s] <CMD> deselectAll
+[12/07 05:04:56    364s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:04:56    364s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:04:57    364s] <CMD> deselectAll
+[12/07 05:05:00    365s] <CMD> deselectAll
+[12/07 05:05:01    365s] <CMD> get_visible_nets
+[12/07 05:05:08    365s] <CMD> ::highlight 0x7f5c61e1c220 -index 2
+[12/07 05:05:09    365s] <CMD> deselectAll
+[12/07 05:05:15    365s] <CMD> get_visible_nets
+[12/07 05:05:19    366s] <CMD> ::highlight 0x7f5c61e1c330 -index 27
+[12/07 05:05:20    366s] <CMD> deselectAll
+[12/07 05:05:22    366s] <CMD> get_visible_nets
+[12/07 05:05:23    366s] <CMD> deselectAll
+[12/07 05:05:25    366s] <CMD> deselectAll
+[12/07 05:05:26    366s] <CMD> get_visible_nets
+[12/07 05:05:28    366s] <CMD> ::highlight 0x7f5c61e1c220 -index 1
+[12/07 05:05:29    366s] <CMD> deselectAll
+[12/07 05:05:30    366s] <CMD> get_visible_nets
+[12/07 05:05:33    367s] <CMD> ::highlight 0x7f5c61e1c330 -index 1
+[12/07 05:05:34    367s] <CMD> deselectAll
+[12/07 05:05:34    367s] <CMD> deselectAll
+[12/07 05:05:35    367s] <CMD> get_visible_nets
+[12/07 05:05:37    367s] <CMD> ::highlight 0x7f5c61e1c550 -index 5
+[12/07 05:05:38    367s] <CMD> deselectAll
+[12/07 05:05:40    367s] <CMD> get_visible_nets
+[12/07 05:05:43    367s] <CMD> ::highlight 0x7f5c61e1c550 -index 6
+[12/07 05:05:43    367s] <CMD> deselectAll
+[12/07 05:05:48    368s] <CMD> get_visible_nets
+[12/07 05:05:53    368s] <CMD> gui_select -rect {880.234 45.267 872.685 44.188} -win designview.win
+[12/07 05:06:42    371s] <CMD> deselectAll
+[12/07 05:06:45    371s] <CMD> get_visible_nets
+[12/07 05:06:50    372s] <CMD> ::highlight 0x7f5c61e1c440 -index 1
+[12/07 05:06:52    372s] <CMD> deselectAll
+[12/07 05:06:54    372s] <CMD> deselectAll
+[12/07 05:06:54    372s] <CMD> deselectAll
+[12/07 05:06:56    372s] <CMD> deselectAll
+[12/07 05:06:56    372s] <CMD> deselectAll
+[12/07 05:06:57    372s] <CMD> deselectAll
+[12/07 05:06:59    373s] <CMD> get_visible_nets
+[12/07 05:07:05    373s] <CMD> deselectAll
+[12/07 05:07:06    373s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:07:06    373s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:07:07    373s] <CMD> get_visible_nets
+[12/07 05:07:17    374s] <CMD> ::highlight 0x7f5c61a1e9f0 -index 4
+[12/07 05:07:17    374s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:07:17    374s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:07:18    374s] <CMD> deselectAll
+[12/07 05:07:23    374s] <CMD> deselectAll
+[12/07 05:07:23    374s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:07:23    374s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:07:24    374s] <CMD> deselectAll
+[12/07 05:07:24    374s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:07:24    374s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:07:25    374s] <CMD> deselectAll
+[12/07 05:07:25    374s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:25    374s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:26    374s] <CMD> get_visible_nets
+[12/07 05:07:32    375s] <CMD> ::highlight 0x7f5c61b8cc30 -index 17
+[12/07 05:07:32    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:32    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:33    375s] <CMD> deselectAll
+[12/07 05:07:34    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:34    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:34    375s] <CMD> get_visible_nets
+[12/07 05:07:36    375s] <CMD> ::highlight 0x7f5c61b8cc30 -index 33
+[12/07 05:07:36    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:36    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:37    375s] <CMD> get_visible_nets
+[12/07 05:07:42    375s] <CMD> ::highlight 0x7f5c61b8cc30 -index 2
+[12/07 05:07:42    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:43    375s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:07:43    375s] <CMD> deselectAll
+[12/07 05:07:44    375s] <CMD> get_visible_nets
+[12/07 05:07:46    375s] <CMD> ::highlight 0x7f5c61e1e200 -index 2
+[12/07 05:07:48    375s] <CMD> deselectAll
+[12/07 05:07:50    376s] <CMD> deselectAll
+[12/07 05:07:50    376s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:07:50    376s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:07:51    376s] <CMD> deselectAll
+[12/07 05:07:52    376s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:07:52    376s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:07:53    376s] <CMD> deselectAll
+[12/07 05:07:54    376s] <CMD> deselectAll
+[12/07 05:07:54    376s] <CMD> deselectAll
+[12/07 05:07:55    376s] <CMD> deselectAll
+[12/07 05:07:55    376s] <CMD> deselectAll
+[12/07 05:07:56    376s] <CMD> deselectAll
+[12/07 05:07:58    376s] <CMD> deselectAll
+[12/07 05:08:01    377s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:01    377s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:02    377s] <CMD> deselectAll
+[12/07 05:08:02    377s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:02    377s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:02    377s] <CMD> deselectAll
+[12/07 05:08:03    377s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:03    377s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:04    377s] <CMD> deselectAll
+[12/07 05:08:04    377s] <CMD> deselectAll
+[12/07 05:08:04    377s] <CMD> deselectAll
+[12/07 05:08:08    377s] <CMD> deselectAll
+[12/07 05:08:08    377s] <CMD> deselectAll
+[12/07 05:08:09    377s] <CMD> deselectAll
+[12/07 05:08:09    377s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:08:09    377s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:08:09    377s] <CMD> deselectAll
+[12/07 05:08:10    377s] <CMD> deselectAll
+[12/07 05:08:11    377s] <CMD> deselectAll
+[12/07 05:08:11    378s] <CMD> deselectAll
+[12/07 05:08:12    378s] <CMD> deselectAll
+[12/07 05:08:14    378s] <CMD> deselectAll
+[12/07 05:08:15    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:15    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:16    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:16    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:16    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:16    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:16    378s] <CMD> deselectAll
+[12/07 05:08:16    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:16    378s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:08:17    378s] <CMD> deselectAll
+[12/07 05:08:18    378s] <CMD> deselectAll
+[12/07 05:08:18    378s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:18    378s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:08:19    378s] <CMD> deselectAll
+[12/07 05:08:20    378s] <CMD> deselectAll
+[12/07 05:08:21    378s] <CMD> deselectAll
+[12/07 05:08:21    378s] <CMD> deselectAll
+[12/07 05:08:22    379s] <CMD> deselectAll
+[12/07 05:08:23    379s] <CMD> deselectAll
+[12/07 05:08:23    379s] <CMD> deselectAll
+[12/07 05:08:36    380s] <CMD> deselectAll
+[12/07 05:08:38    380s] <CMD> get_visible_nets
+[12/07 05:08:42    380s] <CMD> ::highlight 0x7f5c61e1ea80 -index 20
+[12/07 05:08:44    380s] <CMD> get_visible_nets
+[12/07 05:08:46    380s] <CMD> ::highlight 0x7f5c61e1ea80 -index 15
+[12/07 05:08:50    381s] <CMD> deselectAll
+[12/07 05:08:50    381s] <CMD> get_visible_nets
+[12/07 05:08:57    381s] <CMD> ::highlight 0x7f5c61e1fb80 -index 30
+[12/07 05:09:05    382s] <CMD> deselectAll
+[12/07 05:09:10    382s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:09:10    382s] Set RLRP Inst: GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/07 05:09:10    382s] <CMD> deselectAll
+[12/07 05:09:12    382s] <CMD> deselectAll
+[12/07 05:09:19    383s] <CMD> deselectAll
+[12/07 05:09:20    383s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:09:20    383s] Set RLRP Inst: GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/07 05:09:22    383s] <CMD> deselectAll
+[12/07 05:09:22    383s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:09:22    383s] Set RLRP Inst: GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/07 05:09:22    383s] <CMD> deselectAll
+[12/07 05:09:23    383s] <CMD> deselectAll
+[12/07 05:09:23    383s] <CMD> deselectAll
+[12/07 05:09:24    383s] <CMD> deselectAll
+[12/07 05:09:25    384s] <CMD> deselectAll
+[12/07 05:09:25    384s] <CMD> deselectAll
+[12/07 05:09:26    384s] <CMD> deselectAll
+[12/07 05:09:27    384s] <CMD> deselectAll
+[12/07 05:09:27    384s] <CMD> deselectAll
+[12/07 05:09:28    384s] <CMD> deselectAll
+[12/07 05:09:30    384s] <CMD> deselectAll
+[12/07 05:09:36    385s] <CMD> deselectAll
+[12/07 05:09:47    385s] <CMD> deselectAll
+[12/07 05:09:47    385s] <CMD> deselectAll
+[12/07 05:09:48    386s] <CMD> deselectAll
+[12/07 05:09:50    386s] <CMD> get_visible_nets
+[12/07 05:09:54    386s] <CMD> ::highlight 0x7f5c61e1e200 -index 5
+[12/07 05:09:55    386s] <CMD> deselectAll
+[12/07 05:09:56    386s] <CMD> deselectAll
+[12/07 05:09:56    386s] <CMD> get_visible_nets
+[12/07 05:10:02    386s] <CMD> ::highlight 0x7f5c61e1e200 -index 6
+[12/07 05:10:04    386s] <CMD> deselectAll
+[12/07 05:10:04    386s] <CMD> get_visible_nets
+[12/07 05:10:06    387s] <CMD> get_visible_nets
+[12/07 05:10:09    387s] <CMD> ::highlight 0x7f5c61e1ea80 -index 6
+[12/07 05:10:10    387s] <CMD> deselectAll
+[12/07 05:10:10    387s] <CMD> deselectAll
+[12/07 05:10:10    387s] <CMD> get_visible_nets
+[12/07 05:10:12    387s] <CMD> ::highlight 0x7f5c61e1f300 -index 6
+[12/07 05:10:12    387s] <CMD> deselectAll
+[12/07 05:10:17    387s] <CMD> get_visible_nets
+[12/07 05:10:19    387s] <CMD> get_visible_nets
+[12/07 05:10:21    388s] <CMD> ::highlight 0x7f5c61e1fb80 -index 6
+[12/07 05:10:22    388s] <CMD> deselectAll
+[12/07 05:10:35    389s] <CMD> deselectAll
+[12/07 05:10:36    389s] <CMD> deselectAll
+[12/07 05:10:39    389s] <CMD> get_visible_nets
+[12/07 05:10:42    389s] <CMD> ::highlight 0x7f5c61e1c550 -index 5
+[12/07 05:10:43    389s] <CMD> get_visible_nets
+[12/07 05:10:47    390s] <CMD> ::highlight 0x7f5c61e1c550 -index 28
+[12/07 05:10:48    390s] <CMD> deselectAll
+[12/07 05:12:20    395s] 
+[12/07 05:12:20    395s] *** Memory Usage v#1 (Current mem = 2692.773M, initial mem = 194.469M) ***
+[12/07 05:12:20    395s] 
+[12/07 05:12:20    395s] *** Summary of all messages that are not suppressed in this session:
+[12/07 05:12:20    395s] Severity  ID               Count  Summary                                  
+[12/07 05:12:20    395s] WARNING   IMPLF-155            1  ViaRule only supports routing/cut layer,...
+[12/07 05:12:20    395s] WARNING   IMPFP-325            1  Floorplan of the design is resized. All ...
+[12/07 05:12:20    395s] WARNING   IMPOGDS-217         21  Master cell: %s not found in merged file...
+[12/07 05:12:20    395s] WARNING   IMPOGDS-218          1  Number of master cells not found after m...
+[12/07 05:12:20    395s] WARNING   IMPEXT-6197          1  The Cap table file is not specified. Thi...
+[12/07 05:12:20    395s] WARNING   IMPEXT-2882          8  Unable to find the resistance for via '%...
+[12/07 05:12:20    395s] WARNING   IMPEXT-2883      121042  The resistance extracted for a wire belo...
+[12/07 05:12:20    395s] WARNING   IMPEXT-3493          1  The design extraction status has been re...
+[12/07 05:12:20    395s] WARNING   IMPEXT-3530          1  The process node is not set. Use the com...
+[12/07 05:12:20    395s] ERROR     IMPSYT-6245          3  Error %s, while saving MS constraint fil...
+[12/07 05:12:20    395s] WARNING   IMPSYT-7328          1  The design has been initialized in physi...
+[12/07 05:12:20    395s] WARNING   IMPCK-8086           2  The command %s is obsolete and will be r...
+[12/07 05:12:20    395s] ERROR     IMPDC-634            2  Failed to build the timing graph since t...
+[12/07 05:12:20    395s] WARNING   IMPVFG-257           1  verifyGeometry command is replaced by ve...
+[12/07 05:12:20    395s] WARNING   IMPPP-531          240  ViaGen Warning: %s rule violation, no vi...
+[12/07 05:12:20    395s] WARNING   IMPPP-532            6  ViaGen Warning: top layer and bottom lay...
+[12/07 05:12:20    395s] WARNING   IMPSP-9513           1  Timing constraint file does not exist    
+[12/07 05:12:20    395s] WARNING   IMPSP-9514           1  Non-TimingDriven placement will be perfo...
+[12/07 05:12:20    395s] WARNING   IMPSP-9531           1  Turning off clkGateAware when timingDriv...
+[12/07 05:12:20    395s] WARNING   IMPSP-9025           1  No scan chain specified/traced.          
+[12/07 05:12:20    395s] WARNING   IMPSP-5217           1  addFiller command is running on a postRo...
+[12/07 05:12:20    395s] ERROR     IMPOAX-142           9  %s                                       
+[12/07 05:12:20    395s] ERROR     IMPOAX-820           2  The OA features are disabled in the curr...
+[12/07 05:12:20    395s] ERROR     IMPOAX-850           2  %s command cannot be run as OA features ...
+[12/07 05:12:20    395s] ERROR     IMPQTF-4044          1  Error happens when execute '%s' with err...
+[12/07 05:12:20    395s] *** Message Summary: 121332 warning(s), 19 error(s)
+[12/07 05:12:20    395s] 
+[12/07 05:12:20    395s] --- Ending "Innovus" (totcpu=0:06:36, real=0:25:27, mem=2692.8M) ---

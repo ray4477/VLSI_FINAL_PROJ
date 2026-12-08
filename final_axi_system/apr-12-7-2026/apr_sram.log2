@@ -2490,3 +2490,161 @@ Analysis Routing ...
 Report saved in file axi_full_system_MEM_ADDR_W8_summary.rpt.
 <CMD> uiSetTool flightline
 <CMD> uiSetTool ruler
+**ERROR: (IMPOAX-820):	The OA features are disabled in the current session of Innovus because the oax shared library could not be loaded properly. This could be because your installation was not properly configured. To enable OA features, exit the current session and re-launch Innovus either after fixing your installation by running the Configure Installation phase, or after setting the OA_HOME variable to point to a proper OA installation. Check the "OpenAccess Installation and Configuration Guide" manual for more information.
+
+**ERROR: (IMPOAX-850):	getG2Libs command cannot be run as OA features are disabled in this session.
+**ERROR: (IMPQTF-4044):	Error happens when execute '`i(' with error message: ''.This is probably an inner GUI action error.Use direct TCL command instead of GUI interactive.
+<CMD> get_visible_nets
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c220 -index 2
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c330 -index 27
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c220 -index 1
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c330 -index 1
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c550 -index 5
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c550 -index 6
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> gui_select -rect {880.234 45.267 872.685 44.188} -win designview.win
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c440 -index 1
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61a1e9f0 -index 4
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61b8cc30 -index 17
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61b8cc30 -index 33
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61b8cc30 -index 2
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1e200 -index 2
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1ea80 -index 20
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1ea80 -index 15
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1fb80 -index 30
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1e200 -index 5
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1e200 -index 6
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1ea80 -index 6
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1f300 -index 6
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1fb80 -index 6
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> deselectAll
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c550 -index 5
+<CMD> get_visible_nets
+<CMD> ::highlight 0x7f5c61e1c550 -index 28
+<CMD> deselectAll
+
+*** Memory Usage v#1 (Current mem = 2692.773M, initial mem = 194.469M) ***
+*** Message Summary: 121332 warning(s), 19 error(s)
+
+--- Ending "Innovus" (totcpu=0:06:36, real=0:25:27, mem=2692.8M) ---

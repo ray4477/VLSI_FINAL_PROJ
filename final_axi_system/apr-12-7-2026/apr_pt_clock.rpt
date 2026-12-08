@@ -1,0 +1,20 @@
+****************************************
+Report : clock timing
+	-type skew
+	-nworst 1
+	-setup
+Design : axi_full_system_MEM_ADDR_W8
+Version: T-2022.03-SP5
+Date   : Mon Dec  7 17:05:08 2026
+****************************************
+
+  Clock: clk
+
+  Clock Pin                                    Latency  CRP    Skew
+----------------------------------------------------------------------------
+  GEN_MASTERS_0__u_master/rd_state_reg_0_/CLK  0.00                    r-+
+  GEN_MASTERS_0__u_master/read_data_valid_reg/CLK
+                                               0.00    -0.00   0.00    r-+
+----------------------------------------------------------------------------
+
+1

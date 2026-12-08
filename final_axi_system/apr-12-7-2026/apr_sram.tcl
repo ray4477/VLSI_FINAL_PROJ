@@ -113,6 +113,8 @@ if {!$RUN_ROUTE} { return }
 
 # ---------------- place and route ----------------
 placeDesign
+assignIoPins -pin *
+placeDesign -incremental
 if {$STD_LIB ne ""} {
     optDesign -preCTS
 }
@@ -121,6 +123,10 @@ if {$STD_LIB ne ""} {
     optDesign -postRoute
 }
 addFiller -cell {FILL} -prefix FILL   ;# edit to your filler cell name(s)
+
+# Metal2 always has a DRC issue, doing this fixes it, usually...
+ecoRoute
+placeDesign -wireOpt
 
 # ---------------- checks ----------------
 verifyConnectivity -type all -report ${TOP}_conn.rpt
@@ -135,6 +141,15 @@ summaryReport -noHtml -outfile ${TOP}_summary.rpt
 # Without a QRC tech file this uses LEF-based RC values (approximate).
 extractRC
 rcOut -spef ${TOP}.spef
+
+# ---------------- power (needs timing libraries, so only with STD_LIB) ----------------
+# Vectorless estimate: assumed toggle activity on inputs and flops. Replace
+# the activity numbers, or read a VCD/SAIF, for something closer to your workload.
+if {$STD_LIB ne ""} {
+    set_default_switching_activity -input_activity 0.2 -seq_activity 0.2
+    report_power -outfile ${TOP}_power.rpt
+}
+rcOut -spef ${TOP}.spf
 
 # ---------------- output ----------------
 saveDesign ${TOP}_final.enc

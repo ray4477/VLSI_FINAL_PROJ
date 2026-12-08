@@ -78,3 +78,152 @@ set layerNameNoAbbreviation 1
 summaryReport -noHtml -outfile axi_full_system_MEM_ADDR_W8_summary.rpt
 uiSetTool flightline
 uiSetTool ruler
+get_visible_nets
+deselectAll
+get_visible_nets
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c220 -index 2
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c330 -index 27
+deselectAll
+get_visible_nets
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c220 -index 1
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c330 -index 1
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c550 -index 5
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c550 -index 6
+deselectAll
+get_visible_nets
+gui_select -rect {880.234 45.267 872.685 44.188} -win designview.win
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c440 -index 1
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+get_visible_nets
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61a1e9f0 -index 4
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61b8cc30 -index 17
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61b8cc30 -index 33
+get_visible_nets
+::highlight 0x7f5c61b8cc30 -index 2
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1e200 -index 2
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1ea80 -index 20
+get_visible_nets
+::highlight 0x7f5c61e1ea80 -index 15
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1fb80 -index 30
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1e200 -index 5
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1e200 -index 6
+deselectAll
+get_visible_nets
+get_visible_nets
+::highlight 0x7f5c61e1ea80 -index 6
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1f300 -index 6
+deselectAll
+get_visible_nets
+get_visible_nets
+::highlight 0x7f5c61e1fb80 -index 6
+deselectAll
+deselectAll
+deselectAll
+get_visible_nets
+::highlight 0x7f5c61e1c550 -index 5
+get_visible_nets
+::highlight 0x7f5c61e1c550 -index 28
+deselectAll
