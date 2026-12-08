@@ -50,6 +50,8 @@ module benchmark_axi_target (
             bvalid <= 0;
             rvalid <= 0;
             rlast <= 0;
+            bid <= 0;
+            rid <= 0;
         end else begin
             if (awvalid && awready) begin
                 writing <= 1;

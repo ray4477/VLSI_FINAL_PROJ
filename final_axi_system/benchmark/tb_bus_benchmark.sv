@@ -18,8 +18,8 @@ module tb_bus_benchmark;
     wire service = !stall_mode || phase < 6;
 
     reg [1:0] awvalid = 0, wvalid = 0, wlast = 0, arvalid = 0;
-    reg [1:0][31:0] awaddr, araddr, wdata;
-    reg [1:0][3:0] awlen, arlen;
+    reg [1:0][31:0] awaddr = 0, araddr = 0, wdata = 0;
+    reg [1:0][3:0] awlen = 0, arlen = 0;
     wire [1:0] awready, wready, bvalid, arready, rvalid, rlast;
     wire [1:0][3:0] bid, rid;
     wire [1:0][1:0] bresp, rresp;
@@ -33,7 +33,16 @@ module tb_bus_benchmark;
     wire [4:0] s_bid, s_rid;
     wire [31:0] s_rdata;
 
+`ifdef BENCH_INTERCONNECT_VERILOG_AXI
+    `define BENCH_AXI_IMPL_NAME "verilog_axi"
+    verilog_axi_interconnect_adapter #(.NM(2), .NS(4)) axi (
+`elsif BENCH_INTERCONNECT_WB2AXIP
+    `define BENCH_AXI_IMPL_NAME "wb2axip"
+    wb2axip_interconnect_adapter #(.NM(2), .NS(4)) axi (
+`else
+    `define BENCH_AXI_IMPL_NAME "axi3_project"
     axi_mm_interconnect #(.NM(2), .NS(4)) axi (
+`endif
         .AXI_ACLK(clk), .AXI_ARESETn(resetn),
         .M_AXI_AWID(8'h21), .M_AXI_AWADDR(awaddr), .M_AXI_AWLEN(awlen),
         .M_AXI_AWSIZE({2{3'd2}}), .M_AXI_AWBURST({2{2'b01}}),
@@ -231,7 +240,7 @@ module tb_bus_benchmark;
         read_bytes = masters * GROUPS * words * 4 - write_bytes;
 
         $display("BENCH,%0s,%0s,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
-                 wishbone ? "wishbone_b4_reference" : "axi3_project", name, masters, words,
+                 wishbone ? "wishbone_b4_reference" : `BENCH_AXI_IMPL_NAME, name, masters, words,
                  GROUPS, int'(stalled), end_cycle - start_cycle + 1, read_bytes, write_bytes,
                  min_cycles[0], sum_cycles[0], max_cycles[0],
                  min_cycles[1], sum_cycles[1], max_cycles[1]);

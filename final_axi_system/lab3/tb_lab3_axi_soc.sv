@@ -1,5 +1,13 @@
 `timescale 1ns / 1ps
 
+`ifdef LAB3_INTERCONNECT_VERILOG_AXI
+    `define LAB3_IMPL_NAME "verilog_axi"
+`elsif LAB3_INTERCONNECT_WB2AXIP
+    `define LAB3_IMPL_NAME "wb2axip"
+`else
+    `define LAB3_IMPL_NAME "axi3_project"
+`endif
+
 module tb_lab3_axi_soc;
     reg clk = 0;
     reg resetn = 0;
@@ -37,9 +45,12 @@ module tb_lab3_axi_soc;
         resetn = 1;
     end
 
+    integer cycle_count = 0;
     integer accelerator_writes = 0;
     integer accelerator_pops = 0;
     always @(posedge clk) begin
+        if (resetn)
+            cycle_count <= cycle_count + 1;
         if (bus_error)
             $fatal(1, "AXI response error at ARM address %h", dut.arm_addr);
         if (dut.accelerator.select_write)
@@ -58,7 +69,8 @@ module tb_lab3_axi_soc;
                    accelerator_writes, accelerator_pops);
         if (dut.ram.mem[RAM_TEST_ADDR >> 2] !== 32'h0000_005a)
             $fatal(1, "RAM did not retain the ARM store");
-        $display("PASS: ARM boot, TinyML results, and AXI RAM store/load");
+        $display("PASS: ARM boot, TinyML results, and AXI RAM store/load (interconnect=%0s, cycles=%0d)",
+                 `LAB3_IMPL_NAME, cycle_count);
         $finish;
     end
 

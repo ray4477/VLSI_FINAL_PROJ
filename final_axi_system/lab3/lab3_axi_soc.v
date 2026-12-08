@@ -179,7 +179,13 @@ module lab3_axi_soc #(
         .BREADY(m_axi_bready)
     );
 
+`ifdef LAB3_INTERCONNECT_VERILOG_AXI
+    verilog_axi_interconnect_adapter #(.NM(NM), .NS(NS)) fabric (
+`elsif LAB3_INTERCONNECT_WB2AXIP
+    wb2axip_interconnect_adapter #(.NM(NM), .NS(NS)) fabric (
+`else
     axi_mm_interconnect #(.NM(NM), .NS(NS)) fabric (
+`endif
         .AXI_ACLK(clk),
         .AXI_ARESETn(resetn),
         .M_AXI_ARID(m_axi_arid),
