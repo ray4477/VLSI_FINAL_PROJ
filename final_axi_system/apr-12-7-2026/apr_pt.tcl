@@ -12,6 +12,8 @@ suppress_message {RC-004 RC-009}
 set power_enable_analysis true
 
 lappend link_path $SRAM_DB
+# _apr_clean.v = Innovus netlist with the empty apr45nm.v stub modules removed
+# (see apr_sram.tcl). Without this, INVX1/NAND2X1/NAND3X1/AOI22X1 have no timing.
 read_verilog ${DESIGN}_apr.v
 current_design $DESIGN
 link_design $DESIGN
@@ -21,17 +23,29 @@ link_design $DESIGN
 # delay, which leaves every path unconstrained.)
 source ../synthesis/netlist/axi_full_system.sdc
 
-read_parasitics -format spef ${DESIGN}.spef
+# Reset is not buffered in this flow (one port drives ~1200 flop pins), so its
+# net has an unrealistic 10+ ns delay. Treat it as ideal: zero delay and
+# transition on the reset net itself. -no_propagate stops the ideal treatment at
+# the first gate, so logic after reset is still timed and recovery/removal
+# checks still happen. State this assumption in the report.
+set_ideal_network -no_propagate [get_ports AXI_ARESETn]
+# Stricter alternative that also drops reset-launched paths and recovery/removal:
+#   set_false_path -from [get_ports AXI_ARESETn]
+
+# fixed.spef = Innovus SPEF with the empty *CAP headers removed (PrimeTime
+# rejects them: SPFP-107). The LEF has no layer capacitance, so this SPEF has
+# wire resistance only; wire capacitance is zero.
+read_parasitics -format spef fixed.spef
 
 check_timing -verbose
 update_timing -full
 
-# report_timing -delay_type max -max_paths 5 -slack_lesser_than 1000 -significant_digits 4 > apr_pt_setup.rpt
-# report_timing -delay_type min -max_paths 5 -slack_lesser_than 1000 -significant_digits 4 > apr_pt_hold.rpt
-# report_constraint -all_violators -significant_digits 4          > apr_pt_violators.rpt
-# report_global_timing                                            > apr_pt_global.rpt
-# report_clock_timing -type skew -clock clk                       > apr_pt_clock.rpt
-# report_qor                                                      > apr_pt_qor.rpt
+report_timing -delay_type max -max_paths 5 -slack_lesser_than 1000 -significant_digits 4 > apr_pt_setup.rpt
+report_timing -delay_type min -max_paths 5 -slack_lesser_than 1000 -significant_digits 4 > apr_pt_hold.rpt
+report_constraint -all_violators -significant_digits 4          > apr_pt_violators.rpt
+report_global_timing                                            > apr_pt_global.rpt
+report_clock_timing -type skew -clock clk                       > apr_pt_clock.rpt
+report_qor                                                      > apr_pt_qor.rpt
 
 # ---------------- power ----------------
 # Vectorless estimate: assumed toggle rate on the inputs, propagated through the

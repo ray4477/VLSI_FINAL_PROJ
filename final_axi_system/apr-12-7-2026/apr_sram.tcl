@@ -7,7 +7,7 @@
 # Untested starting point: check the settings below, then run it step by step.
 #
 # Inputs (all in this directory):
-#   gscl45nm.lef, sram_256x32_1rw1r.lef, apr45nm.v, axi_full_system.v
+#   gscl45nm.lef, sram_256x32_1rw1r.lef, axi_full_system.v
 #   sram_256x32_1rw1r_TT_1p0V_25C.lib   (SRAM timing, used only if STD_LIB is set)
 #   ../sram/macro/sram_256x32_1rw1r.gds (merged at streamOut)
 
@@ -27,7 +27,10 @@ set GDS_MAP    ""
 
 # ---------------- load design ----------------
 set init_lef_file   [list gscl45nm.lef sram_256x32_1rw1r.lef]
-set init_verilog    [list apr45nm.v axi_full_system.v]
+# Do NOT add apr45nm.v here: it holds empty stub modules (INVX1, NAND2X1, ...)
+# that Innovus then writes into the saved netlist, and PrimeTime binds those
+# cells to the empty modules instead of the library (no timing arcs, no power).
+set init_verilog    [list axi_full_system.v]
 set init_top_cell   $TOP
 set init_pwr_net    vdd
 set init_gnd_net    gnd

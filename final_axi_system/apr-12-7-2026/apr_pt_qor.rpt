@@ -2,23 +2,23 @@
 Report : qor
 Design : axi_full_system_MEM_ADDR_W8
 Version: T-2022.03-SP5
-Date   : Mon Dec  7 17:05:08 2026
+Date   : Tue Dec  8 14:47:01 2026
 ****************************************
 
   Timing Path Group '**async_default**' (max_delay/setup)
   ---------------------------------------------
-  Levels of Logic:                            0
-  Critical Path Length:                    1.00
-  Critical Path Slack:                    10.27
+  Levels of Logic:                            2
+  Critical Path Length:                    1.32
+  Critical Path Slack:                     8.65
   Total Negative Slack:                    0.00
   No. of Violating Paths:                     0
   ---------------------------------------------
 
   Timing Path Group 'clk' (max_delay/setup)
   ---------------------------------------------
-  Levels of Logic:                            4
-  Critical Path Length:                    1.17
-  Critical Path Slack:                     8.74
+  Levels of Logic:                            7
+  Critical Path Length:                    0.67
+  Critical Path Slack:                     4.26
   Total Negative Slack:                    0.00
   No. of Violating Paths:                     0
   ---------------------------------------------
@@ -34,9 +34,9 @@ Date   : Mon Dec  7 17:05:08 2026
 
   Timing Path Group 'clk' (min_delay/hold)
   ---------------------------------------------
-  Levels of Logic:                            2
-  Critical Path Length:                    0.15
-  Critical Path Slack:                     0.15
+  Levels of Logic:                            3
+  Critical Path Length:                    0.09
+  Critical Path Slack:                     0.03
   Total Negative Slack:                    0.00
   No. of Violating Paths:                     0
   ---------------------------------------------
@@ -44,28 +44,28 @@ Date   : Mon Dec  7 17:05:08 2026
   Area
   ---------------------------------------------
   Net Interconnect area:                   0.00
-  Total cell area:                    199333.12
-  Design Area:                        199333.12
+  Total cell area:                    224633.73
+  Design Area:                        224633.73
   ---------------------------------------------
 
 
   Cell & Pin Count
   ---------------------------------------------
-  Pin Count:                              46499
-  Hierarchical Cell Count:                11928
-  Hierarchical Port Count:                47669
-  Leaf Cell Count:                        13842
+  Pin Count:                              84666
+  Hierarchical Cell Count:                   63
+  Hierarchical Port Count:                 9502
+  Leaf Cell Count:                        25707
   ---------------------------------------------
 
 
   Design Rule Violations
   ---------------------------------------------
-  Total No. of Pins in Design:            46499
-  max_capacitance Count:                   1326
-  min_capacitance Count:                    256
-  max_capacitance Cost:                    2.13
+  Total No. of Pins in Design:            84666
+  max_capacitance Count:                   7642
+  min_capacitance Count:                    128
+  max_capacitance Cost:                   15.49
   min_capacitance Cost:                    0.01
-  Total DRC Cost:                          2.14
+  Total DRC Cost:                         15.50
   ---------------------------------------------
 
 1

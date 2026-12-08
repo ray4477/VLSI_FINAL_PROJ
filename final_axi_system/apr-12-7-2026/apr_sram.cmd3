@@ -1,0 +1,123 @@
+#######################################################
+#                                                     
+#  Innovus Command Logging File                     
+#  Created on Mon Dec  7 16:19:07 2026                
+#                                                     
+#######################################################
+
+#@(#)CDS: Innovus v17.11-s080_1 (64bit) 08/04/2017 11:13 (Linux 2.6.18-194.el5)
+#@(#)CDS: NanoRoute 17.11-s080_1 NR170721-2155/17_11-UB (database version 2.30, 390.7.1) {superthreading v1.44}
+#@(#)CDS: AAE 17.11-s034 (64bit) 08/04/2017 (Linux 2.6.18-194.el5)
+#@(#)CDS: CTE 17.11-s053_1 () Aug  1 2017 23:31:41 ( )
+#@(#)CDS: SYNTECH 17.11-s012_1 () Jul 21 2017 02:29:12 ( )
+#@(#)CDS: CPE v17.11-s095
+#@(#)CDS: IQRC/TQRC 16.1.1-s215 (64bit) Thu Jul  6 20:18:10 PDT 2017 (Linux 2.6.18-194.el5)
+
+set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+suppressMessage ENCEXT-2799
+getVersion
+getDrawView
+loadWorkspace -name Physical
+set init_lef_file {gscl45nm.lef sram_256x32_1rw1r.lef}
+set init_verilog {apr45nm.v axi_full_system.v}
+set init_top_cell axi_full_system_MEM_ADDR_W8
+set init_pwr_net vdd
+set init_gnd_net gnd
+init_design
+floorPlan -site CoreSite -r 1.0 0.50 20 20 20 20
+globalNetConnect vdd -type pgpin -pin vdd -inst * -override
+globalNetConnect gnd -type pgpin -pin gnd -inst * -override
+globalNetConnect vdd -type tiehi -inst *
+globalNetConnect gnd -type tielo -inst *
+placeInstance GEN_SLAVES_0__u_slave/u_mem/u_sram 86.2966666667 20.14 R0 -fixed
+addHaloToBlock 5 5 5 5 GEN_SLAVES_0__u_slave/u_mem/u_sram
+placeInstance GEN_SLAVES_1__u_slave/u_mem/u_sram 86.2966666667 533.7075 MX -fixed
+addHaloToBlock 5 5 5 5 GEN_SLAVES_1__u_slave/u_mem/u_sram
+placeInstance GEN_SLAVES_2__u_slave/u_mem/u_sram 387.048333333 20.14 R0 -fixed
+addHaloToBlock 5 5 5 5 GEN_SLAVES_2__u_slave/u_mem/u_sram
+placeInstance GEN_SLAVES_3__u_slave/u_mem/u_sram 387.048333333 533.7075 MX -fixed
+addHaloToBlock 5 5 5 5 GEN_SLAVES_3__u_slave/u_mem/u_sram
+addRing -nets {vdd gnd} -type core_rings -follow core -layer {top metal1 bottom metal1 left metal2 right metal2} -width 0.5 -spacing 0.3 -offset 1.8 -center 1
+addStripe -nets {vdd gnd} -layer metal6 -direction vertical -width 1 -spacing 1 -set_to_set_distance 40 -start_from left
+addStripe -nets {vdd gnd} -layer metal5 -direction horizontal -width 1 -spacing 1 -set_to_set_distance 40 -start_from bottom
+sroute -connect {blockPin corePin floatingStripe} -nets {vdd gnd} -blockPinTarget nearestTarget -allowJogging 1 -allowLayerChange 1
+saveDesign axi_full_system_MEM_ADDR_W8_floorplan.enc
+placeDesign
+routeDesign
+addFiller -cell FILL -prefix FILL
+verifyConnectivity -type all -report axi_full_system_MEM_ADDR_W8_conn.rpt
+verifyGeometry -report axi_full_system_MEM_ADDR_W8_geom.rpt
+verify_drc -report axi_full_system_MEM_ADDR_W8_drc.rpt
+summaryReport -noHtml -outfile axi_full_system_MEM_ADDR_W8_summary.rpt
+extractRC
+rcOut -spef axi_full_system_MEM_ADDR_W8.spef
+saveDesign axi_full_system_MEM_ADDR_W8_final.enc
+saveNetlist axi_full_system_MEM_ADDR_W8_apr.v
+streamOut axi_full_system_MEM_ADDR_W8.gds -merge ../sram/macro/sram_256x32_1rw1r.gds -mode ALL
+ecoRoute -target
+routeDesign -wireOpt
+verifyConnectivity -type all -report axi_full_system_MEM_ADDR_W8_conn.rpt
+verifyGeometry -report axi_full_system_MEM_ADDR_W8_geom.rpt
+verify_drc -report axi_full_system_MEM_ADDR_W8_drc.rpt
+summaryReport -noHtml -outfile axi_full_system_MEM_ADDR_W8_summary.rpt
+extractRC
+rcOut -spef axi_full_system_MEM_ADDR_W8.spef
+saveDesign axi_full_system_MEM_ADDR_W8_final.enc
+win
+setLayerPreference allM10 -isVisible 0
+setLayerPreference allM10 -isVisible 1
+setLayerPreference allM4 -isVisible 0
+setLayerPreference allM4 -isVisible 1
+setLayerPreference allM4 -isVisible 0
+setLayerPreference allM4 -isVisible 1
+setLayerPreference allM4 -isVisible 0
+setLayerPreference allM4 -isVisible 1
+pan -30.444 -3.092
+pan -23.467 -18.631
+pan 66.734 113.181
+pan 358.668 185.312
+pan 5.950 103.868
+pan -26.312 -77.311
+pan 2.506 -107.758
+pan -40.364 -180.864
+pan -198.556 -309.561
+pan -171.978 184.486
+pan 157.203 441.060
+selectObject IO_Pin {write_beat_accepted[3]}
+deselectAll
+selectObject IO_Pin AXI_ACLK
+gui_select -rect {-0.245 -0.024 -0.258 -0.113}
+selectObject IO_Pin {write_beat_accepted[3]}
+deselectAll
+selectObject IO_Pin AXI_ACLK
+deselectAll
+selectObject IO_Pin AXI_ACLK
+gui_select -rect {-0.381 0.086 -0.358 0.077}
+selectObject IO_Pin AXI_ACLK
+assignIoPins -pin *
+placeDesign -incremental
+pan -74.591 -323.231
+verifyConnectivity -type all -report axi_full_system_MEM_ADDR_W8_conn.rpt
+pan -5.737 -103.919
+deselectAll
+selectWire 122.1050 213.4900 301.7250 213.6300 5 u_interconnect/u_write/n2566
+deselectAll
+selectWire 185.3850 209.4050 185.5250 219.6150 4 {S_AXI_AWADDR[86]}
+deselectAll
+selectInst u_interconnect/u_write/MASTER_1__u_aw_fifo/mem_reg_1__22_
+deselectAll
+selectMarker 186.1475 213.2725 186.2175 213.8425 2 3 21
+deselectAll
+selectInst u_interconnect/u_write/MASTER_1__u_aw_fifo/mem_reg_1__22_
+deselectAll
+selectMarker 186.1475 213.2725 186.2175 213.8425 2 3 21
+deselectAll
+selectMarker 186.1475 213.2725 186.2175 213.8425 2 3 21
+deselectAll
+selectMarker 186.1475 213.2725 186.2175 213.8425 2 3 21
+deselectAll
+selectObject IO_Pin {read_addr[15]}
+deselectAll
+selectObject IO_Pin {read_burst[1]}
+pan 101.019 6.735
+pan 158.882 180.067

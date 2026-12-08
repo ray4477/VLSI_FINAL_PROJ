@@ -1,0 +1,50 @@
+[12/07 16:34:32      0s] 
+[12/07 16:34:32      0s] Cadence Innovus(TM) Implementation System.
+[12/07 16:34:32      0s] Copyright 2017 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/07 16:34:32      0s] 
+[12/07 16:34:32      0s] Version:	v17.11-s080_1, built Fri Aug 4 11:13:11 PDT 2017
+[12/07 16:34:32      0s] Options:	-init apr_sram.tcl -log apr_sram.log 
+[12/07 16:34:32      0s] Date:		Mon Dec  7 16:34:32 2026
+[12/07 16:34:32      0s] Host:		daisy.ece.utexas.edu (x86_64 w/Linux 4.18.0-553.191.1.el8_10.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB)
+[12/07 16:34:32      0s] OS:		Red Hat Enterprise Linux release 8.10 (Ootpa)
+[12/07 16:34:32      0s] 
+[12/07 16:34:32      0s] License:
+[12/07 16:34:32      0s] 		invs	Innovus Implementation System	17.1	checkout succeeded
+[12/07 16:34:32      0s] 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+[12/07 16:34:32      0s] **ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPOAX-142):	OA features will be disabled in this session.
+
+@(#)CDS: Innovus v17.11-s080_1 (64bit) 08/04/2017 11:13 (Linux 2.6.18-194.el5)
+[12/07 16:34:39      6s] @(#)CDS: NanoRoute 17.11-s080_1 NR170721-2155/17_11-UB (database version 2.30, 390.7.1) {superthreading v1.44}
+[12/07 16:34:39      6s] @(#)CDS: AAE 17.11-s034 (64bit) 08/04/2017 (Linux 2.6.18-194.el5)
+[12/07 16:34:39      6s] @(#)CDS: CTE 17.11-s053_1 () Aug  1 2017 23:31:41 ( )
+[12/07 16:34:39      6s] @(#)CDS: SYNTECH 17.11-s012_1 () Jul 21 2017 02:29:12 ( )
+[12/07 16:34:39      6s] @(#)CDS: CPE v17.11-s095
+[12/07 16:34:39      6s] @(#)CDS: IQRC/TQRC 16.1.1-s215 (64bit) Thu Jul  6 20:18:10 PDT 2017 (Linux 2.6.18-194.el5)
+[12/07 16:34:39      6s] @(#)CDS: OA 22.50-p063 Fri Feb  3 19:45:13 2017
+[12/07 16:34:39      6s] @(#)CDS: SGN 10.10-p124 (19-Aug-2014) (64 bit executable)
+[12/07 16:34:39      6s] @(#)CDS: RCDB 11.10
+[12/07 16:34:39      6s] --- Running on daisy.ece.utexas.edu (x86_64 w/Linux 4.18.0-553.191.1.el8_10.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB) ---
+[12/07 16:34:39      6s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_1497197_daisy.ece.utexas.edu_dk29868_8LjEUG.
+
+[12/07 16:34:39      6s] Change the soft stacksize limit to 0.2%RAM (771 mbytes). Set global soft_stack_size_limit to change the value.
+[12/07 16:34:40      6s] 
+[12/07 16:34:40      6s] **INFO:  MMMC transition support version v31-84 
+[12/07 16:34:40      6s] 
+[12/07 16:34:40      6s] <CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+[12/07 16:34:40      6s] <CMD> suppressMessage ENCEXT-2799
+[12/07 16:34:40      6s] **INFO (INTERRUPT): The current script will stop before next command.
+[12/07 16:34:40      6s] **INFO (INTERRUPT): One more Ctrl-C to exit Innovus ...
+[12/07 16:34:42      6s] Innovus terminated by user interrupt.
+[12/07 16:34:42      6s] 
+[12/07 16:34:42      6s] *** Memory Usage v#1 (Current mem = 453.789M, initial mem = 186.469M) ***
+[12/07 16:34:42      6s] 
+[12/07 16:34:42      6s] *** Summary of all messages that are not suppressed in this session:
+[12/07 16:34:42      6s] Severity  ID               Count  Summary                                  
+[12/07 16:34:42      6s] ERROR     IMPOAX-142           3  %s                                       
+[12/07 16:34:42      6s] *** Message Summary: 0 warning(s), 3 error(s)
+[12/07 16:34:42      6s] 
+[12/07 16:34:42      6s] --- Ending "Innovus" (totcpu=0:00:06.9, real=0:00:10.0, mem=453.8M) ---

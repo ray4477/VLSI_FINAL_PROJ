@@ -7,177 +7,199 @@ Report : timing
 	-sort_by slack
 Design : axi_full_system_MEM_ADDR_W8
 Version: T-2022.03-SP5
-Date   : Mon Dec  7 17:05:08 2026
+Date   : Tue Dec  8 14:47:01 2026
 ****************************************
 
 
-  Startpoint: AXI_ARESETn
-               (input port clocked by clk)
-  Endpoint: u_interconnect/u_read/ARB_R_1__next_slave_reg_1_
+  Startpoint: GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1
+               (internal path startpoint clocked by clk)
+  Endpoint: GEN_MASTERS_2__u_master/read_data_out_reg_17_
                (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  AXI_ARESETn (in)                                      0.0000     1.0000 r
-  u_interconnect/u_read/U2043/Y (AND2X1)                0.0663     1.0663 r
-  u_interconnect/u_read/U98/Y (AND2X1)                  0.0621     1.1284 r
-  u_interconnect/u_read/U422/Y (OAI21X1)                0.0275     1.1559 f
-  u_interconnect/u_read/U421/Y (OAI21X1)                0.0163     1.1722 r
-  u_interconnect/u_read/ARB_R_1__next_slave_reg_1_/D (DFFSR)
-                                                        0.0000     1.1722 r
-  data arrival time                                                1.1722
+  clock clk (fall edge)                                 5.0000     5.0000
+  clock network delay (ideal)                           0.0000     5.0000
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1 (sram_256x32_1rw1r)
+                                                        0.0000     5.0000 f
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/dout1[17] (sram_256x32_1rw1r)
+                                                        0.3260 &   5.3260 r
+  GEN_SLAVES_1__u_slave/u_mem/U50/Y (AOI22X1)           0.0302 &   5.3562 f
+  GEN_SLAVES_1__u_slave/u_mem/U45/Y (INVX1)             0.0749 &   5.4312 r
+  u_interconnect/u_read/U1405/Y (AOI22X1)               0.0510 &   5.4821 f
+  u_interconnect/u_read/U1403/Y (NAND2X1)               0.0995 &   5.5816 r
+  GEN_MASTERS_2__u_master/U357/Y (AOI22X1)              0.0195 &   5.6011 f
+  GEN_MASTERS_2__u_master/U494/Y (INVX1)                0.0708 &   5.6719 r
+  GEN_MASTERS_2__u_master/read_data_out_reg_17_/D (DFFSR)
+                                                        0.0000 &   5.6719 r
+  data arrival time                                                5.6719
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
   clock reconvergence pessimism                         0.0000    10.0000
-  u_interconnect/u_read/ARB_R_1__next_slave_reg_1_/CLK (DFFSR)    10.0000 r
-  library setup time                                   -0.0847     9.9153
-  data required time                                               9.9153
+  GEN_MASTERS_2__u_master/read_data_out_reg_17_/CLK (DFFSR)       10.0000 r
+  library setup time                                   -0.0726     9.9274
+  data required time                                               9.9274
   ------------------------------------------------------------------------------
-  data required time                                               9.9153
-  data arrival time                                               -1.1722
+  data required time                                               9.9274
+  data arrival time                                               -5.6719
   ------------------------------------------------------------------------------
-  slack (MET)                                                      8.7431
+  slack (MET)                                                      4.2555
 
 
-  Startpoint: AXI_ARESETn
-               (input port clocked by clk)
-  Endpoint: u_interconnect/u_read/ARB_R_3__next_slave_reg_1_
+  Startpoint: GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1
+               (internal path startpoint clocked by clk)
+  Endpoint: GEN_MASTERS_2__u_master/read_data_out_reg_18_
                (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  AXI_ARESETn (in)                                      0.0000     1.0000 r
-  u_interconnect/u_read/U2042/Y (AND2X1)                0.0663     1.0663 r
-  u_interconnect/u_read/U95/Y (AND2X1)                  0.0621     1.1284 r
-  u_interconnect/u_read/U402/Y (OAI21X1)                0.0275     1.1559 f
-  u_interconnect/u_read/U401/Y (OAI21X1)                0.0163     1.1722 r
-  u_interconnect/u_read/ARB_R_3__next_slave_reg_1_/D (DFFSR)
-                                                        0.0000     1.1722 r
-  data arrival time                                                1.1722
+  clock clk (fall edge)                                 5.0000     5.0000
+  clock network delay (ideal)                           0.0000     5.0000
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1 (sram_256x32_1rw1r)
+                                                        0.0000     5.0000 f
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/dout1[18] (sram_256x32_1rw1r)
+                                                        0.3261 &   5.3261 r
+  GEN_SLAVES_1__u_slave/u_mem/U48/Y (AOI22X1)           0.0300 &   5.3561 f
+  GEN_SLAVES_1__u_slave/u_mem/U47/Y (INVX1)             0.0750 &   5.4310 r
+  u_interconnect/u_read/U1402/Y (AOI22X1)               0.0510 &   5.4820 f
+  u_interconnect/u_read/U1400/Y (NAND2X1)               0.0995 &   5.5815 r
+  GEN_MASTERS_2__u_master/U356/Y (AOI22X1)              0.0195 &   5.6009 f
+  GEN_MASTERS_2__u_master/U495/Y (INVX1)                0.0708 &   5.6717 r
+  GEN_MASTERS_2__u_master/read_data_out_reg_18_/D (DFFSR)
+                                                        0.0000 &   5.6717 r
+  data arrival time                                                5.6717
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
   clock reconvergence pessimism                         0.0000    10.0000
-  u_interconnect/u_read/ARB_R_3__next_slave_reg_1_/CLK (DFFSR)    10.0000 r
-  library setup time                                   -0.0847     9.9153
-  data required time                                               9.9153
+  GEN_MASTERS_2__u_master/read_data_out_reg_18_/CLK (DFFSR)       10.0000 r
+  library setup time                                   -0.0726     9.9274
+  data required time                                               9.9274
   ------------------------------------------------------------------------------
-  data required time                                               9.9153
-  data arrival time                                               -1.1722
+  data required time                                               9.9274
+  data arrival time                                               -5.6717
   ------------------------------------------------------------------------------
-  slack (MET)                                                      8.7431
+  slack (MET)                                                      4.2556
 
 
-  Startpoint: AXI_ARESETn
-               (input port clocked by clk)
-  Endpoint: GEN_SLAVES_3__u_slave/rd_state_reg
+  Startpoint: GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1
+               (internal path startpoint clocked by clk)
+  Endpoint: GEN_MASTERS_3__u_master/read_data_out_reg_17_
                (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  AXI_ARESETn (in)                                      0.0000     1.0000 r
-  u_interconnect/u_read/U2047/Y (AND2X1)                0.0579     1.0579 r
-  GEN_SLAVES_3__u_slave/U386/Y (AND2X1)                 0.0477     1.1056 r
-  GEN_SLAVES_3__u_slave/U380/Y (AOI21X1)                0.0316     1.1372 f
-  GEN_SLAVES_3__u_slave/U379/Y (XNOR2X1)                0.0355     1.1727 r
-  GEN_SLAVES_3__u_slave/rd_state_reg/D (DFFSR)          0.0000     1.1727 r
-  data arrival time                                                1.1727
+  clock clk (fall edge)                                 5.0000     5.0000
+  clock network delay (ideal)                           0.0000     5.0000
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1 (sram_256x32_1rw1r)
+                                                        0.0000     5.0000 f
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/dout1[17] (sram_256x32_1rw1r)
+                                                        0.3260 &   5.3260 r
+  GEN_SLAVES_1__u_slave/u_mem/U50/Y (AOI22X1)           0.0302 &   5.3562 f
+  GEN_SLAVES_1__u_slave/u_mem/U45/Y (INVX1)             0.0749 &   5.4312 r
+  u_interconnect/u_read/U1701/Y (AOI22X1)               0.0509 &   5.4821 f
+  u_interconnect/u_read/U1699/Y (NAND2X1)               0.0975 &   5.5795 r
+  GEN_MASTERS_3__u_master/U357/Y (AOI22X1)              0.0195 &   5.5990 f
+  GEN_MASTERS_3__u_master/U495/Y (INVX1)                0.0722 &   5.6712 r
+  GEN_MASTERS_3__u_master/read_data_out_reg_17_/D (DFFSR)
+                                                        0.0001 &   5.6713 r
+  data arrival time                                                5.6713
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
   clock reconvergence pessimism                         0.0000    10.0000
-  GEN_SLAVES_3__u_slave/rd_state_reg/CLK (DFFSR)                  10.0000 r
-  library setup time                                   -0.0831     9.9169
-  data required time                                               9.9169
+  GEN_MASTERS_3__u_master/read_data_out_reg_17_/CLK (DFFSR)       10.0000 r
+  library setup time                                   -0.0728     9.9272
+  data required time                                               9.9272
   ------------------------------------------------------------------------------
-  data required time                                               9.9169
-  data arrival time                                               -1.1727
+  data required time                                               9.9272
+  data arrival time                                               -5.6713
   ------------------------------------------------------------------------------
-  slack (MET)                                                      8.7442
+  slack (MET)                                                      4.2559
 
 
-  Startpoint: AXI_ARESETn
-               (input port clocked by clk)
-  Endpoint: GEN_SLAVES_1__u_slave/rd_state_reg
+  Startpoint: GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1
+               (internal path startpoint clocked by clk)
+  Endpoint: GEN_MASTERS_2__u_master/read_data_out_reg_10_
                (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  AXI_ARESETn (in)                                      0.0000     1.0000 r
-  u_interconnect/u_read/U2046/Y (AND2X1)                0.0579     1.0579 r
-  GEN_SLAVES_1__u_slave/U264/Y (AND2X1)                 0.0477     1.1056 r
-  GEN_SLAVES_1__u_slave/U380/Y (AOI21X1)                0.0316     1.1372 f
-  GEN_SLAVES_1__u_slave/U379/Y (XNOR2X1)                0.0355     1.1727 r
-  GEN_SLAVES_1__u_slave/rd_state_reg/D (DFFSR)          0.0000     1.1727 r
-  data arrival time                                                1.1727
+  clock clk (fall edge)                                 5.0000     5.0000
+  clock network delay (ideal)                           0.0000     5.0000
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1 (sram_256x32_1rw1r)
+                                                        0.0000     5.0000 f
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/dout1[10] (sram_256x32_1rw1r)
+                                                        0.3262 &   5.3262 r
+  GEN_SLAVES_1__u_slave/u_mem/U64/Y (AOI22X1)           0.0296 &   5.3558 f
+  GEN_SLAVES_1__u_slave/u_mem/U31/Y (INVX1)             0.0758 &   5.4316 r
+  u_interconnect/u_read/U1429/Y (AOI22X1)               0.0496 &   5.4813 f
+  u_interconnect/u_read/U1427/Y (NAND2X1)               0.0994 &   5.5806 r
+  GEN_MASTERS_2__u_master/U364/Y (AOI22X1)              0.0197 &   5.6003 f
+  GEN_MASTERS_2__u_master/U487/Y (INVX1)                0.0709 &   5.6712 r
+  GEN_MASTERS_2__u_master/read_data_out_reg_10_/D (DFFSR)
+                                                        0.0000 &   5.6713 r
+  data arrival time                                                5.6713
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
   clock reconvergence pessimism                         0.0000    10.0000
-  GEN_SLAVES_1__u_slave/rd_state_reg/CLK (DFFSR)                  10.0000 r
-  library setup time                                   -0.0831     9.9169
-  data required time                                               9.9169
+  GEN_MASTERS_2__u_master/read_data_out_reg_10_/CLK (DFFSR)       10.0000 r
+  library setup time                                   -0.0726     9.9274
+  data required time                                               9.9274
   ------------------------------------------------------------------------------
-  data required time                                               9.9169
-  data arrival time                                               -1.1727
+  data required time                                               9.9274
+  data arrival time                                               -5.6713
   ------------------------------------------------------------------------------
-  slack (MET)                                                      8.7442
+  slack (MET)                                                      4.2561
 
 
-  Startpoint: AXI_ARESETn
-               (input port clocked by clk)
-  Endpoint: u_interconnect/u_write/ARB_B_1__next_slave_reg_1_
+  Startpoint: GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1
+               (internal path startpoint clocked by clk)
+  Endpoint: GEN_MASTERS_3__u_master/read_data_out_reg_18_
                (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Point                                                   Incr       Path
   ------------------------------------------------------------------------------
-  clock clk (rise edge)                                 0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  input external delay                                  1.0000     1.0000 r
-  AXI_ARESETn (in)                                      0.0000     1.0000 r
-  u_interconnect/u_write/U2716/Y (AND2X1)               0.0663     1.0663 r
-  u_interconnect/u_write/U254/Y (AND2X1)                0.0548     1.1211 r
-  u_interconnect/u_write/U640/Y (OAI21X1)               0.0245     1.1456 f
-  u_interconnect/u_write/U639/Y (OAI21X1)               0.0161     1.1617 r
-  u_interconnect/u_write/ARB_B_1__next_slave_reg_1_/D (DFFSR)
-                                                        0.0000     1.1617 r
-  data arrival time                                                1.1617
+  clock clk (fall edge)                                 5.0000     5.0000
+  clock network delay (ideal)                           0.0000     5.0000
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/clk1 (sram_256x32_1rw1r)
+                                                        0.0000     5.0000 f
+  GEN_SLAVES_1__u_slave/u_mem/u_sram/dout1[18] (sram_256x32_1rw1r)
+                                                        0.3261 &   5.3261 r
+  GEN_SLAVES_1__u_slave/u_mem/U48/Y (AOI22X1)           0.0300 &   5.3561 f
+  GEN_SLAVES_1__u_slave/u_mem/U47/Y (INVX1)             0.0750 &   5.4310 r
+  u_interconnect/u_read/U1698/Y (AOI22X1)               0.0508 &   5.4818 f
+  u_interconnect/u_read/U1696/Y (NAND2X1)               0.0974 &   5.5792 r
+  GEN_MASTERS_3__u_master/U356/Y (AOI22X1)              0.0195 &   5.5988 f
+  GEN_MASTERS_3__u_master/U496/Y (INVX1)                0.0722 &   5.6710 r
+  GEN_MASTERS_3__u_master/read_data_out_reg_18_/D (DFFSR)
+                                                        0.0001 &   5.6711 r
+  data arrival time                                                5.6711
 
   clock clk (rise edge)                                10.0000    10.0000
   clock network delay (ideal)                           0.0000    10.0000
   clock reconvergence pessimism                         0.0000    10.0000
-  u_interconnect/u_write/ARB_B_1__next_slave_reg_1_/CLK (DFFSR)   10.0000 r
-  library setup time                                   -0.0847     9.9153
-  data required time                                               9.9153
+  GEN_MASTERS_3__u_master/read_data_out_reg_18_/CLK (DFFSR)       10.0000 r
+  library setup time                                   -0.0728     9.9272
+  data required time                                               9.9272
   ------------------------------------------------------------------------------
-  data required time                                               9.9153
-  data arrival time                                               -1.1617
+  data required time                                               9.9272
+  data arrival time                                               -5.6711
   ------------------------------------------------------------------------------
-  slack (MET)                                                      8.7535
+  slack (MET)                                                      4.2561
 
-Warning: report_timing has satisfied the max_paths criteria. There are 1499 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
+Warning: report_timing has satisfied the max_paths criteria. There are 4947 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
 
 1

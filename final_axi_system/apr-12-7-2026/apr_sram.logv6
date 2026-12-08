@@ -1,0 +1,346 @@
+[12/08 14:25:49      0s] 
+[12/08 14:25:49      0s] Cadence Innovus(TM) Implementation System.
+[12/08 14:25:49      0s] Copyright 2017 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/08 14:25:49      0s] 
+[12/08 14:25:49      0s] Version:	v17.11-s080_1, built Fri Aug 4 11:13:11 PDT 2017
+[12/08 14:25:49      0s] Options:	-init apr_sram.tcl -log apr_sram.log 
+[12/08 14:25:49      0s] Date:		Tue Dec  8 14:25:49 2026
+[12/08 14:25:49      0s] Host:		daisy.ece.utexas.edu (x86_64 w/Linux 4.18.0-553.191.1.el8_10.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB)
+[12/08 14:25:49      0s] OS:		Red Hat Enterprise Linux release 8.10 (Ootpa)
+[12/08 14:25:49      0s] 
+[12/08 14:25:49      0s] License:
+[12/08 14:25:49      0s] 		invs	Innovus Implementation System	17.1	checkout succeeded
+[12/08 14:25:49      0s] 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+[12/08 14:25:53      0s] **WARN: (IMPSYT-1507):	The display is invalid and will start in no window mode
+[12/08 14:25:53      0s] **ERROR: (IMPOAX-142):	Could not open shared library libinnovusoax22.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /usr/local/packages/cadence_2022/INNOVUS211/oa_v22.60.087/lib/linux_rhel60_64/opt/liboaDesign.so)
+
+**ERROR: (IMPOAX-142):	Could not open shared library libcdsSkillPcell.so : /usr/local/packages/cadence_2017/innovus171/tools.lnx86/lib/64bit/libcdsSkillPcell.so: undefined symbol: _ZTIN12OpenAccess_413oaFSComponentE
+
+**ERROR: (IMPOAX-142):	OA features will be disabled in this session.
+
+@(#)CDS: Innovus v17.11-s080_1 (64bit) 08/04/2017 11:13 (Linux 2.6.18-194.el5)
+[12/08 14:26:00      6s] @(#)CDS: NanoRoute 17.11-s080_1 NR170721-2155/17_11-UB (database version 2.30, 390.7.1) {superthreading v1.44}
+[12/08 14:26:00      6s] @(#)CDS: AAE 17.11-s034 (64bit) 08/04/2017 (Linux 2.6.18-194.el5)
+[12/08 14:26:00      6s] @(#)CDS: CTE 17.11-s053_1 () Aug  1 2017 23:31:41 ( )
+[12/08 14:26:00      6s] @(#)CDS: SYNTECH 17.11-s012_1 () Jul 21 2017 02:29:12 ( )
+[12/08 14:26:00      6s] @(#)CDS: CPE v17.11-s095
+[12/08 14:26:00      6s] @(#)CDS: IQRC/TQRC 16.1.1-s215 (64bit) Thu Jul  6 20:18:10 PDT 2017 (Linux 2.6.18-194.el5)
+[12/08 14:26:00      6s] @(#)CDS: OA 22.50-p063 Fri Feb  3 19:45:13 2017
+[12/08 14:26:00      6s] @(#)CDS: SGN 10.10-p124 (19-Aug-2014) (64 bit executable)
+[12/08 14:26:00      6s] @(#)CDS: RCDB 11.10
+[12/08 14:26:00      6s] --- Running on daisy.ece.utexas.edu (x86_64 w/Linux 4.18.0-553.191.1.el8_10.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB) ---
+[12/08 14:26:00      6s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_2550763_daisy.ece.utexas.edu_dk29868_8DfGxI.
+
+[12/08 14:26:00      6s] Change the soft stacksize limit to 0.2%RAM (771 mbytes). Set global soft_stack_size_limit to change the value.
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] **INFO:  MMMC transition support version v31-84 
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] <CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+[12/08 14:26:00      6s] <CMD> suppressMessage ENCEXT-2799
+[12/08 14:26:00      6s] <CMD> getVersion
+[12/08 14:26:00      6s] Sourcing file "apr_sram.tcl" ...
+[12/08 14:26:00      6s] <CMD> set init_lef_file {gscl45nm.lef sram_256x32_1rw1r.lef}
+[12/08 14:26:00      6s] <CMD> set init_verilog axi_full_system.v
+[12/08 14:26:00      6s] <CMD> set init_top_cell axi_full_system_MEM_ADDR_W8
+[12/08 14:26:00      6s] <CMD> set init_pwr_net vdd
+[12/08 14:26:00      6s] <CMD> set init_gnd_net gnd
+[12/08 14:26:00      6s] <CMD> init_design
+[12/08 14:26:00      6s] **ERROR: (IMPOAX-820):	The OA features are disabled in the current session of Innovus because the oax shared library could not be loaded properly. This could be because your installation was not properly configured. To enable OA features, exit the current session and re-launch Innovus either after fixing your installation by running the Configure Installation phase, or after setting the OA_HOME variable to point to a proper OA installation. Check the "OpenAccess Installation and Configuration Guide" manual for more information.
+
+**ERROR: (IMPOAX-850):	oaxCreateCdsLibArray command cannot be run as OA features are disabled in this session.
+
+[12/08 14:26:00      6s] Loading LEF file gscl45nm.lef ...
+[12/08 14:26:00      6s] **WARN: (IMPLF-155):	ViaRule only supports routing/cut layer, but poly layer found for viaRule 'M1_POLY', 
+[12/08 14:26:00      6s] Set DBUPerIGU to M2 pitch 380.
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] Loading LEF file sram_256x32_1rw1r.lef ...
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] viaInitial starts at Tue Dec  8 14:26:00 2026
+viaInitial ends at Tue Dec  8 14:26:00 2026
+*** End library_loading (cpu=0.00min, real=0.00min, mem=0.0M, fe_cpu=0.11min, fe_real=0.18min, fe_mem=430.5M) ***
+[12/08 14:26:00      6s] #% Begin Load netlist data ... (date=12/08 14:26:00, mem=448.9M)
+[12/08 14:26:00      6s] *** Begin netlist parsing (mem=430.5M) ***
+[12/08 14:26:00      6s] Created 0 new cells from 0 timing libraries.
+[12/08 14:26:00      6s] Reading netlist ...
+[12/08 14:26:00      6s] Backslashed names will retain backslash and a trailing blank character.
+[12/08 14:26:00      6s] Reading verilog netlist 'axi_full_system.v'
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] *** Memory Usage v#1 (Current mem = 445.457M, initial mem = 186.469M) ***
+[12/08 14:26:00      6s] *** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=445.5M) ***
+[12/08 14:26:00      6s] #% End Load netlist data ... (date=12/08 14:26:00, total cpu=0:00:00.1, real=0:00:00.0, peak res=464.9M, current mem=464.9M)
+[12/08 14:26:00      6s] Set top cell to axi_full_system_MEM_ADDR_W8.
+[12/08 14:26:00      6s] Hooked 0 DB cells to tlib cells.
+[12/08 14:26:00      6s] Starting recursive module instantiation check.
+[12/08 14:26:00      6s] No recursion found.
+[12/08 14:26:00      6s] Building hierarchical netlist for Cell axi_full_system_MEM_ADDR_W8 ...
+[12/08 14:26:00      6s] *** Netlist is unique.
+[12/08 14:26:00      6s] Set DBUPerIGU to techSite CoreSite width 760.
+[12/08 14:26:00      6s] ** info: there are 98 modules.
+[12/08 14:26:00      6s] ** info: there are 25703 stdCell insts.
+[12/08 14:26:00      6s] ** info: there are 4 macros.
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] *** Memory Usage v#1 (Current mem = 501.621M, initial mem = 186.469M) ***
+[12/08 14:26:00      6s] Horizontal Layer M1 offset = 190 (guessed)
+[12/08 14:26:00      6s] Vertical Layer M2 offset = 190 (guessed)
+[12/08 14:26:00      6s] Suggestion: specify LAYER OFFSET in LEF file
+[12/08 14:26:00      6s] Reason: hard to extract LAYER OFFSET from standard cells
+[12/08 14:26:00      6s] Generated pitch 1.68 in metal10 is different from 1.71 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.84 in metal8 is different from 0.855 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.95 in metal7 is different from 0.855 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.28 in metal6 is different from 0.285 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.28 in metal4 is different from 0.285 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Set Default Net Delay as 1000 ps.
+[12/08 14:26:00      6s] Set Default Net Load as 0.5 pF. 
+[12/08 14:26:00      6s] Set Default Input Pin Transition as 0.1 ps.
+[12/08 14:26:00      6s] **WARN: (IMPSYT-7328):	The design has been initialized in physical-only mode because the init_mmmc_file global variable was not defined. Timing analysis will not be possible within this session. You can only use commands that do not depend on timing data. If you need to use timing, you need to restart with an init_mmmc_file to define the timing setup, or you can save this design and use restoreDesign -mmmc_file <viewDef.tcl> to add the timing setup information.
+[12/08 14:26:00      6s] Patterns Extraction called explicitly through PreRoutePatternsIfNeeded call 
+[12/08 14:26:00      6s] Extraction setup Started 
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] *** Summary of all messages that are not suppressed in this session:
+[12/08 14:26:00      6s] Severity  ID               Count  Summary                                  
+[12/08 14:26:00      6s] WARNING   IMPLF-155            1  ViaRule only supports routing/cut layer,...
+[12/08 14:26:00      6s] WARNING   IMPSYT-7328          1  The design has been initialized in physi...
+[12/08 14:26:00      6s] ERROR     IMPOAX-820           1  The OA features are disabled in the curr...
+[12/08 14:26:00      6s] ERROR     IMPOAX-850           1  %s command cannot be run as OA features ...
+[12/08 14:26:00      6s] *** Message Summary: 2 warning(s), 2 error(s)
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] <CMD> floorPlan -site CoreSite -r 1.0 0.50 20 20 20 20
+[12/08 14:26:00      6s] Horizontal Layer M1 offset = 190 (guessed)
+[12/08 14:26:00      6s] Vertical Layer M2 offset = 190 (guessed)
+[12/08 14:26:00      6s] Suggestion: specify LAYER OFFSET in LEF file
+[12/08 14:26:00      6s] Reason: hard to extract LAYER OFFSET from standard cells
+[12/08 14:26:00      6s] Generated pitch 1.68 in metal10 is different from 1.71 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.84 in metal8 is different from 0.855 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.95 in metal7 is different from 0.855 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.28 in metal6 is different from 0.285 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] Generated pitch 0.28 in metal4 is different from 0.285 defined in technology file in preferred direction.
+[12/08 14:26:00      6s] **WARN: (IMPFP-325):	Floorplan of the design is resized. All current floorplan objects are automatically derived based on specified new floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+[12/08 14:26:00      6s] <CMD> globalNetConnect vdd -type pgpin -pin vdd -inst * -override
+[12/08 14:26:00      6s] <CMD> globalNetConnect gnd -type pgpin -pin gnd -inst * -override
+[12/08 14:26:00      6s] <CMD> globalNetConnect vdd -type tiehi -inst *
+[12/08 14:26:00      6s] <CMD> globalNetConnect gnd -type tielo -inst *
+[12/08 14:26:00      6s] <CMD> placeInstance GEN_SLAVES_0__u_slave/u_mem/u_sram 86.2966666667 20.14 R0 -fixed
+[12/08 14:26:00      6s] <CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_0__u_slave/u_mem/u_sram
+[12/08 14:26:00      6s] <CMD> placeInstance GEN_SLAVES_1__u_slave/u_mem/u_sram 86.2966666667 533.7075 MX -fixed
+[12/08 14:26:00      6s] <CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_1__u_slave/u_mem/u_sram
+[12/08 14:26:00      6s] <CMD> placeInstance GEN_SLAVES_2__u_slave/u_mem/u_sram 387.048333333 20.14 R0 -fixed
+[12/08 14:26:00      6s] <CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_2__u_slave/u_mem/u_sram
+[12/08 14:26:00      6s] <CMD> placeInstance GEN_SLAVES_3__u_slave/u_mem/u_sram 387.048333333 533.7075 MX -fixed
+[12/08 14:26:00      6s] <CMD> addHaloToBlock 5 5 5 5 GEN_SLAVES_3__u_slave/u_mem/u_sram
+[12/08 14:26:00      6s] <CMD> addRing -nets {vdd gnd} -type core_rings -follow core -layer {top metal1 bottom metal1 left metal2 right metal2} -width 0.5 -spacing 0.3 -offset 1.8 -center 1
+[12/08 14:26:00      6s] #% Begin addRing (date=12/08 14:26:00, mem=610.7M)
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] Ring generation is complete.
+[12/08 14:26:00      6s] vias are now being generated.
+[12/08 14:26:00      6s] addRing created 8 wires.
+[12/08 14:26:00      6s] ViaGen created 8 vias, deleted 0 via to avoid violation.
+[12/08 14:26:00      6s] +--------+----------------+----------------+
+[12/08 14:26:00      6s] |  Layer |     Created    |     Deleted    |
+[12/08 14:26:00      6s] +--------+----------------+----------------+
+[12/08 14:26:00      6s] | metal1 |        4       |       NA       |
+[12/08 14:26:00      6s] |  via1  |        8       |        0       |
+[12/08 14:26:00      6s] | metal2 |        4       |       NA       |
+[12/08 14:26:00      6s] +--------+----------------+----------------+
+[12/08 14:26:00      6s] #% End addRing (date=12/08 14:26:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=613.9M, current mem=613.9M)
+[12/08 14:26:00      6s] <CMD> addStripe -nets {vdd gnd} -layer metal6 -direction vertical -width 1 -spacing 1 -set_to_set_distance 40 -start_from left
+[12/08 14:26:00      6s] #% Begin addStripe (date=12/08 14:26:00, mem=613.9M)
+[12/08 14:26:00      6s] 
+[12/08 14:26:00      6s] Starting stripe generation ...
+[12/08 14:26:00      7s] Non-Default Mode Option Settings :
+[12/08 14:26:00      7s]   NONE
+[12/08 14:26:00      7s] Stripe generation is complete.
+[12/08 14:26:00      7s] vias are now being generated.
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 20.70) (101.14, 20.84).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 170.30) (101.14, 171.00).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 534.27) (101.14, 534.41).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 684.29) (101.14, 684.57).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (140.30, 20.14) (140.30, 20.42).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (141.14, 170.72) (141.14, 171.00).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (141.14, 533.71) (141.14, 534.41).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (140.30, 684.29) (140.30, 684.57).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.62, 20.14) (180.62, 20.42).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.38, 170.72) (180.38, 171.00).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.38, 533.71) (180.38, 533.99).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (180.62, 684.29) (180.62, 684.57).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 20.14) (221.14, 20.84).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 170.72) (221.14, 171.00).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 533.71) (221.14, 534.41).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 684.29) (221.14, 684.57).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 20.14) (260.27, 20.42).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 170.72) (260.27, 171.00).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 533.71) (260.27, 533.99).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (260.27, 684.29) (260.27, 684.57).
+[12/08 14:26:00      7s] **WARN: (EMS-27):	Message (IMPPP-531) has exceeded the current message display limit of 20.
+[12/08 14:26:00      7s] To increase the message display limit, refer to the product command reference manual.
+[12/08 14:26:00      7s] **WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal4 & metal6 at (620.94, 20.14) (621.64, 171.00)
+[12/08 14:26:00      7s] **WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal4 & metal6 at (620.94, 533.71) (621.64, 684.57)
+[12/08 14:26:00      7s] addStripe created 34 wires.
+[12/08 14:26:00      7s] ViaGen created 352 vias, deleted 0 via to avoid violation.
+[12/08 14:26:00      7s] +--------+----------------+----------------+
+[12/08 14:26:00      7s] |  Layer |     Created    |     Deleted    |
+[12/08 14:26:00      7s] +--------+----------------+----------------+
+[12/08 14:26:00      7s] |  via1  |       68       |        0       |
+[12/08 14:26:00      7s] |  via2  |       68       |        0       |
+[12/08 14:26:00      7s] |  via3  |       72       |        0       |
+[12/08 14:26:00      7s] |  via4  |       72       |        0       |
+[12/08 14:26:00      7s] |  via5  |       72       |        0       |
+[12/08 14:26:00      7s] | metal6 |       34       |       NA       |
+[12/08 14:26:00      7s] +--------+----------------+----------------+
+[12/08 14:26:00      7s] #% End addStripe (date=12/08 14:26:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=614.1M, current mem=614.1M)
+[12/08 14:26:00      7s] <CMD> addStripe -nets {vdd gnd} -layer metal5 -direction horizontal -width 1 -spacing 1 -set_to_set_distance 40 -start_from bottom
+[12/08 14:26:00      7s] #% Begin addStripe (date=12/08 14:26:00, mem=614.1M)
+[12/08 14:26:00      7s] 
+[12/08 14:26:00      7s] Starting stripe generation ...
+[12/08 14:26:00      7s] Non-Default Mode Option Settings :
+[12/08 14:26:00      7s]   NONE
+[12/08 14:26:00      7s] Stripe generation is complete.
+[12/08 14:26:00      7s] vias are now being generated.
+[12/08 14:26:00      7s] **WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (86.30, 20.14) (320.89, 20.84)
+[12/08 14:26:00      7s] **WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (387.05, 20.14) (621.64, 20.84)
+[12/08 14:26:00      7s] **WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (87.70, 21.54) (319.49, 22.24)
+[12/08 14:26:00      7s] **WARN: (IMPPP-532):	ViaGen Warning: top layer and bottom layer have same direction but only orthogonal via is allowed between layer: metal3 & metal5 at (388.45, 21.54) (620.24, 22.24)
+[12/08 14:26:00      7s] addStripe created 34 wires.
+[12/08 14:26:00      7s] ViaGen created 846 vias, deleted 2 vias to avoid violation.
+[12/08 14:26:00      7s] +--------+----------------+----------------+
+[12/08 14:26:00      7s] |  Layer |     Created    |     Deleted    |
+[12/08 14:26:00      7s] +--------+----------------+----------------+
+[12/08 14:26:00      7s] |  via2  |       68       |        0       |
+[12/08 14:26:00      7s] |  via3  |       68       |        0       |
+[12/08 14:26:00      7s] |  via4  |       132      |        1       |
+[12/08 14:26:00      7s] | metal5 |       34       |       NA       |
+[12/08 14:26:00      7s] |  via5  |       578      |        1       |
+[12/08 14:26:00      7s] +--------+----------------+----------------+
+[12/08 14:26:00      7s] #% End addStripe (date=12/08 14:26:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=615.0M, current mem=615.0M)
+[12/08 14:26:00      7s] <CMD> sroute -connect {blockPin corePin floatingStripe} -nets {vdd gnd} -blockPinTarget nearestTarget -allowJogging 1 -allowLayerChange 1
+[12/08 14:26:00      7s] #% Begin sroute (date=12/08 14:26:00, mem=615.0M)
+[12/08 14:26:00      7s] *** Begin SPECIAL ROUTE on Tue Dec  8 14:26:00 2026 ***
+[12/08 14:26:00      7s] SPECIAL ROUTE ran on directory: /home/ecelrc/students/dk29868/vlsi1/project/final_axi_system/apr-12-7-2026
+[12/08 14:26:00      7s] SPECIAL ROUTE ran on machine: daisy.ece.utexas.edu (Linux 4.18.0-553.191.1.el8_10.x86_64 Xeon 3.90Ghz)
+[12/08 14:26:00      7s] 
+[12/08 14:26:00      7s] Begin option processing ...
+[12/08 14:26:00      7s] srouteConnectPowerBump set to false
+[12/08 14:26:00      7s] routeSelectNet set to "vdd gnd"
+[12/08 14:26:00      7s] routeSpecial set to true
+[12/08 14:26:00      7s] srouteConnectConverterPin set to false
+[12/08 14:26:00      7s] srouteConnectPadPin set to false
+[12/08 14:26:00      7s] srouteFollowCorePinEnd set to 3
+[12/08 14:26:00      7s] srouteFollowPadPin set to false
+[12/08 14:26:00      7s] srouteJogControl set to "preferWithChanges differentLayer"
+[12/08 14:26:00      7s] sroutePadPinAllPorts set to true
+[12/08 14:26:00      7s] sroutePreserveExistingRoutes set to true
+[12/08 14:26:00      7s] srouteRoutePowerBarPortOnBothDir set to true
+[12/08 14:26:00      7s] srouteStopBlockPin set to "nearestTarget"
+[12/08 14:26:00      7s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 1253.00 megs.
+[12/08 14:26:00      7s] 
+[12/08 14:26:00      7s] Reading DB technology information...
+[12/08 14:26:00      7s] Finished reading DB technology information.
+[12/08 14:26:00      7s] Reading floorplan and netlist information...
+[12/08 14:26:00      7s] Finished reading floorplan and netlist information.
+[12/08 14:26:00      7s] Read in 21 layers, 10 routing layers, 1 overlap layer
+[12/08 14:26:00      7s] Read in 34 macros, 21 used
+[12/08 14:26:00      7s] Read in 24 components
+[12/08 14:26:00      7s]   20 core components: 20 unplaced, 0 placed, 0 fixed
+[12/08 14:26:00      7s]   4 block/ring components: 0 unplaced, 0 placed, 4 fixed
+[12/08 14:26:00      7s] Read in 686 logical pins
+[12/08 14:26:00      7s] Read in 5 blockages
+[12/08 14:26:00      7s] Read in 686 nets
+[12/08 14:26:00      7s] Read in 2 special nets, 2 routed
+[12/08 14:26:00      7s] Read in 48 terminals
+[12/08 14:26:00      7s] 2 nets selected.
+[12/08 14:26:00      7s] 
+[12/08 14:26:00      7s] Begin power routing ...
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (341.14, 183.09) (341.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (381.14, 183.09) (381.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (421.14, 183.09) (421.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (461.14, 183.09) (461.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (501.14, 183.09) (501.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (541.14, 183.09) (541.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (581.14, 183.09) (581.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (621.14, 183.09) (621.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (661.14, 183.09) (661.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (21.14, 183.09) (21.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (61.14, 183.09) (61.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (101.14, 183.09) (101.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (141.14, 183.09) (141.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (181.14, 183.09) (181.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (221.14, 183.09) (221.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (261.14, 183.09) (261.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (301.14, 183.09) (301.14, 183.23).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (341.14, 222.61) (341.14, 222.75).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (381.14, 222.61) (381.14, 222.75).
+[12/08 14:26:00      7s] **WARN: (IMPPP-531):	ViaGen Warning: SPACING rule violation, no via created on layer via4 at (421.14, 222.61) (421.14, 222.75).
+[12/08 14:26:00      7s] **WARN: (EMS-27):	Message (IMPPP-531) has exceeded the current message display limit of 20.
+[12/08 14:26:00      7s] To increase the message display limit, refer to the product command reference manual.
+[12/08 14:26:01      7s] CPU time for FollowPin 0 seconds
+[12/08 14:26:01      7s] CPU time for FollowPin 0 seconds
+[12/08 14:26:04     10s]   Number of Block ports routed: 3
+[12/08 14:26:04     10s]   Number of Stripe ports routed: 0
+[12/08 14:26:04     10s]   Number of Core ports routed: 1052
+[12/08 14:26:04     10s]   Number of Power Bump ports routed: 0
+[12/08 14:26:04     10s]   Number of Followpin connections: 526
+[12/08 14:26:04     10s] End power routing: cpu: 0:00:04, real: 0:00:04, peak: 1299.00 megs.
+[12/08 14:26:04     10s] 
+[12/08 14:26:04     10s] 
+[12/08 14:26:04     10s] 
+[12/08 14:26:04     10s]  Begin updating DB with routing results ...
+[12/08 14:26:04     10s]  Updating DB with 10 via definition ...Extracting standard cell pins and blockage ...... 
+[12/08 14:26:04     10s] Pin and blockage extraction finished
+[12/08 14:26:04     10s] 
+[12/08 14:26:04     10s] 
+sroute post-processing starts at Tue Dec  8 14:26:04 2026
+The viaGen is rebuilding shadow vias for net gnd.
+[12/08 14:26:04     10s] sroute post-processing ends at Tue Dec  8 14:26:04 2026
+
+sroute post-processing starts at Tue Dec  8 14:26:04 2026
+The viaGen is rebuilding shadow vias for net vdd.
+[12/08 14:26:04     10s] sroute post-processing ends at Tue Dec  8 14:26:04 2026
+sroute created 1999 wires.
+[12/08 14:26:04     10s] ViaGen created 17239 vias, deleted 13 vias to avoid violation.
+[12/08 14:26:04     10s] +--------+----------------+----------------+
+[12/08 14:26:04     10s] |  Layer |     Created    |     Deleted    |
+[12/08 14:26:04     10s] +--------+----------------+----------------+
+[12/08 14:26:04     10s] | metal1 |      1609      |       NA       |
+[12/08 14:26:04     10s] |  via1  |      3894      |        0       |
+[12/08 14:26:04     10s] | metal2 |       22       |       NA       |
+[12/08 14:26:04     10s] |  via2  |      3354      |        0       |
+[12/08 14:26:04     10s] | metal3 |        1       |       NA       |
+[12/08 14:26:04     10s] |  via3  |      3354      |        0       |
+[12/08 14:26:04     10s] | metal4 |        5       |       NA       |
+[12/08 14:26:04     10s] |  via4  |      3354      |        0       |
+[12/08 14:26:04     10s] | metal5 |       361      |       NA       |
+[12/08 14:26:04     10s] |  via5  |      3283      |       13       |
+[12/08 14:26:04     10s] | metal6 |        1       |       NA       |
+[12/08 14:26:04     10s] +--------+----------------+----------------+
+[12/08 14:26:04     10s] #% End sroute (date=12/08 14:26:04, total cpu=0:00:03.9, real=0:00:04.0, peak res=665.1M, current mem=665.1M)
+[12/08 14:26:04     10s] <CMD> saveDesign axi_full_system_MEM_ADDR_W8_floorplan.enc
+[12/08 14:26:04     10s] #% Begin save design ... (date=12/08 14:26:04, mem=665.1M)
+[12/08 14:26:04     11s] % Begin Save netlist data ... (date=12/08 14:26:04, mem=667.0M)
+[12/08 14:26:04     11s] Writing Binary DB to axi_full_system_MEM_ADDR_W8_floorplan.enc.dat.tmp/axi_full_system_MEM_ADDR_W8.v.bin in single-threaded mode...
+[12/08 14:26:04     11s] % End Save netlist data ... (date=12/08 14:26:04, total cpu=0:00:00.0, real=0:00:00.0, peak res=667.1M, current mem=667.1M)
+[12/08 14:26:04     11s] % Begin Save AAE data ... (date=12/08 14:26:04, mem=667.1M)
+[12/08 14:26:04     11s] Saving AAE Data ...
+[12/08 14:26:04     11s] % End Save AAE data ... (date=12/08 14:26:04, total cpu=0:00:00.0, real=0:00:00.0, peak res=667.1M, current mem=667.1M)
+[12/08 14:26:04     11s] % Begin Save clock tree data ... (date=12/08 14:26:04, mem=667.2M)
+[12/08 14:26:04     11s] % End Save clock tree data ... (date=12/08 14:26:04, total cpu=0:00:00.0, real=0:00:00.0, peak res=667.2M, current mem=667.2M)
+[12/08 14:26:04     11s] Saving preference file axi_full_system_MEM_ADDR_W8_floorplan.enc.dat.tmp/gui.pref.tcl ...
+[12/08 14:26:04     11s] **ERROR: (IMPSYT-6692):	Invalid return code while executing 'apr_sram.tcl' was returned and script processing was stopped. Review the following error in 'apr_sram.tcl' then restart.
+[12/08 14:26:04     11s] **ERROR: (IMPSYT-6693):	Error message: apr_sram.tcl: error writing "file17": disk quota exceeded.
+[12/08 14:28:48     11s] invalid command name "quit"
+[12/08 14:28:50     11s] 
+[12/08 14:28:50     11s] *** Memory Usage v#1 (Current mem = 651.230M, initial mem = 186.469M) ***
+[12/08 14:28:50     11s] 
+[12/08 14:28:50     11s] *** Summary of all messages that are not suppressed in this session:
+[12/08 14:28:50     11s] Severity  ID               Count  Summary                                  
+[12/08 14:28:50     11s] WARNING   IMPLF-155            1  ViaRule only supports routing/cut layer,...
+[12/08 14:28:50     11s] WARNING   IMPFP-325            1  Floorplan of the design is resized. All ...
+[12/08 14:28:50     11s] WARNING   IMPSYT-7328          1  The design has been initialized in physi...
+[12/08 14:28:50     11s] ERROR     IMPSYT-6692          1  Invalid return code while executing '%s'...
+[12/08 14:28:50     11s] ERROR     IMPSYT-6693          1  Error message: %s: %s.                   
+[12/08 14:28:50     11s] WARNING   IMPPP-531          240  ViaGen Warning: %s rule violation, no vi...
+[12/08 14:28:50     11s] WARNING   IMPPP-532            6  ViaGen Warning: top layer and bottom lay...
+[12/08 14:28:50     11s] ERROR     IMPOAX-142           3  %s                                       
+[12/08 14:28:50     11s] ERROR     IMPOAX-820           1  The OA features are disabled in the curr...
+[12/08 14:28:50     11s] ERROR     IMPOAX-850           1  %s command cannot be run as OA features ...
+[12/08 14:28:50     11s] *** Message Summary: 249 warning(s), 7 error(s)
+[12/08 14:28:50     11s] 
+[12/08 14:28:50     11s] --- Ending "Innovus" (totcpu=0:00:11.2, real=0:03:01, mem=651.2M) ---
